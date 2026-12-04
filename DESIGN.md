@@ -63,6 +63,16 @@ anywhere in copy, CSS, or docs. Use commas and periods instead.
   not inside boxes.
 - Subtle fixed paper grain at 2.8% opacity is the only texture.
 
+## Animated background
+
+A fixed full screen video (supplied anime night cityscape) sits behind all
+content. Overlay `--bg-overlay-opacity` (0.68) keeps text contrast while the
+animation stays clearly visible. The video starts after page load, loops
+with a 700 ms navy crossfade at the seam, and never plays under
+`prefers-reduced-motion`, where the poster frame is the background instead.
+Pause/play lives in the header. See README.md for the FFmpeg commands and
+file sizes.
+
 ## Motion and interaction
 
 - Smooth scrolling, subtle reveal on scroll (14px rise, 0.7s), elegant hover

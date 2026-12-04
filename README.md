@@ -133,6 +133,38 @@ Vercel, framework preset Astro, build command `npm run build`, output
 directory `dist`, free Hobby plan. Every push to `main` redeploys
 automatically.
 
+## Animated background
+
+The site has a fixed full screen video background, supplied by Rei
+(anime night cityscape, silhouette at a window, dark teal and navy).
+
+- Source file: `~/workspace/user/media_library/video/98/98eae2c3e2213669fb6cb5aa7826cbcef2c0ff29d576db0b1a6404caea75f002.mp4`
+  (50 MB, 3840x2160, H.264 + AAC, 10.44 s). It is not stored in the repo.
+- Optimised files in `public/assets/`, produced with FFmpeg:
+  - `background-video-1080.mp4`, 1920x1080, 3.3 MB
+  - `background-video-720.mp4`, 1280x720, 1.6 MB, served on screens up to 767 px
+    wide via a `<source media="(max-width: 767px)">` element
+  - `background-poster.jpg`, 1920 px wide still frame, poster and static fallback
+- Optimisation command (run from the repo root, SRC is the supplied file):
+  `ffmpeg -i "$SRC" -an -vf scale=1920:1080 -c:v libx264 -crf 23 -preset slow -g 25 -keyint_min 25 -sc_threshold 0 -pix_fmt yuv420p -movflags +faststart public/assets/background-video-1080.mp4`
+  (720p variant: scale 1280:720, CRF 24). Audio is stripped. Keyframes every
+  second (`-g 25`) so the browser can loop cleanly.
+- Behaviour: muted, loop, playsinline, `preload="none"`. Playback starts
+  300 ms after the page load event, so the video never competes with first
+  paint; the poster frame shows until the first video frame arrives. The
+  source is a slow push-in, so the end does not match the start: a navy
+  overlay fades in over the last 700 ms of each loop and lifts at the start
+  (see `data-bg-fade` in `src/layouts/Base.astro`), turning the jump into a
+  soft dissolve.
+- Overlay: a dark navy layer sits over the video, controlled by one CSS
+  variable, `--bg-overlay-opacity` (default 0.68, in `src/styles/global.css`).
+  Raise it to hide more of the animation, lower it to show more. Section
+  backgrounds are transparent so the scene shows through.
+- Reduced motion: under `prefers-reduced-motion`, the video never plays and
+  the poster frame is the background instead. A pause/play control lives in
+  the site header (icon on mobile, labelled on desktop) and is keyboard
+  accessible.
+
 ## Quality checks
 
 Screenshots at 375, 390, 768, 1024, 1440, and 1920px plus the refinement log
@@ -157,6 +189,9 @@ public/
   assets/suspicious-list.jpg  # original artwork, 1856x2304 (supplied)
   assets/suspicious/       # suspicious list README, replacement location
   assets/branding/         # hero-banner.jpg, 1376x768 (supplied)
+  assets/background-video-1080.mp4  # optimised background, 1920x1080
+  assets/background-video-720.mp4   # optimised background, 1280x720, mobile
+  assets/background-poster.jpg      # background poster frame, static fallback
   fonts/                   # Noto Serif JP subset, 3 glyphs only
   favicon.svg              # typographic monogram (R + 00), fallback only
   robots.txt

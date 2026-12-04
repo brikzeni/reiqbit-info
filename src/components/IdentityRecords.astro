@@ -17,11 +17,6 @@ const { current, previous } = accounts;
       <div class="section-rule" aria-hidden="true"></div>
     </div>
 
-    <p class="section-intro reveal">
-      A record of the accounts behind this name. Only accounts with verified
-      information are listed here. Earlier records will appear when they are supplied.
-    </p>
-
     <div class="records-list reveal">
       <article class="record-row record-current">
         <p class="meta record-no">REC. 001</p>
@@ -59,70 +54,59 @@ const { current, previous } = accounts;
             </article>
           ))
       }
-
-      {
-        previous.length === 0 && (
-          <div class="empty records-empty">
-            <span class="meta">No earlier records yet</span>
-            <p>
-              Earlier accounts, including suspended ones, will be listed here with their
-              original screenshots once the information is supplied. Nothing is recorded
-              from memory or guesswork.
-            </p>
-          </div>
-        )
-      }
     </div>
 
     <div class="previous-accounts reveal" id="suspicious">
-      <h3 class="previous-title">My Previous Accounts</h3>
-      <p class="previous-desc">
-        A little archive of my previous identities on X. Different usernames,
-        different chapters, same person behind the screen.
-      </p>
+      <div class="previous-grid">
+        <div class="previous-copy">
+          <p class="meta previous-eyebrow">
+            <span class="accent">Rei&rsquo;s Little Suspicious List</span>
+            <span aria-hidden="true"> / </span>
+            <span>Archive</span>
+          </p>
+          <h3 class="previous-title">My Previous Accounts</h3>
+          <p class="previous-desc">
+            Different usernames, different chapters, same person behind the screen.
+          </p>
+          <p class="previous-note">
+            Every account in this artwork is a previous identity of the same person,
+            kept here as one archive instead of a list of names.
+          </p>
+          <p class="suspicious-caption">just keeping notes, nothing personal <span aria-hidden="true">&#9825;</span></p>
+          <p class="suspicious-note">
+            This artwork reflects personal observations only. It is not a verified
+            accusation, and no names from it are listed or reported here.
+          </p>
+        </div>
 
-      {
-        artwork ? (
-          <figure class="artwork-figure">
-            <button
-              type="button"
-              class="artwork-btn"
-              data-lightbox-open
-              data-src={artwork}
-              data-full={artwork}
-              data-alt="Rei's Little Suspicious List artwork, a personal archive of previous X accounts"
-              data-caption="Rei's Little Suspicious List"
-              aria-label="Open Rei's Little Suspicious List artwork full screen"
-            >
-              <img
-                src={artwork}
-                alt="Rei's Little Suspicious List artwork, a personal archive of previous X accounts"
-                width="1856"
-                height="2304"
-                loading="lazy"
-              />
-            </button>
-            <figcaption class="artwork-meta">
-              <span class="meta">ORIGINAL ARTWORK / FULL IMAGE</span>
-              <span class="meta">CLICK TO ENLARGE</span>
-            </figcaption>
-          </figure>
-        ) : (
-          <div class="empty artwork-empty">
-            <span class="meta">Artwork, to be added</span>
-            <p>
-              The original artwork for previous accounts will appear here, in full and
-              at its original aspect ratio, once it is supplied.
-            </p>
-          </div>
-        )
-      }
-
-      <p class="suspicious-caption">just keeping notes, nothing personal <span aria-hidden="true">&#9825;</span></p>
-      <p class="suspicious-note">
-        This artwork reflects personal observations only. It is not a verified
-        accusation, and no names from it are listed or reported here.
-      </p>
+        {
+          artwork ? (
+            <figure class="artwork-figure">
+              <button
+                type="button"
+                class="artwork-btn"
+                data-lightbox-open
+                data-src={artwork}
+                data-full={artwork}
+                data-alt="Rei's Little Suspicious List artwork, a personal archive of previous X accounts"
+                data-caption="Rei's Little Suspicious List"
+                aria-label="Open Rei's Little Suspicious List artwork full screen"
+              >
+                <img
+                  src={artwork}
+                  alt="Rei's Little Suspicious List artwork, a personal archive of previous X accounts"
+                  width="1856"
+                  height="2304"
+                  loading="lazy"
+                />
+              </button>
+              <figcaption class="artwork-meta">
+                <span class="meta">Original artwork / click to enlarge</span>
+              </figcaption>
+            </figure>
+          ) : null
+        }
+      </div>
     </div>
   </div>
 </section>
@@ -153,7 +137,7 @@ const { current, previous } = accounts;
 
   .record-handle {
     font-family: var(--font-display);
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 500;
   }
 
@@ -163,8 +147,8 @@ const { current, previous } = accounts;
 
   .record-status {
     font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.12em;
+    font-size: 13px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--rei-blue);
     display: inline-flex;
@@ -184,7 +168,7 @@ const { current, previous } = accounts;
   }
 
   .record-note {
-    font-size: 14px;
+    font-size: 15px;
     color: var(--porcelain-dim);
   }
 
@@ -195,8 +179,8 @@ const { current, previous } = accounts;
     border: 1px solid var(--line-strong);
     color: var(--porcelain);
     font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.12em;
+    font-size: 12px;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     padding: 10px 16px;
     cursor: pointer;
@@ -208,34 +192,63 @@ const { current, previous } = accounts;
     color: var(--rei-blue);
   }
 
-  .records-empty {
-    margin-top: var(--s4);
-  }
-
-  /* Previous accounts artwork. Shown once, whole, original aspect ratio.
-     No overlay text, no cropping, no filter. */
+  /* Previous accounts: one editorial two-column composition. The original
+     artwork sits on one side, the title and description on the other.
+     Shown once, whole, original aspect ratio. No overlay text, no
+     cropping, no filter, no usernames as text. */
   .previous-accounts {
     margin-top: var(--s10);
-    padding-top: var(--s6);
-    border-top: 1px solid var(--line);
     scroll-margin-top: var(--s6);
   }
 
+  .previous-grid {
+    display: grid;
+    gap: var(--s6);
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .previous-grid {
+      grid-template-columns: 5fr 6fr;
+      gap: var(--s10);
+      align-items: center;
+    }
+    .artwork-figure {
+      order: 1;
+    }
+    .previous-copy {
+      order: 2;
+    }
+  }
+
+  .previous-eyebrow {
+    margin-bottom: var(--s2);
+  }
+
   .previous-title {
-    font-size: clamp(24px, 3.5vw, 32px);
+    font-size: clamp(28px, 4vw, 40px);
   }
 
   .previous-desc {
-    margin-top: var(--s2);
-    font-size: clamp(15px, 2vw, 17px);
+    margin-top: var(--s3);
+    font-family: var(--font-display);
+    font-size: clamp(19px, 2.4vw, 23px);
+    line-height: 1.5;
+    color: var(--porcelain);
+    max-width: 30ch;
+  }
+
+  .previous-note {
+    margin-top: var(--s3);
+    font-size: 16px;
     line-height: 1.7;
     color: var(--porcelain-dim);
-    max-width: 56ch;
+    max-width: 46ch;
   }
 
   .artwork-figure {
-    margin: var(--s6) 0 0;
-    max-width: 680px;
+    margin: 0;
+    max-width: 480px;
   }
 
   .artwork-btn {
@@ -243,7 +256,7 @@ const { current, previous } = accounts;
     width: 100%;
     padding: 0;
     border: 1px solid var(--line-strong);
-    background: var(--navy-2);
+    background: rgba(12, 19, 34, 0.72);
     cursor: zoom-in;
     border-radius: var(--radius);
   }
@@ -259,15 +272,7 @@ const { current, previous } = accounts;
   }
 
   .artwork-meta {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 4px 12px;
     padding-top: 12px;
-  }
-
-  .artwork-meta span {
-    white-space: nowrap;
   }
 
   .suspicious-caption {
@@ -280,7 +285,7 @@ const { current, previous } = accounts;
   }
 
   .suspicious-caption span {
-    color: var(--crimson);
+    color: var(--crimson-text);
     font-size: 0.8em;
   }
 
@@ -290,10 +295,5 @@ const { current, previous } = accounts;
     line-height: 1.65;
     color: var(--porcelain-faint);
     max-width: 52ch;
-  }
-
-  .artwork-empty {
-    margin-top: var(--s6);
-    max-width: 680px;
   }
 </style>

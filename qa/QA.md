@@ -104,3 +104,139 @@ No file was re-encoded, resized, recolored, cropped, or regenerated.
 - Deployment: Vercel is the chosen host (see DEPLOY.md). The parent handles
   the Vercel project creation and deploy. No deploy was run from this
   session.
+
+---
+
+# QA log: reiqbit.info v1.1
+
+Date: 4 Dec 2026. Method: `npm run build`, then Playwright (Chromium) against
+the production build served locally, plus Lighthouse. Screenshots live in
+`qa/screenshots-v1.1/`, Lighthouse report in `qa/lighthouse-v1.1.json`,
+QA script in `qa/shot-v1.1.py`.
+
+## What changed in v1.1
+
+- Identity Records: the "No Earlier Records Yet" placeholder container and
+  all explanations about missing information are deleted. @reiqbit stays as
+  the current account. My Previous Accounts and the suspicious list artwork
+  are now one section: a two-column editorial layout on desktop (artwork
+  left, title and description right) that stacks naturally on mobile. The
+  description is exactly "Different usernames, different chapters, same
+  person behind the screen." No usernames are duplicated as text.
+- Animated background: the supplied 50 MB 4K video is optimised with FFmpeg
+  (see README.md) to 3.3 MB at 1920x1080 and 1.6 MB at 1280x720, plus a
+  151 KB poster frame. Fixed full screen, muted, loop, playsinline, starts
+  300 ms after page load so it never competes with first paint. Overlay is
+  `--bg-overlay-opacity` 0.68. Pause/play control moved into the site header
+  (icon on mobile, labelled on desktop) after pass 1 found a fixed
+  bottom-right button overlapping captions and text on mobile.
+- Typography: nav links 12px mono caps became 15px Manrope 600, body 16px
+  mobile / 17px desktop, meta labels 12px with tracking cut from 0.14em to
+  0.08em, section titles up to 52px. Monospace stays only for technical
+  details.
+- Layout: container 1200px became 1160px, section padding cut from 96/128px
+  to 80/96px, unnecessary borders removed (Previous Accounts no longer has
+  its own top border), image frames use translucent navy instead of solid
+  fills so the scene shows through. Section numbering fixed: Proof Archive
+  is 04 and Contact is 05, matching the nav (they were 03 and 04). The
+  desktop header social links were removed because they duplicated the hero
+  buttons, the contact section, and the mobile menu; removing them also
+  keeps the larger nav on one line.
+- Branding: wordmark mark enlarged to 34px with a crimson bottom edge,
+  wordmark text 23px, restrained crimson kept for UNIT-00 accents.
+
+## Video: loop seam and encoding
+
+- The source is a slow push-in, not a seamless loop: frame 0 is a wide shot
+  with the window frame and curtains, frame 259 is zoomed in tight. First
+  vs last frame PSNR (luma) is 14.0, a visible jump. Handling: a navy
+  overlay fades in over the last 700 ms of each loop and lifts at the
+  start, verified in Playwright by watching a natural loop (fade class
+  active and opacity 1.0 at the wrap, cleared afterwards).
+- Encoding bug found and fixed in pass 2: the first encode had only one
+  keyframe in 261 frames. Seeking then failed in Chromium. Re-encoded with
+  `-g 25 -keyint_min 25 -sc_threshold 0` (a keyframe every second, 11 in
+  total). Note: seeking still does not work against the local python
+  `http.server` test server because it answers Range requests with 200
+  instead of 206; the original 50 MB file behaves the same way there, so
+  this is a test server limitation, not a file problem. Vercel serves
+  ranges properly. The loop itself needs no seeking and is verified live.
+- Reduced motion verified: with `prefers-reduced-motion` emulated, the
+  video is paused, the video and overlay are hidden, the poster frame is
+  the background, and the pause control is hidden.
+
+## Lighthouse (v1.1, after fixes)
+
+- Performance 88, Accessibility 100, Best Practices 100, SEO 100.
+- LCP 3.8 s, CLS 0.002, TBT 130 ms, Speed Index 2.1 s.
+- Performance history: the first v1.1 run scored 68 (TBT 900 ms) because
+  the video downloaded during first paint. Deferring playback until after
+  the load event (`preload="none"`, play 300 ms after load) brought it to
+  88, above the v1.0 score of 84. LCP 3.8 s is unchanged and is the
+  throttled-run cost of the display font plus the video poster; the
+  remaining 945 KiB image-delivery note is the supplied originals, which
+  stay verbatim.
+
+## Live DOM checks (Playwright, final run)
+
+- Video: present, both sources listed, 720p source selected at 375px,
+  1080p at 1440px, duration 10.44 s, readyState 4, currentTime advances
+  (delta 1.5 s over 1.5 s), pause toggle pauses and resumes with the label
+  and glyph updating, loop fade appears at the wrap and clears after.
+- No "No Earlier Records Yet" text anywhere. Previous Accounts description
+  present verbatim. Artwork rendered exactly once, aspect unchanged.
+- Nav links computed at 15px, body at 17px on desktop. Overlay variable
+  reads 0.68. Mobile nav opens, lightbox opens and closes on Escape.
+- Zero console errors. Zero failed requests on a clean single load. (One
+  `ERR_ABORTED` for the 1080p video appears in the multi-page QA script
+  runs only, when a page reload aborts the in-flight video request; it does
+  not occur on a clean load and is not a site error.)
+- No horizontal scroll at 375, 768, 1440, or 1920px.
+
+## Screenshots, per width (qa/screenshots-v1.1/)
+
+- 1440px: hero with the video scene and one-line nav, About with the
+  portrait beside the copy, Identity Records two-column, Proof Archive
+  masonry, Contact, footer. All sections reviewed.
+- 375px: hero wraps cleanly with the icon-only pause control in the
+  header, Identity Records stacks copy first then artwork, mobile nav
+  opens, lightbox at 1.5x zoom legible.
+- 768px and 1920px: full page shots, no horizontal scroll, content capped
+  at 1160px with generous negative space at 1920px.
+- 1440-reduced-motion.png: poster frame background, no video, no control.
+
+## Design refinement passes
+
+1. **Video, Identity Records, type scale.** Background video wired in with
+   overlay variable, crossfade, poster fallback, reduced motion, and a
+   fixed pause button. Placeholder deleted, two-column Previous Accounts
+   built, nav 15px, body 17px, container 1160px, section padding cut.
+   Found in review: the fixed pause button overlapped captions and text on
+   mobile, and the desktop nav wrapped to two lines.
+2. **Control placement and loop mechanics.** Pause control moved into the
+   header (icon on mobile, labelled on desktop). Loop fade polling changed
+   from `timeupdate` (too coarse) to a 100 ms interval. Found in review:
+   seeking failed in Chromium, traced to a single-keyframe encode; fixed
+   with `-g 25`. The seek test itself was replaced with a natural-loop
+   watch after proving the local test server ignores Range requests.
+3. **Performance and header fit.** Deferred video start until after page
+   load; Lighthouse Performance 68 became 88. Removed the duplicated
+   header social links so the larger nav fits on one line at 1440px.
+   Final full QA run clean at all widths.
+
+## Asset integrity (verbatim copies, sha256)
+
+All 7 supplied originals re-verified byte-identical to their sources in
+v1.1 (same pairs as the v1.0 table in this log): hero-banner.jpg,
+profile.jpg, suspicious-list.jpg, desktop-01.png, desktop-02.png,
+mobile-01.jpg, mobile-02.jpg. No file was re-encoded, resized, recolored,
+cropped, or regenerated. The background video is a separate supplied
+asset, optimised by FFmpeg as documented in README.md; the original 50 MB
+file is not in the repo.
+
+## Open items (unchanged from v1.0)
+
+- Proof metadata (prize, organizer, date, post link) is null for all 4
+  proofs because none was supplied. Fill via `src/data/proofs.json` when
+  supplied.
+- Custom domain reiqbit.info is not yet added; no DNS changed.

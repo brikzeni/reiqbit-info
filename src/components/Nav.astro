@@ -10,6 +10,17 @@ import { site, navItems } from "../data/site";
     </a>
 
     <button
+      class="bg-toggle"
+      type="button"
+      data-bg-toggle
+      aria-pressed="false"
+      aria-label="Pause background video"
+    >
+      <span class="bg-toggle-glyph" data-bg-toggle-glyph aria-hidden="true">II</span>
+      <span class="bg-toggle-text" data-bg-toggle-text>Pause video</span>
+    </button>
+
+    <button
       class="nav-toggle"
       type="button"
       data-nav-toggle
@@ -48,7 +59,7 @@ import { site, navItems } from "../data/site";
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(8, 13, 25, 0.92);
+    background: rgba(8, 13, 25, 0.86);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
   }
@@ -57,7 +68,7 @@ import { site, navItems } from "../data/site";
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 64px;
+    min-height: 68px;
     gap: var(--s3);
   }
 
@@ -72,18 +83,19 @@ import { site, navItems } from "../data/site";
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 30px;
-    height: 30px;
+    width: 34px;
+    height: 34px;
     border: 1px solid var(--rei-blue);
+    border-bottom: 3px solid var(--crimson);
     color: var(--rei-blue);
     font-family: var(--font-display);
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 600;
   }
 
   .wordmark-text {
     font-family: var(--font-display);
-    font-size: 21px;
+    font-size: 23px;
     font-weight: 600;
     letter-spacing: -0.01em;
     color: var(--porcelain);
@@ -91,6 +103,41 @@ import { site, navItems } from "../data/site";
 
   .wordmark-dot {
     color: var(--rei-blue);
+  }
+
+  /* Background video control. Icon only on small screens, labelled on
+     desktop, so it never floats over page content. */
+  .bg-toggle {
+    order: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--porcelain);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 12px;
+    cursor: pointer;
+    border-radius: var(--radius);
+  }
+
+  .bg-toggle:hover {
+    border-color: var(--rei-blue);
+    color: var(--rei-blue);
+  }
+
+  .bg-toggle-text {
+    display: none;
+  }
+
+  .bg-toggle-glyph {
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0;
   }
 
   .nav-toggle {
@@ -140,10 +187,9 @@ import { site, navItems } from "../data/site";
     align-items: baseline;
     gap: 12px;
     padding: 12px 4px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
     color: var(--porcelain-dim);
     border-bottom: 1px solid var(--line);
     transition: color 0.25s ease;
@@ -155,7 +201,9 @@ import { site, navItems } from "../data/site";
 
   .nav-index {
     color: var(--rei-blue);
+    font-family: var(--font-mono);
     font-size: 11px;
+    letter-spacing: 0.06em;
   }
 
   .nav-social {
@@ -163,10 +211,9 @@ import { site, navItems } from "../data/site";
     gap: 12px;
     align-items: center;
     margin-top: var(--s3);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
     color: var(--porcelain-faint);
   }
 
@@ -177,6 +224,10 @@ import { site, navItems } from "../data/site";
   }
 
   @media (min-width: 900px) {
+    .bg-toggle-text {
+      display: inline;
+    }
+
     .nav-toggle {
       display: none;
     }
@@ -193,7 +244,14 @@ import { site, navItems } from "../data/site";
 
     .site-nav ul {
       flex-direction: row;
-      gap: var(--s3);
+      gap: 20px;
+    }
+
+    /* The header social links duplicate the hero buttons, the contact
+       section, and the mobile menu, so they are hidden on desktop to
+       keep the larger navigation on one line. */
+    .nav-social {
+      display: none;
     }
 
     .site-nav a {
