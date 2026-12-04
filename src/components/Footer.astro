@@ -1,0 +1,101 @@
+---
+import { site } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="footer-wordmark">
+        reiqbit<span aria-hidden="true">.</span>info
+      </p>
+      <p class="footer-tagline">Somewhere between blocks and dreams.</p>
+    </div>
+
+    <div class="footer-meta">
+      <p class="meta">
+        <span class="accent">REI AYANAMI</span> / @REIQBIT / GENESIS
+      </p>
+      <p class="meta">UNIT-00 <span lang="ja">零号機</span></p>
+      <p class="meta">&copy; {year} reiqbit.info</p>
+    </div>
+
+    <p class="footer-disclaimer">
+      An independent personal site. Not affiliated with, sponsored by, or endorsed
+      by the Evangelion franchise, Studio Khara, or Gainax. UNIT-00 and related
+      references are used here as fictional branding only.
+    </p>
+  </div>
+
+  <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button type="button" class="lightbox-close" data-lightbox-close>Close [Esc]</button>
+    <div class="lightbox-controls" role="group" aria-label="Zoom controls">
+      <button type="button" data-lightbox-zoom-out aria-label="Zoom out">-</button>
+      <button type="button" data-lightbox-zoom-in aria-label="Zoom in">+</button>
+    </div>
+    <figure>
+      <img src="" alt="" />
+      <figcaption class="meta" data-lightbox-caption style="display:block; text-align:center; margin-top:16px;"></figcaption>
+    </figure>
+    <p class="meta lightbox-hint">Click image or + to zoom · Esc to close</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-top: var(--s8);
+    padding-bottom: var(--s6);
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: var(--s5);
+  }
+
+  @media (min-width: 900px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer-disclaimer {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .footer-wordmark {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .footer-wordmark span {
+    color: var(--rei-blue);
+  }
+
+  .footer-tagline {
+    margin-top: 8px;
+    font-style: italic;
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--porcelain-dim);
+  }
+
+  .footer-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer-meta [lang="ja"] {
+    font-family: var(--font-jp);
+    letter-spacing: 0.2em;
+  }
+
+  .footer-disclaimer {
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--porcelain-faint);
+    max-width: 72ch;
+  }
+</style>

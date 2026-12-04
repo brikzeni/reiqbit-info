@@ -1,0 +1,236 @@
+---
+import { aboutFacts } from "../data/site";
+
+interface Props {
+  profileImage: string | null;
+}
+
+const { profileImage } = Astro.props;
+---
+
+<section class="section" id="about" aria-labelledby="about-heading">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-index">01</span>
+      <h2 class="section-title" id="about-heading">Hey, I&rsquo;m Rei.</h2>
+      <div class="section-rule" aria-hidden="true"></div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <p>
+          I&rsquo;m a giveaway hunter, a Web3 enthusiast, and someone who spends a little too
+          much time on the internet. Most of what I do happens behind two screens: my
+          smartphone and my laptop.
+        </p>
+        <p>
+          I created reiqbit.info as a little corner of the internet where I can keep my
+          account history, giveaway proofs, and personal observations together.
+        </p>
+        <p>
+          Outside of hunting, I&rsquo;m simply someone who enjoys exploring the digital world,
+          discovering new things, and connecting with people along the way.
+        </p>
+        <p class="about-closing">
+          Nothing extraordinary. Just somewhere between blocks and dreams.
+        </p>
+      </div>
+
+      <div class="about-side reveal">
+        {
+          profileImage ? (
+            <figure class="about-portrait">
+              <img
+                src={profileImage}
+                alt="Profile picture of Rei Ayanami, @reiqbit"
+                width="1600"
+                height="1600"
+                loading="lazy"
+              />
+              <figcaption class="portrait-caption">
+                <span>FIG. 01</span>
+                <span>REI AYANAMI</span>
+                <span class="portrait-unit">UNIT-00</span>
+              </figcaption>
+            </figure>
+          ) : (
+            <div class="about-portrait about-portrait-empty" role="img" aria-label="Profile picture of Rei Ayanami, to be added">
+              <span class="portrait-mono" aria-hidden="true">R</span>
+              <span class="portrait-note">Profile picture, to be added</span>
+            </div>
+          )
+        }
+
+        <aside class="about-facts" aria-label="About Rei, at a glance">
+        <p class="meta about-facts-label">
+          <span class="accent">FILE</span> / REI-00
+        </p>
+        <dl>
+          {
+            aboutFacts.map((fact) => (
+              <div class="fact-row">
+                <dt>{fact.label}</dt>
+                <dd>
+                  {fact.value}
+                  {"note" in fact && fact.note ? (
+                    <span class="fact-note"> ({fact.note})</span>
+                  ) : null}
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="about-foot-note">
+          Designation UNIT-00 is a fictional branding element, borrowed from the
+          Evangelion universe. This site is not affiliated with, or endorsed by, the
+          Evangelion franchise.
+        </p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    gap: var(--s8);
+  }
+
+  @media (min-width: 900px) {
+    .about-grid {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--s10);
+    }
+  }
+
+  .about-copy p + p {
+    margin-top: var(--s3);
+  }
+
+  .about-copy p {
+    font-size: clamp(15px, 2vw, 17px);
+    line-height: 1.7;
+    color: var(--porcelain-dim);
+    max-width: 58ch;
+  }
+
+  .about-copy p:first-child {
+    color: var(--porcelain);
+  }
+
+  .about-closing {
+    font-family: var(--font-display);
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--rei-blue);
+    font-style: italic;
+  }
+
+  .about-facts {
+    border-top: 1px solid var(--line-strong);
+    padding-top: var(--s3);
+    margin-top: var(--s6);
+  }
+
+  /* Profile portrait: original square image, shown whole. No crop, no
+     filter, square aspect preserved, corners sharp (2px max). */
+  .about-portrait {
+    margin: 0;
+    border: 1px solid var(--line-strong);
+    background: var(--navy-2);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .about-portrait img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    display: block;
+  }
+
+  .portrait-caption {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--porcelain-faint);
+  }
+
+  .portrait-caption span {
+    white-space: nowrap;
+  }
+
+  .portrait-unit {
+    color: var(--crimson-text);
+  }
+
+  .about-portrait-empty {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s3);
+  }
+
+  .portrait-mono {
+    font-family: var(--font-display);
+    font-size: clamp(96px, 18vw, 168px);
+    line-height: 1;
+    color: var(--rei-blue);
+  }
+
+  .portrait-note {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--porcelain-faint);
+  }
+
+  .about-facts-label {
+    margin-bottom: var(--s3);
+  }
+
+  .fact-row {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--s2);
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .fact-row dt {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--porcelain-faint);
+  }
+
+  .fact-row dd {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .fact-note {
+    color: var(--porcelain-faint);
+    font-size: 13px;
+  }
+
+  .about-foot-note {
+    margin-top: var(--s3);
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--porcelain-faint);
+  }
+</style>

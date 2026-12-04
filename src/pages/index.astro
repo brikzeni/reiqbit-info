@@ -1,0 +1,53 @@
+---
+import { existsSync } from "node:fs";
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
+import IdentityRecords from "../components/IdentityRecords.astro";
+import ProofArchive from "../components/ProofArchive.astro";
+import Contact from "../components/Contact.astro";
+import Footer from "../components/Footer.astro";
+
+// User supplied assets appear automatically when dropped in at the exact
+// paths below. Until then the site shows honest empty states, never a
+// generated replacement image.
+function firstExisting(candidates: string[]): string | null {
+  for (const path of candidates) {
+    if (existsSync(`public${path}`)) return path;
+  }
+  return null;
+}
+
+const profileImage = firstExisting([
+  "/assets/profile.jpg",
+  "/assets/profile/profile.jpg",
+  "/assets/profile/profile.png",
+  "/assets/profile/profile.webp",
+]);
+
+const heroBanner = firstExisting([
+  "/assets/branding/hero-banner.jpg",
+  "/assets/branding/hero-banner.png",
+  "/assets/branding/hero-banner.webp",
+]);
+
+const suspiciousArtwork = firstExisting([
+  "/assets/suspicious-list.jpg",
+  "/assets/suspicious/suspicious-list.jpg",
+  "/assets/suspicious/suspicious-list.png",
+  "/assets/suspicious/suspicious-list.webp",
+]);
+---
+
+<Base>
+  <Nav />
+  <main id="main">
+    <Hero heroBanner={heroBanner} />
+    <About profileImage={profileImage} />
+    <IdentityRecords artwork={suspiciousArtwork} />
+    <ProofArchive />
+    <Contact />
+  </main>
+  <Footer />
+</Base>

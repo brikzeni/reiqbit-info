@@ -1,0 +1,208 @@
+---
+import proofs from "../data/proofs.json";
+
+interface ProofEntry {
+  id: string;
+  image: string;
+  device: "mobile" | "desktop";
+  prize?: string | null;
+  organizer?: string | null;
+  date?: string | null;
+  postUrl?: string | null;
+}
+
+const entries = (proofs as { entries: ProofEntry[] }).entries;
+
+// Number within each device type: Mobile Proof 01, Desktop Proof 01, and so on.
+const counters = { mobile: 0, desktop: 0 };
+const labeled = entries.map((entry) => {
+  counters[entry.device] += 1;
+  const n = String(counters[entry.device]).padStart(2, "0");
+  const deviceLabel = entry.device === "mobile" ? "Mobile Proof" : "Desktop Proof";
+  return { ...entry, label: `${deviceLabel} ${n}` };
+});
+---
+
+<section class="section" id="proofs" aria-labelledby="proofs-heading">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-index">03</span>
+      <h2 class="section-title" id="proofs-heading">Proof Archive</h2>
+      <div class="section-rule" aria-hidden="true"></div>
+    </div>
+
+    <p class="section-intro reveal">
+      A small collection of giveaway proof, captured across mobile and desktop.
+    </p>
+    <p class="section-intro reveal">
+      This section documents wins, participation, and screenshots collected over time.
+    </p>
+
+    {
+      labeled.length === 0 ? (
+        <div class="empty reveal proofs-empty">
+          <span class="meta">Archive, awaiting entries</span>
+          <p>
+            No proofs have been added yet. Each win will appear here with its original
+            screenshot, the prize, the organizer, the date, and a link to the original
+            post on X.
+          </p>
+        </div>
+      ) : (
+        <div class="proof-masonry">
+          {labeled.map((entry) => (
+            <article class="proof-item reveal">
+              <button
+                type="button"
+                class="proof-btn"
+                data-lightbox-open
+                data-src={entry.image}
+                data-full={entry.image}
+                data-alt={`Giveaway proof screenshot, ${entry.device}`}
+                data-caption={entry.label}
+                aria-label={`Open ${entry.label} full screen`}
+              >
+                <img
+                  src={entry.image}
+                  alt={`Giveaway proof screenshot, ${entry.device}`}
+                  loading="lazy"
+                />
+              </button>
+              <div class="proof-meta">
+                <p class="meta proof-no">{entry.label}</p>
+                {entry.prize && <h3 class="proof-prize">{entry.prize}</h3>}
+                {(entry.organizer || entry.date) && (
+                  <dl class="proof-facts">
+                    {entry.organizer && (
+                      <div>
+                        <dt>Organizer</dt>
+                        <dd>{entry.organizer}</dd>
+                      </div>
+                    )}
+                    {entry.date && (
+                      <div>
+                        <dt>Date</dt>
+                        <dd>
+                          <time datetime={entry.date}>{entry.date}</time>
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
+                )}
+                {entry.postUrl && (
+                  <a class="proof-link" href={entry.postUrl} target="_blank" rel="noopener noreferrer">
+                    View original post <span aria-hidden="true">-&gt;</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .section-intro + .section-intro {
+    margin-top: var(--s2);
+  }
+
+  .proofs-empty {
+    margin-top: var(--s6);
+  }
+
+  /* Masonry columns: tall mobile shots stay tall, wide desktop shots stay
+     wide. Natural aspect ratios only, no cropping, no fixed heights. */
+  .proof-masonry {
+    margin-top: var(--s6);
+    columns: 1;
+    column-gap: var(--s4);
+  }
+
+  @media (min-width: 768px) {
+    .proof-masonry {
+      columns: 2;
+    }
+  }
+
+  .proof-item {
+    break-inside: avoid;
+    margin-bottom: var(--s6);
+  }
+
+  .proof-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    background: var(--navy-2);
+    cursor: zoom-in;
+    border-radius: var(--radius);
+  }
+
+  .proof-btn img {
+    width: 100%;
+    height: auto;
+    transition: opacity 0.3s ease;
+  }
+
+  .proof-btn:hover img {
+    opacity: 0.92;
+  }
+
+  .proof-meta {
+    padding-top: var(--s2);
+  }
+
+  .proof-no {
+    color: var(--rei-blue);
+  }
+
+  .proof-prize {
+    font-family: var(--font-display);
+    font-size: 24px;
+    margin-top: 8px;
+  }
+
+  .proof-facts {
+    margin-top: var(--s2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+  }
+
+  .proof-facts div {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+
+  .proof-facts dt {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--porcelain-faint);
+  }
+
+  .proof-facts dd {
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .proof-link {
+    display: inline-block;
+    margin-top: var(--s2);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rei-blue);
+  }
+
+  .proof-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

@@ -1,0 +1,431 @@
+/* reiqbit.info design system. See DESIGN.md for the full token reference. */
+
+@import "@fontsource/bodoni-moda/400.css";
+@import "@fontsource/bodoni-moda/500.css";
+@import "@fontsource/bodoni-moda/600.css";
+@import "@fontsource/bodoni-moda/400-italic.css";
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/* Noto Serif JP, subset to the three glyphs used on this site only
+   (零号機, U+96F6 U+53F7 U+6A5F). Subset files were produced from the
+   @fontsource/noto-serif-jp package with fontTools pyftsubset and live in
+   public/fonts/. The full package ships ~200 subsets and is not imported. */
+@font-face {
+  font-family: "Noto Serif JP";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/noto-serif-jp-400-subset.woff2") format("woff2");
+  unicode-range: U+96F6, U+53F7, U+6A5F;
+}
+
+@font-face {
+  font-family: "Noto Serif JP";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/noto-serif-jp-600-subset.woff2") format("woff2");
+  unicode-range: U+96F6, U+53F7, U+6A5F;
+}
+
+:root {
+  /* Color */
+  --navy: #080d19;
+  --navy-2: #0c1322;
+  --navy-3: #111a2e;
+  --rei-blue: #a4c9e8;
+  --rei-blue-dim: #7fa8c9;
+  --porcelain: #e8eaf0;
+  --porcelain-dim: #b9bec9;
+  --porcelain-faint: #7d8390;
+  --crimson: #b82e3c;
+  --crimson-text: #d95b66; /* lighter crimson for small text, 5.2:1 on navy */
+  --orange: #d87a35;
+  --line: rgba(232, 234, 240, 0.14);
+  --line-strong: rgba(232, 234, 240, 0.28);
+
+  /* Type */
+  --font-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+  --font-jp: "Noto Serif JP", serif;
+
+  /* Spacing, 8 point system */
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s5: 40px;
+  --s6: 48px;
+  --s8: 64px;
+  --s10: 80px;
+  --s12: 96px;
+  --s16: 128px;
+
+  --max: 1200px;
+  --radius: 2px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--porcelain);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+body::before {
+  /* Subtle paper grain, fixed, barely there. */
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--rei-blue);
+  color: var(--navy);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--rei-blue);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: var(--s2);
+  top: -64px;
+  z-index: 200;
+  background: var(--rei-blue);
+  color: var(--navy);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  padding: 10px 16px;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: var(--s2);
+}
+
+/* Layout */
+.wrap {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding-left: var(--s3);
+  padding-right: var(--s3);
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    padding-left: var(--s5);
+    padding-right: var(--s5);
+  }
+}
+
+/* Technical labels */
+.meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--porcelain-faint);
+}
+
+.meta .accent {
+  color: var(--rei-blue);
+}
+
+.meta .crimson {
+  color: var(--crimson-text);
+}
+
+/* Section shell */
+.section {
+  padding-top: var(--s12);
+  padding-bottom: var(--s12);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: var(--s6);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-top: var(--s16);
+    padding-bottom: var(--s16);
+  }
+}
+
+.section-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--s2);
+  align-items: baseline;
+  margin-bottom: var(--s6);
+}
+
+.section-index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--rei-blue);
+}
+
+.section-title {
+  font-size: clamp(32px, 5vw, 48px);
+}
+
+.section-rule {
+  grid-column: 1 / -1;
+  height: 1px;
+  background: var(--line);
+  margin-top: var(--s2);
+}
+
+.section-intro {
+  max-width: 56ch;
+  color: var(--porcelain-dim);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Buttons, sharp corners, no pills */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 14px 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--porcelain);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background 0.25s ease;
+}
+
+.btn:hover {
+  border-color: var(--rei-blue);
+  color: var(--rei-blue);
+}
+
+.btn-solid {
+  background: var(--rei-blue);
+  border-color: var(--rei-blue);
+  color: var(--navy);
+}
+
+.btn-solid:hover {
+  background: var(--porcelain);
+  border-color: var(--porcelain);
+  color: var(--navy);
+}
+
+.btn .btn-arrow {
+  font-family: var(--font-mono);
+  transition: transform 0.25s ease;
+}
+
+.btn:hover .btn-arrow {
+  transform: translateX(3px);
+}
+
+/* Reveal on scroll, subtle and fast */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Empty states, honest and quiet */
+.empty {
+  border: 1px dashed var(--line-strong);
+  padding: var(--s8) var(--s4);
+  text-align: center;
+}
+
+.empty p {
+  max-width: 46ch;
+  margin: 0 auto;
+  color: var(--porcelain-dim);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.empty .meta {
+  display: block;
+  margin-bottom: var(--s2);
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy);
+  padding: var(--s3);
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox figure {
+  margin: 0;
+  max-width: min(1100px, 94vw);
+  max-height: 88vh;
+  overflow: auto;
+}
+
+.lightbox img {
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.lightbox-controls {
+  position: absolute;
+  top: var(--s3);
+  left: var(--s3);
+  display: flex;
+  gap: 8px;
+}
+
+.lightbox-controls button {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--porcelain);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+
+.lightbox-controls button:hover {
+  border-color: var(--rei-blue);
+  color: var(--rei-blue);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: var(--s3);
+  right: var(--s3);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--porcelain);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+
+.lightbox-close:hover {
+  border-color: var(--rei-blue);
+  color: var(--rei-blue);
+}
+
+.lightbox-hint {
+  position: absolute;
+  bottom: var(--s3);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

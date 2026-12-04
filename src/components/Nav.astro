@@ -1,0 +1,210 @@
+---
+import { site, navItems } from "../data/site";
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="#top">
+      <span class="wordmark-mark" aria-hidden="true">R</span>
+      <span class="wordmark-text">reiqbit<span class="wordmark-dot">.</span>info</span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      data-nav-toggle
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="Open menu"
+    >
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" data-nav aria-label="Primary">
+      <ul>
+        {
+          navItems.map((item) => (
+            <li>
+              <a href={item.href}>
+                <span class="nav-index" aria-hidden="true">{item.index}</span>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="nav-social">
+        <a href={site.links.x} target="_blank" rel="noopener noreferrer">X</a>
+        <span aria-hidden="true">/</span>
+        <a href={site.links.telegram} target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8, 13, 25, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    gap: var(--s3);
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1;
+  }
+
+  .wordmark-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--rei-blue);
+    color: var(--rei-blue);
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .wordmark-text {
+    font-family: var(--font-display);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--porcelain);
+  }
+
+  .wordmark-dot {
+    color: var(--rei-blue);
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+
+  .nav-toggle span {
+    display: block;
+    height: 1px;
+    background: var(--porcelain);
+    transition: transform 0.25s ease;
+  }
+
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--navy-2);
+    border-bottom: 1px solid var(--line);
+    padding: var(--s3) var(--s3) var(--s4);
+  }
+
+  .site-nav.nav-open {
+    display: block;
+  }
+
+  .site-nav ul {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .site-nav a {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 4px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--porcelain-dim);
+    border-bottom: 1px solid var(--line);
+    transition: color 0.25s ease;
+  }
+
+  .site-nav a:hover {
+    color: var(--rei-blue);
+  }
+
+  .nav-index {
+    color: var(--rei-blue);
+    font-size: 11px;
+  }
+
+  .nav-social {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: var(--s3);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--porcelain-faint);
+  }
+
+  .nav-social a {
+    border-bottom: none;
+    padding: 0;
+    color: var(--porcelain);
+  }
+
+  @media (min-width: 900px) {
+    .nav-toggle {
+      display: none;
+    }
+
+    .site-nav {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: var(--s4);
+      background: transparent;
+      border-bottom: none;
+      padding: 0;
+    }
+
+    .site-nav ul {
+      flex-direction: row;
+      gap: var(--s3);
+    }
+
+    .site-nav a {
+      border-bottom: none;
+      padding: 4px 0;
+    }
+
+    .nav-social {
+      margin-top: 0;
+      padding-left: var(--s3);
+      border-left: 1px solid var(--line);
+    }
+  }
+</style>
