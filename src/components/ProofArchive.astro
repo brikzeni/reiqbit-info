@@ -22,16 +22,13 @@ const labeled = entries.map((entry) => {
   return { ...entry, label: `${deviceLabel} ${n}` };
 });
 
-// v3.1: the gallery is grouped by device, mobile first, so the two
-// phone captures sit together and the two laptop captures sit together
-// instead of interleaving in one masonry flow.
+// v3.2: the gallery is one editorial composition. The left column holds
+// the two mobile captures side by side; the right column stacks the two
+// desktop captures. Both columns are top-aligned, so the group titles
+// and first images start on the same line. Proof files, records, and
+// links are unchanged.
 const mobileEntries = labeled.filter((entry) => entry.device === "mobile");
 const desktopEntries = labeled.filter((entry) => entry.device === "desktop");
-
-const proofGroups = [
-  { device: "mobile" as const, title: "mobile", items: mobileEntries },
-  { device: "desktop" as const, title: "desktop", items: desktopEntries },
-].filter((group) => group.items.length > 0);
 ---
 
 <section class="section" id="proofs" aria-labelledby="proofs-heading">
@@ -60,61 +57,116 @@ const proofGroups = [
           </p>
         </div>
       ) : (
-        <div class="proof-groups">
-          {proofGroups.map((group) => (
-            <section class="proof-group" aria-label={`${group.title} screenshots`}>
-              <h3 class="proof-group-title">{group.title}</h3>
-              <div class="proof-grid">
-                {group.items.map((entry) => (
-                  <article class="proof-item reveal">
-                    <button
-                      type="button"
-                      class="proof-btn"
-                      data-lightbox-open
-                      data-src={entry.image}
-                      data-full={entry.image}
-                      data-alt={`Device screenshot, ${entry.device}`}
-                      data-caption={entry.label}
-                      aria-label={`Open ${entry.label} full screen`}
-                    >
-                      <img
-                        src={entry.image}
-                        alt={`Device screenshot, ${entry.device}`}
-                        loading="lazy"
-                      />
-                    </button>
-                    <div class="proof-meta">
-                      <p class="meta proof-no">{entry.label}</p>
-                      {entry.prize && <h3 class="proof-prize">{entry.prize}</h3>}
-                      {(entry.organizer || entry.date) && (
-                        <dl class="proof-facts">
-                          {entry.organizer && (
-                            <div>
-                              <dt>Organizer</dt>
-                              <dd>{entry.organizer}</dd>
-                            </div>
-                          )}
-                          {entry.date && (
-                            <div>
-                              <dt>Date</dt>
-                              <dd>
-                                <time datetime={entry.date}>{entry.date}</time>
-                              </dd>
-                            </div>
-                          )}
-                        </dl>
-                      )}
-                      {entry.postUrl && (
-                        <a class="proof-link" href={entry.postUrl} target="_blank" rel="noopener noreferrer">
-                          View original post <span aria-hidden="true">-&gt;</span>
-                        </a>
-                      )}
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
-          ))}
+        <div class="proof-gallery">
+          <section class="proof-col" aria-label="mobile screenshots">
+            <h3 class="proof-group-title">mobile</h3>
+            <div class="proof-mobile-row">
+              {mobileEntries.map((entry) => (
+                <article class="proof-item reveal">
+                  <button
+                    type="button"
+                    class="proof-btn"
+                    data-lightbox-open
+                    data-src={entry.image}
+                    data-full={entry.image}
+                    data-alt={`Device screenshot, ${entry.device}`}
+                    data-caption={entry.label}
+                    aria-label={`Open ${entry.label} full screen`}
+                  >
+                    <img
+                      src={entry.image}
+                      alt={`Device screenshot, ${entry.device}`}
+                      width="717"
+                      height="1600"
+                      loading="lazy"
+                    />
+                  </button>
+                  <div class="proof-meta">
+                    <p class="meta proof-no">{entry.label}</p>
+                    {entry.prize && <h3 class="proof-prize">{entry.prize}</h3>}
+                    {(entry.organizer || entry.date) && (
+                      <dl class="proof-facts">
+                        {entry.organizer && (
+                          <div>
+                            <dt>Organizer</dt>
+                            <dd>{entry.organizer}</dd>
+                          </div>
+                        )}
+                        {entry.date && (
+                          <div>
+                            <dt>Date</dt>
+                            <dd>
+                              <time datetime={entry.date}>{entry.date}</time>
+                            </dd>
+                          </div>
+                        )}
+                      </dl>
+                    )}
+                    {entry.postUrl && (
+                      <a class="proof-link" href={entry.postUrl} target="_blank" rel="noopener noreferrer">
+                        View original post <span aria-hidden="true">-&gt;</span>
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section class="proof-col" aria-label="desktop screenshots">
+            <h3 class="proof-group-title">desktop</h3>
+            <div class="proof-desktop-stack">
+              {desktopEntries.map((entry) => (
+                <article class="proof-item reveal">
+                  <button
+                    type="button"
+                    class="proof-btn"
+                    data-lightbox-open
+                    data-src={entry.image}
+                    data-full={entry.image}
+                    data-alt={`Device screenshot, ${entry.device}`}
+                    data-caption={entry.label}
+                    aria-label={`Open ${entry.label} full screen`}
+                  >
+                    <img
+                      src={entry.image}
+                      alt={`Device screenshot, ${entry.device}`}
+                      width="1366"
+                      height="768"
+                      loading="lazy"
+                    />
+                  </button>
+                  <div class="proof-meta">
+                    <p class="meta proof-no">{entry.label}</p>
+                    {entry.prize && <h3 class="proof-prize">{entry.prize}</h3>}
+                    {(entry.organizer || entry.date) && (
+                      <dl class="proof-facts">
+                        {entry.organizer && (
+                          <div>
+                            <dt>Organizer</dt>
+                            <dd>{entry.organizer}</dd>
+                          </div>
+                        )}
+                        {entry.date && (
+                          <div>
+                            <dt>Date</dt>
+                            <dd>
+                              <time datetime={entry.date}>{entry.date}</time>
+                            </dd>
+                          </div>
+                        )}
+                      </dl>
+                    )}
+                    {entry.postUrl && (
+                      <a class="proof-link" href={entry.postUrl} target="_blank" rel="noopener noreferrer">
+                        View original post <span aria-hidden="true">-&gt;</span>
+                      </a>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
         </div>
       )
     }
@@ -136,15 +188,27 @@ const proofGroups = [
     margin-top: var(--s6);
   }
 
-  /* Grouped gallery: one group per device, each a two-column grid.
-     Tall mobile shots stay tall, wide desktop shots stay wide. Natural
-     aspect ratios only, no cropping, no fixed heights. */
-  .proof-groups {
+  /* Editorial gallery: one row of two columns on wide screens. The
+     mobile column holds its two tall captures side by side, each
+     capped near 200-240px wide; the desktop column stacks its two
+     wide captures. The columns are top-aligned, so both group titles
+     and both first images start on the same line; the shorter mobile
+     column simply ends earlier, which reads as intentional editorial
+     asymmetry. Natural aspect ratios only, no cropping, no fixed
+     heights. On phones the two columns stack, with the mobile pair
+     still side by side. */
+  .proof-gallery {
     margin-top: var(--s6);
+    display: grid;
+    gap: var(--s6);
   }
 
-  .proof-group + .proof-group {
-    margin-top: var(--s8);
+  @media (min-width: 900px) {
+    .proof-gallery {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--s4);
+      align-items: start;
+    }
   }
 
   .proof-group-title {
@@ -152,15 +216,26 @@ const proofGroups = [
     margin-bottom: var(--s3);
   }
 
-  .proof-grid {
-    display: grid;
-    gap: var(--s4);
+  .proof-mobile-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
   }
 
-  @media (min-width: 768px) {
-    .proof-grid {
-      grid-template-columns: 1fr 1fr;
+  .proof-mobile-row .proof-item {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 900px) {
+    .proof-mobile-row .proof-item {
+      flex: 0 1 240px;
     }
+  }
+
+  .proof-desktop-stack {
+    display: grid;
+    gap: var(--s3);
   }
 
   .proof-item {

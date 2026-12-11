@@ -36,18 +36,21 @@ const { artwork } = Astro.props;
                 class="artwork-btn"
                 data-lightbox-open
                 data-src={artwork}
-                data-full={artwork}
+                data-full="/assets/suspicious-list-transparent-v2.webp"
                 data-alt="reiqbit's sus list artwork, a personal archive of previous X accounts"
                 data-caption="reiqbit's sus list"
                 aria-label="Open reiqbit's sus list artwork full screen"
               >
-                <img
-                  src={artwork}
-                  alt="reiqbit's sus list artwork, a personal archive of previous X accounts"
-                  width="1122"
-                  height="1402"
-                  loading="lazy"
-                />
+                <picture>
+                  <source srcset="/assets/suspicious-list-transparent-v2.webp" type="image/webp" />
+                  <img
+                    src={artwork}
+                    alt="reiqbit's sus list artwork, a personal archive of previous X accounts"
+                    width="1122"
+                    height="1402"
+                    loading="lazy"
+                  />
+                </picture>
               </button>
             </figure>
           ) : null
@@ -79,7 +82,7 @@ const { artwork } = Astro.props;
   @media (min-width: 900px) {
     .previous-grid {
       grid-template-columns: 5fr 6fr;
-      gap: var(--s10);
+      gap: var(--s8);
       align-items: center;
     }
     .artwork-figure {
@@ -108,8 +111,9 @@ const { artwork } = Astro.props;
     margin-top: var(--s3);
     font-size: 16px;
     line-height: 1.7;
-    color: var(--ink-soft);
+    color: var(--ink);
     max-width: 46ch;
+    text-wrap: pretty;
   }
 
   .artwork-figure {

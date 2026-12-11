@@ -60,13 +60,17 @@ import { site } from "../data/site";
     grid-template-columns: auto 1fr auto;
     gap: 16px;
     align-items: center;
-    padding: 20px 4px;
+    padding: 22px 4px;
     border-bottom: 1px solid var(--line);
     transition: background 0.25s ease;
   }
 
   .contact-row:hover {
     background: var(--sage-2);
+  }
+
+  .contact-row:hover .contact-icon {
+    background: var(--ivory);
   }
 
   .contact-icon {
@@ -77,6 +81,7 @@ import { site } from "../data/site";
     height: 48px;
     border: 1px solid var(--line-strong);
     color: var(--ink);
+    transition: background 0.25s ease;
   }
 
   .contact-text {

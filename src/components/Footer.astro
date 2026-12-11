@@ -17,11 +17,14 @@ const year = new Date().getFullYear();
         src="/assets/profile-transparent-v2.png"
         alt=""
         aria-hidden="true"
-        width="64"
-        height="64"
+        width="80"
+        height="80"
         loading="lazy"
       />
       <p class="meta">&copy; {year} reiqbit.</p>
+      <a class="footer-top" href="#top">
+        back to top <span aria-hidden="true">&uarr;</span>
+      </a>
     </div>
   </div>
 
@@ -31,11 +34,14 @@ const year = new Date().getFullYear();
       <button type="button" data-lightbox-zoom-out aria-label="Zoom out">-</button>
       <button type="button" data-lightbox-zoom-in aria-label="Zoom in">+</button>
     </div>
+    <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-prev aria-label="Previous image">&lsaquo;</button>
+    <button type="button" class="lightbox-nav lightbox-next" data-lightbox-next aria-label="Next image">&rsaquo;</button>
     <figure>
       <img src="" alt="" />
       <figcaption class="meta" data-lightbox-caption style="display:block; text-align:center; margin-top:16px;"></figcaption>
     </figure>
-    <p class="meta lightbox-hint">Click image or + to zoom · Esc to close</p>
+    <p class="meta lightbox-counter" data-lightbox-counter></p>
+    <p class="meta lightbox-hint">Click image or + to zoom &middot; &larr; &rarr; to browse &middot; Esc to close</p>
   </div>
 </footer>
 
@@ -80,7 +86,7 @@ const year = new Date().getFullYear();
   .footer-meta {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
     align-items: flex-start;
   }
 
@@ -88,8 +94,23 @@ const year = new Date().getFullYear();
      used in About, shown small and quiet. Decorative only (aria-hidden,
      empty alt), no border, no background, no shadow. */
   .footer-mark {
-    width: 56px;
-    height: 56px;
+    width: 80px;
+    height: 80px;
+  }
+
+  /* Discreet back-to-top link, aligned with the copyright. */
+  .footer-top {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .footer-top:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 
   @media (min-width: 900px) {

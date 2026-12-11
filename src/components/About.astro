@@ -42,14 +42,17 @@ const { profileImage } = Astro.props;
       {
         profileImage ? (
           <figure class="about-portrait reveal">
-            <img
-              src={profileImage}
-              alt="Profile picture of reiqbit, the original character mascot"
-              width="1254"
-              height="1254"
-              loading="eager"
-              fetchpriority="high"
-            />
+            <picture>
+              <source srcset="/assets/profile-transparent-v2.webp" type="image/webp" />
+              <img
+                src={profileImage}
+                alt="Profile picture of reiqbit, the original character mascot"
+                width="1254"
+                height="1254"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </picture>
           </figure>
         ) : (
           <div class="about-portrait about-portrait-empty reveal" role="img" aria-label="Profile picture of reiqbit, to be added">
@@ -91,7 +94,7 @@ const { profileImage } = Astro.props;
   @media (min-width: 900px) {
     .about-grid {
       grid-template-columns: 7fr 5fr;
-      gap: var(--s8);
+      gap: var(--s6);
       /* Centre the copy against the portrait, so the two read as one
          composition instead of the copy ending early with empty space
          below it. */
@@ -105,13 +108,10 @@ const { profileImage } = Astro.props;
 
   .about-copy p {
     font-size: 16px;
-    line-height: 1.7;
-    color: var(--ink-soft);
-    max-width: 58ch;
-  }
-
-  .about-copy p:first-child {
+    line-height: 1.75;
     color: var(--ink);
+    max-width: 58ch;
+    text-wrap: pretty;
   }
 
   .about-closing {
@@ -158,15 +158,18 @@ const { profileImage } = Astro.props;
 
   .fact-row dd {
     margin: 0;
-    font-size: 16px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.55;
   }
 
-  @media (min-width: 900px) {
+  /* Three columns on medium screens, so no cell gets squeezed below
+     a readable width; five balanced columns only once the page is
+     wide enough for each value to sit comfortably. */
+  @media (min-width: 700px) {
     .about-facts dl {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: var(--s3);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--s3) var(--s4);
     }
 
     .fact-row {
@@ -180,7 +183,13 @@ const { profileImage } = Astro.props;
     }
 
     .fact-row dt {
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .about-facts dl {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
 
@@ -199,7 +208,7 @@ const { profileImage } = Astro.props;
   @media (min-width: 900px) {
     .about-portrait {
       margin: 0;
-      max-width: 440px;
+      max-width: 420px;
     }
   }
 

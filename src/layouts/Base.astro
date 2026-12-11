@@ -46,7 +46,7 @@ const ogImage = `${site.url}assets/branding/header-chibi-transparent-v2.png`;
 
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/assets/profile-180.png" />
-    <link rel="preload" as="image" href="/assets/branding/header-chibi-transparent-v2.png" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" imagesrcset="/assets/branding/header-chibi-transparent-v2-920.webp 920w, /assets/branding/header-chibi-transparent-v2.webp 1983w" imagesizes="(max-width: 920px) 100vw, 920px" fetchpriority="high" />
     <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
   </head>
   <body>
@@ -72,13 +72,67 @@ const ogImage = `${site.url}assets/branding/header-chibi-transparent-v2.png`;
         revealEls.forEach((el) => el.classList.add("is-visible"));
       }
 
-      // Mobile navigation.
+      // Active-section indicator: the nav link for the section currently
+      // in the middle of the viewport gets .active and aria-current.
+      // Scroll-based, not intersection-based: the records section is
+      // shorter than the viewport band an observer would use, so the
+      // next section kept winning. The active section is the last one
+      // whose top has passed a line just below the sticky header.
+      const navLinks = [...document.querySelectorAll<HTMLElement>(".site-nav a[href^='#']")];
+      const navSections = navLinks
+        .map((link) => ({
+          href: link.getAttribute("href") || "",
+          el: document.querySelector(link.getAttribute("href") || ""),
+        }))
+        .filter((item) => item.el !== null);
+      function setActiveNav(href: string | null) {
+        for (const link of navLinks) {
+          const isActive = href !== null && link.getAttribute("href") === href;
+          link.classList.toggle("active", isActive);
+          if (isActive) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        }
+      }
+      let spyTicking = false;
+      function updateActiveNav() {
+        spyTicking = false;
+        if (window.scrollY < 120) {
+          setActiveNav(null);
+          return;
+        }
+        const line = 160;
+        let active: string | null = null;
+        for (const item of navSections) {
+          const top = (item.el as HTMLElement).getBoundingClientRect().top;
+          if (top <= line) active = item.href;
+        }
+        setActiveNav(active);
+      }
+      window.addEventListener("scroll", () => {
+        if (!spyTicking) {
+          spyTicking = true;
+          requestAnimationFrame(updateActiveNav);
+        }
+      }, { passive: true });
+      updateActiveNav();
+
+      // Mobile navigation: toggle, Escape closes, clicking outside
+      // closes, focus moves into the menu on open and back to the
+      // toggle on close.
       const navToggle = document.querySelector<HTMLButtonElement>("[data-nav-toggle]");
       const nav = document.querySelector<HTMLElement>("[data-nav]");
+      function setMenu(open: boolean) {
+        nav?.classList.toggle("nav-open", open);
+        navToggle?.setAttribute("aria-expanded", String(open));
+        navToggle?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        if (open) {
+          nav?.querySelector<HTMLElement>("a")?.focus();
+        } else {
+          navToggle?.focus();
+        }
+      }
       navToggle?.addEventListener("click", () => {
-        const open = nav?.classList.toggle("nav-open") ?? false;
-        navToggle.setAttribute("aria-expanded", String(open));
-        navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        setMenu(!(nav?.classList.contains("nav-open") ?? false));
       });
       nav?.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => {
@@ -86,11 +140,21 @@ const ogImage = `${site.url}assets/branding/header-chibi-transparent-v2.png`;
           navToggle?.setAttribute("aria-expanded", "false");
         });
       });
+      document.addEventListener("click", (event) => {
+        if (!nav?.classList.contains("nav-open")) return;
+        const target = event.target as Node;
+        if (!nav.contains(target) && !navToggle?.contains(target)) setMenu(false);
+      });
 
-      // Lightbox, shared by the account list artwork and proof images.
+      // Lightbox gallery, shared by the account list artwork and proof
+      // images. Every trigger on the page forms one ordered gallery, so
+      // previous/next walks through the artwork and the four proofs.
       const lightbox = document.querySelector<HTMLElement>("[data-lightbox]");
       const lightboxImg = lightbox?.querySelector<HTMLImageElement>("img");
       const lightboxCaption = lightbox?.querySelector<HTMLElement>("[data-lightbox-caption]");
+      const lightboxCounter = lightbox?.querySelector<HTMLElement>("[data-lightbox-counter]");
+      const triggers = [...document.querySelectorAll<HTMLElement>("[data-lightbox-open]")];
+      let currentIndex = 0;
       let lastTrigger: HTMLElement | null = null;
       let zoomLevel = 1;
       const zoomSteps = [1, 1.5, 2, 3];
@@ -107,14 +171,22 @@ const ogImage = `${site.url}assets/branding/header-chibi-transparent-v2.png`;
         applyZoom();
       }
 
-      function openLightbox(src: string, alt: string, caption: string) {
-        if (!lightbox || !lightboxImg) return;
-        lastTrigger = document.activeElement as HTMLElement | null;
-        lightboxImg.src = src;
-        lightboxImg.alt = alt;
+      function showItem(index: number) {
+        if (!lightbox || !lightboxImg || triggers.length === 0) return;
+        currentIndex = (index + triggers.length) % triggers.length;
+        const trigger = triggers[currentIndex];
+        lightboxImg.src = trigger.dataset.full || trigger.dataset.src || "";
+        lightboxImg.alt = trigger.dataset.alt || "";
         zoomLevel = 1;
         applyZoom();
-        if (lightboxCaption) lightboxCaption.textContent = caption;
+        if (lightboxCaption) lightboxCaption.textContent = trigger.dataset.caption || "";
+        if (lightboxCounter) lightboxCounter.textContent = `${currentIndex + 1} / ${triggers.length}`;
+      }
+
+      function openLightbox(index: number) {
+        if (!lightbox) return;
+        lastTrigger = document.activeElement as HTMLElement | null;
+        showItem(index);
         lightbox.classList.add("open");
         document.body.style.overflow = "hidden";
         lightbox.querySelector<HTMLButtonElement>("[data-lightbox-close]")?.focus();
@@ -131,14 +203,8 @@ const ogImage = `${site.url}assets/branding/header-chibi-transparent-v2.png`;
         lastTrigger?.focus();
       }
 
-      document.querySelectorAll<HTMLElement>("[data-lightbox-open]").forEach((trigger) => {
-        trigger.addEventListener("click", () => {
-          openLightbox(
-            trigger.dataset.full || trigger.dataset.src || "",
-            trigger.dataset.alt || "",
-            trigger.dataset.caption || ""
-          );
-        });
+      triggers.forEach((trigger, index) => {
+        trigger.addEventListener("click", () => openLightbox(index));
       });
 
       lightboxImg?.addEventListener("click", () => {
@@ -153,12 +219,20 @@ const ogImage = `${site.url}assets/branding/header-chibi-transparent-v2.png`;
         const i = zoomSteps.indexOf(zoomLevel);
         setZoom(zoomSteps[Math.max(i - 1, 0)]);
       });
+      lightbox?.querySelector("[data-lightbox-prev]")?.addEventListener("click", () => showItem(currentIndex - 1));
+      lightbox?.querySelector("[data-lightbox-next]")?.addEventListener("click", () => showItem(currentIndex + 1));
       lightbox?.querySelector("[data-lightbox-close]")?.addEventListener("click", closeLightbox);
       lightbox?.addEventListener("click", (event) => {
         if (event.target === lightbox) closeLightbox();
       });
       document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && lightbox?.classList.contains("open")) closeLightbox();
+        if (lightbox?.classList.contains("open")) {
+          if (event.key === "Escape") closeLightbox();
+          else if (event.key === "ArrowRight") showItem(currentIndex + 1);
+          else if (event.key === "ArrowLeft") showItem(currentIndex - 1);
+        } else if (event.key === "Escape" && nav?.classList.contains("nav-open")) {
+          setMenu(false);
+        }
       });
     </script>
   </body>

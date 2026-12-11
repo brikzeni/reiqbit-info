@@ -114,6 +114,9 @@ import { site, navItems } from "../data/site";
     transition: transform 0.25s ease;
   }
 
+  /* Elegant mobile menu: the open panel reads as a continuation of
+     the header, with roomy rows and a clear close state on the toggle
+     (the two lines become an X). */
   .site-nav {
     display: none;
     position: absolute;
@@ -127,6 +130,14 @@ import { site, navItems } from "../data/site";
 
   .site-nav.nav-open {
     display: block;
+  }
+
+  .nav-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
   }
 
   .site-nav ul {
@@ -149,6 +160,21 @@ import { site, navItems } from "../data/site";
   }
 
   .site-nav a:hover {
+    color: var(--ink);
+  }
+
+  /* Active-section indicator: the link for the section in view reads
+     in ink with a short underline, both on desktop and in the mobile
+     menu. The same state is mirrored with aria-current in JS. */
+  .site-nav a.active {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--ink);
+  }
+
+  .site-nav a.active .nav-index {
     color: var(--ink);
   }
 
@@ -194,7 +220,7 @@ import { site, navItems } from "../data/site";
 
     .site-nav ul {
       flex-direction: row;
-      gap: 20px;
+      gap: 24px;
     }
 
     /* The header social links duplicate the hero buttons, the contact
@@ -206,7 +232,7 @@ import { site, navItems } from "../data/site";
 
     .site-nav a {
       border-bottom: none;
-      padding: 4px 0;
+      padding: 6px 0;
     }
 
     .nav-social {

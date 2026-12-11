@@ -256,7 +256,7 @@ ol {
 
 .section-intro {
   max-width: 56ch;
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: 16px;
   line-height: 1.7;
   text-wrap: balance;
@@ -266,11 +266,14 @@ ol {
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
+  min-height: 48px;
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 700;
-  padding: 14px 22px;
+  letter-spacing: 0.01em;
+  padding: 15px 26px;
   border: 1px solid var(--ink);
   border-radius: var(--radius);
   color: var(--ink);
@@ -279,7 +282,8 @@ ol {
   transition:
     border-color 0.25s ease,
     color 0.25s ease,
-    background 0.25s ease;
+    background 0.25s ease,
+    transform 0.25s ease;
 }
 
 .btn:hover {
@@ -347,15 +351,23 @@ ol {
   position: fixed;
   inset: 0;
   z-index: 300;
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
   background: var(--sage);
   padding: var(--s3);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
 }
 
 .lightbox.open {
-  display: flex;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
 
 .lightbox figure {
@@ -369,6 +381,7 @@ ol {
   width: 100%;
   height: auto;
   cursor: zoom-in;
+  transition: transform 0.3s ease;
 }
 
 .lightbox-controls {
@@ -428,6 +441,52 @@ ol {
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
+}
+
+.lightbox-counter {
+  position: absolute;
+  bottom: var(--s3);
+  left: var(--s3);
+}
+
+/* Previous/next navigation inside the viewer. */
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.lightbox-nav:hover {
+  border-color: var(--ink);
+  background: var(--sage-2);
+}
+
+.lightbox-prev {
+  left: var(--s3);
+}
+
+.lightbox-next {
+  right: var(--s3);
+}
+
+@media (max-width: 640px) {
+  .lightbox-hint {
+    display: none;
+  }
 }
 
 .lightbox .meta {

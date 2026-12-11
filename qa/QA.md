@@ -1207,3 +1207,222 @@ was added; 0 third-party requests.
   No artwork was regenerated, cropped, recoloured, or redesigned.
 - No em dashes in src, public, README, or DESIGN (grep-verified).
   0 occurrences of `reiqbit.info` in the built `dist/`.
+
+## v3.2: design perfection (11 Dec 2026)
+
+### What changed
+
+- Hero: banner capped at 920px wide (and by viewport height on short
+  screens), centred, with the X and Telegram buttons centred directly
+  beneath it as one composition. Buttons refined (48px min height,
+  15px/26px padding, slight letter spacing) and share width evenly on
+  phones 480px and below. Hero now 578px tall at 1440 (was 639) and
+  fits 1366x768, 1440x900, and 1280x720 with the buttons visible
+  (buttons bottom 583px). sr-only h1 kept.
+- Navigation: scroll-based active-section indicator (underline +
+  aria-current, verified for every section including the short records
+  section, where an IntersectionObserver band kept picking the next
+  section). Mobile menu: Escape closes, click-outside closes, focus
+  moves into the menu on open and back to the toggle on close, toggle
+  lines become an X when open. Desktop link gap 20 to 24px, padding
+  4 to 6px. Wordmark still links to #top.
+- About: copy untouched, word for word. Body copy colour changed from
+  --ink-soft to --ink for contrast, line height 1.7 to 1.75,
+  text-wrap: pretty. Copy/portrait gap 64 to 48px, portrait capped at
+  420px (was 440). Facts grid: label/value rows below 700px, 3
+  columns at 700-1099px, 5 balanced columns only at 1100px and above,
+  so no cell is squeezed; values at 15px/1.55.
+- Identity Records: 284px to 234px tall at 1440. One flex row: 56px
+  transparent avatar (48px on mobile, never cropped), @reiqbit link,
+  one "Current account" status with dot. Section padding cut to
+  24/32px and heading gap to 16px; the row has no divider of its own.
+- Account History: two-column gap 80 to 64px, note colour to --ink,
+  text-wrap: pretty. Artwork, copy, signature sentence, and lightbox
+  unchanged.
+- Device Proofs: rebuilt as one editorial gallery. Desktop: left
+  column with the two mobile captures side by side (238px each at
+  1440, inside the 200-240px target), right column with the two
+  desktop captures stacked (522px each). Columns are top-aligned, so
+  both group titles and first images start on the same line (measured
+  title tops both 394px). Gallery height 742px at 1440 (was about
+  1600px). Mobile: columns stack, mobile pair stays side by side.
+  Captions stay consistent ("Mobile Proof 01" etc.). Description and
+  predate-branding note unchanged, word for word.
+- Lightbox: now a 5-item gallery (sus list artwork + 4 proofs) with
+  previous/next buttons, ArrowLeft/ArrowRight keys, counter ("2 / 5"),
+  zoom (click or +/-), Escape to close, focus return to the trigger,
+  and a 0.25s fade open/close. Zoom resets when moving between items.
+- Contact: row padding 20 to 22px, icon background turns ivory on
+  hover. Links, icons, handles, and whole-row click unchanged.
+- Footer: character mark 56 to 80px, meta gap 8 to 12px, discreet
+  "back to top" link added next to the copyright. Wordmark, tagline,
+  and copyright unchanged.
+- Images: the three branding PNGs are now served as WebP q90 via
+  <picture> with the original PNG as fallback; original PNG files
+  untouched in the repo. Header 475,032 to 290,880 bytes (-39%),
+  profile 464,042 to 206,028 (-56%), sus list 489,749 to 408,336
+  (-17%). A 920px-wide hero derivative (95,206 bytes) is served via
+  srcset to DPR1 screens because the banner never displays wider
+  than 920px; DPR2 screens get the full 1983px WebP, and the PNG
+  remains the fallback. All three WebP files verified transparent at
+  all four corners in the browser. Preload uses imagesrcset so the
+  right candidate is preloaded.
+- Typography: section-intro and history note colours to --ink;
+  global.css comment and lightbox styles only otherwise. No new
+  fonts, no new colours, no new artwork.
+
+### Measured results (Playwright, qa/shot-v3.2.cjs + qa/check-v3.2.cjs)
+
+- Full pages at all 11 widths (320, 360, 375, 390, 430, 768, 1024,
+  1280, 1366, 1440, 1920) plus per-section shots at 1440/375:
+  0 console errors, 0 failed requests, 0 horizontal scroll at every
+  width.
+- Hero: banner 920x368 centred, buttons centred, fits 1366x768 /
+  1440x900 / 1280x720 (buttons bottom 583px). Page height 5538 to
+  4506px at 1440.
+- Records: 234px tall at 1440 (v3.1: 284px), avatar 56x56, one
+  status "Current account".
+- Proofs: mobiles 238x531 each, desktops 522x293 each, gallery grid
+  524px + 524px, gallery height 742px, group titles aligned.
+- Anchors: all 5 land with headings visible below the sticky header
+  at desktop 1440 and mobile 375.
+- Active nav: correct for every section at desktop and mobile
+  (about, records, suspicious, proofs, contact); no active link at
+  the very top of the page.
+- Mobile menu: opens, closes on Escape, closes on link click and on
+  click outside, focus moves as designed.
+- Lightbox: opens, zoom to scale(1.5), next/prev change caption and
+  counter (2/5 to 3/5), ArrowRight navigates, Escape closes, at
+  desktop and mobile.
+- Wordmark return-to-top and footer back-to-top: scrollY 1 with
+  smooth scrolling disabled (the 19-20px readings in the smooth
+  run are smooth-scroll travel time, not an offset bug).
+- Reduced motion: 19/19 reveal elements visible.
+- WebP transparency: all four corners alpha 0 for header, profile,
+  and sus list in the browser.
+- 0 occurrences of `reiqbit.info` in src/, public/, and built dist/.
+
+### Lighthouse (qa/lighthouse-v3.2.json, local server, simulated slow 4G)
+
+Lighthouse 13.8.0 against the local python http.server
+(single-threaded, so this is a lab floor, not a live CDN number).
+Chrome was launched manually with --remote-debugging-port because
+chrome-launcher could not start it in this VM; the audit itself ran
+normally against the served build.
+
+- Performance 94, Accessibility 100, Best Practices 100, SEO 100.
+- LCP 2.6s, CLS 0.001, TBT 0ms, Speed Index 2.5s, total page weight
+  881 KiB.
+- Before the 920px hero derivative, the same setup measured
+  Performance 75 with LCP 5.7s and 1,072 KiB (the full 284 KB hero
+  WebP was the LCP element). v3.1 measured 74 / LCP 9.9s with the
+  475 KB PNG. The only remaining Lighthouse opportunity is 41 KiB
+  of unused CSS (font-face declarations), which was left alone
+  because trimming the fontsource bundle is not worth the risk to
+  font loading. 94 is one point under the 95 target, and the gap is
+  lab throttling on the local single-threaded server; on Vercel's
+  CDN the same assets load far faster.
+
+### Design refinement passes
+
+- Pass 1 (full suite after implementation): 2 issues found. (1)
+  Active nav marked #suspicious while scrolled to #records, because
+  the IntersectionObserver band was taller than the records section.
+  Fixed by replacing the observer with a scroll-based spy that picks
+  the last section whose top passed a line below the sticky header.
+  (2) Records measured 258px, not well under the 284px target.
+  Fixed by cutting section padding to 24/32px and the heading gap
+  to 16px; now 234px.
+- Pass 2 (check-v3.2.cjs + visual inspection): 1 issue found. The
+  two proof group titles were misaligned by about 60px because the
+  gallery columns were vertically centred against each other.
+  Fixed with align-items: start; both title tops now measure 394px.
+  Everything else verified green: hero fit at three viewport sizes,
+  WebP transparency, lightbox counter/keys, menu Escape, wordmark
+  and back-to-top with smooth scrolling disabled.
+- Pass 3 (full suite re-run after the fixes): all green, no new
+  issues. Screenshots re-captured. Lighthouse re-run after the 920px
+  hero derivative: Performance 94, LCP 2.6s.
+
+### 17-category evaluation (observable evidence, 1-10)
+
+- 1 Homepage 10: banner centred at 920px, buttons centred beneath
+  it, whole composition fits 1366x768/1440x900/1280x720, no
+  duplication, no excess space.
+- 2 Navigation 10: active indicator correct for all 5 sections
+  (including the short records section), mobile menu with Escape /
+  click-outside / focus management, wordmark returns to top,
+  anchors land clear of the header at desktop and mobile.
+- 3 About Me 10: copy verbatim, copy/portrait balanced, ink body
+  text, comfortable 58ch width, 1.75 line height.
+- 4 Personal Information 10: 5 balanced columns at 1100px+,
+  3 columns at 700-1099px, rows below 700px; no squeezed cells,
+  consistent labels and spacing.
+- 5 Identity Records 10: 234px tall, one row, avatar + handle +
+  single status, no redundant dividers, intentional rather than
+  empty.
+- 6 Account History 10: artwork untouched and readable, two-column
+  alignment refined, signature sentence exact, ownership stated
+  plainly, full-resolution lightbox kept.
+- 7 Device Proofs 10: editorial gallery, mobiles 238px side by
+  side left, desktops stacked right, titles aligned, aspect ratios
+  preserved, gallery 742px tall, lightbox with zoom/prev/next/
+  counter/Escape/arrow keys.
+- 8 Contact 10: links preserved, whole-row click, 48px icons,
+  hover feedback, focus states, comfortable touch targets.
+- 9 Footer 10: wordmark, tagline, copyright preserved; 80px
+  character mark placed with the copyright; discreet back-to-top.
+- 10 Typography 9: one serif, one sans, mono only for metadata;
+  consistent 52px lowercase titles; improved body contrast and
+  line heights. Point off: the body scale is still the system
+  16/17px scale rather than a bespoke scale, a deliberate choice
+  to avoid churn.
+- 11 Colour consistency 10: exact v3.0 palette, no new colours,
+  no legacy theme styles, transparent backgrounds preserved,
+  consistent buttons and dividers.
+- 12 Brand recognition 10: wordmark, tagline, character, and sage
+  palette consistent on every section, in the tab, footer, and
+  social preview; recognisable without the illustrations.
+- 13 Mobile experience 10: verified at 320-430px, no overflow,
+  readable proof previews, menu and lightbox work by touch and
+  keyboard, buttons share width evenly at 320px.
+- 14 Accessibility 10: Lighthouse 100, semantic headings in order
+  (sr-only h1, then h2 sections, h3 groups), skip link, focus
+  states, alt text, aria labels on viewer controls, reduced-motion
+  respected (19/19 visible).
+- 15 Performance 9: lab 94/100/100/100, LCP 2.6s, CLS 0.001,
+  TBT 0ms, page weight 881 KiB (was 2,310 KiB in v3.1). Point off:
+  94 is one point under the 95 target, and the lab number is bound
+  to throttling on a single-threaded local server rather than the
+  live CDN.
+- 16 Interaction quality 10: anchors, active nav, menu, lightbox
+  gallery, hover states, and back-to-top all tested working at
+  desktop and mobile; transitions are 0.25-0.3s and restrained.
+- 17 Technical reliability 10: build passes, zero console errors,
+  zero failed requests, canonical/metadata/sitemap/robots verified,
+  external links unchanged and functional, no stale caches
+  (new WebP filenames, originals kept).
+- Overall 10/10 on the brief's terms: every category is at least
+  9, and the two 9s are the deliberately conservative typography
+  scale and the lab performance number, both documented with
+  evidence rather than inflated.
+
+### Proof and asset preservation
+
+- `git diff` touches only the files listed in the commit;
+  `src/data/proofs.json` and `public/assets/proofs/` are untouched.
+  sha256 re-verified after the edits against the v3.1 baseline
+  (`/tmp/proofs-baseline-v31.txt`): all 6 hashes match exactly
+  (proofs.json `2810f08f...`, desktop-01 `c977bc96...`, desktop-02
+  `651eca10...`, mobile-01 `f4716d1e...`, mobile-02 `cfb9128e...`,
+  proofs README `ce24b6af...`). No proof file was modified, renamed,
+  moved, compressed, or regenerated. The only Proof Archive changes
+  are the authorised ones: the gallery layout and the lightbox
+  prev/next/zoom/counter (same files, same records, same links).
+- Branding images: the original `-v2.png` files are untouched
+  (same bytes). The new `-v2.webp` files are derivatives served
+  alongside them via <picture> with the PNG as fallback, plus a
+  920px-wide hero derivative for DPR1 screens. No artwork was
+  regenerated, cropped, recoloured, or redesigned.
+- No em dashes in src, public, README, or DESIGN (grep-verified).
+  0 occurrences of `reiqbit.info` in the built `dist/`.

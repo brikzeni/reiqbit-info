@@ -4,7 +4,7 @@ import accounts from "../data/accounts.json";
 const { current, previous } = accounts;
 ---
 
-<section class="section section-compact" id="records" aria-labelledby="records-heading">
+<section class="section section-compact records-section" id="records" aria-labelledby="records-heading">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="section-index">02</span>
@@ -14,11 +14,22 @@ const { current, previous } = accounts;
 
     <div class="records-list reveal">
       {
-        /* v3.1: one row, one status. The handle links out; the single
-           status reads "Current account" with a dot. No record number,
-           no second "Current account" note, no doubled divider lines. */
+        /* v3.2: one intentional row. The transparent avatar (48-56px,
+           never cropped) sits next to the handle and the single
+           status, so the section reads as an identity line instead of
+           an empty record table. No record number, no second status,
+           no doubled divider lines. */
       }
       <article class="record-row record-current">
+        <img
+          class="record-avatar"
+          src="/assets/profile-transparent-v2.webp"
+          alt=""
+          aria-hidden="true"
+          width="56"
+          height="56"
+          loading="lazy"
+        />
         <h3 class="record-handle">
           <a href={current.url} target="_blank" rel="noopener noreferrer">{current.handle}</a>
         </h3>
@@ -56,32 +67,63 @@ const { current, previous } = accounts;
 </section>
 
 <style>
-  .records-list {
-    margin-top: var(--s4);
-  }
-
-  /* One compact row: handle left, status right. The section-head rule
-     above is the only top divider; the row closes with a bottom border
-     instead of repeating a top one. */
-  .record-row {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 4px 24px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--line);
-    align-items: baseline;
+  /* The tightest section on the page: less padding than the other
+     sections and a smaller gap under the heading, because a single
+     identity line needs no more room than that. */
+  .records-section {
+    padding-top: var(--s3);
+    padding-bottom: var(--s3);
   }
 
   @media (min-width: 768px) {
-    .record-row {
-      grid-template-columns: 1fr auto;
+    .records-section {
+      padding-top: var(--s4);
+      padding-bottom: var(--s4);
+    }
+  }
+
+  .records-section .section-head {
+    margin-bottom: var(--s2);
+  }
+
+  .records-list {
+    margin-top: 0;
+  }
+
+  /* One compact identity row: avatar, handle, status. No top or
+     bottom divider of its own; the section-head rule above is the
+     only line. */
+  .record-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 4px 0;
+  }
+
+  .record-avatar {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 auto;
+  }
+
+  @media (min-width: 768px) {
+    .record-avatar {
+      width: 56px;
+      height: 56px;
     }
   }
 
   .record-handle {
     font-family: var(--font-display);
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 600;
+  }
+
+  @media (min-width: 768px) {
+    .record-handle {
+      font-size: 28px;
+    }
   }
 
   .record-handle a {
@@ -105,6 +147,7 @@ const { current, previous } = accounts;
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    margin-left: auto;
   }
 
   .status-dot {

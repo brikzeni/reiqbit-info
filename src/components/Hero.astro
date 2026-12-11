@@ -23,14 +23,21 @@ const { headerImage } = Astro.props;
     {
       headerImage && (
         <figure class="hero-header-figure reveal">
-          <img
-            src={headerImage}
-            alt="reiqbit header artwork: three chibi illustrations of the original reiqbit character with the reiqbit wordmark and the tagline somewhere between blocks and dreams"
-            width="1983"
-            height="793"
-            loading="eager"
-            fetchpriority="high"
-          />
+          <picture>
+            <source
+              type="image/webp"
+              srcset="/assets/branding/header-chibi-transparent-v2-920.webp 920w, /assets/branding/header-chibi-transparent-v2.webp 1983w"
+              sizes="(max-width: 920px) 100vw, 920px"
+            />
+            <img
+              src={headerImage}
+              alt="reiqbit header artwork: three chibi illustrations of the original reiqbit character with the reiqbit wordmark and the tagline somewhere between blocks and dreams"
+              width="1983"
+              height="793"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </picture>
         </figure>
       )
     }
@@ -47,10 +54,11 @@ const { headerImage } = Astro.props;
 </section>
 
 <style>
-  /* v3.1 hero: the banner is the hero. No heading, tagline, or kicker
-     above it, and tighter padding, so the full visual identity is
-     visible in the first viewport without scrolling. Buttons sit
-     naturally beneath the banner. */
+  /* v3.2 hero: one centred composition. The banner is capped at 920px
+     wide (and by viewport height on short screens) so the banner plus
+     the buttons fit comfortably inside common desktop viewports
+     without scrolling, and the buttons sit centred directly beneath
+     it. No heading, tagline, or kicker above the banner. */
   .hero {
     padding-top: var(--s5);
     padding-bottom: var(--s6);
@@ -71,19 +79,31 @@ const { headerImage } = Astro.props;
     margin-top: var(--s5);
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 12px;
   }
 
+  @media (max-width: 480px) {
+    .hero-actions .btn {
+      flex: 1 1 0;
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+  }
+
   /* Header artwork, v2.5 frameless: the original transparent image,
-     shown whole. No overlay text, no cropping, no filter. Width 100
-     percent, height auto, its own ~2.5:1 aspect preserved (1983 x 793),
-     never stretched to the old 3:1. The wordmark and tagline already
-     live inside the artwork, so nothing is written over it. The PNG's
-     own alpha blends it into the page sage: no border, no panel
-     background, no shadow around the figure, so it reads as part of
-     the page instead of a poster inside a frame. */
+     shown whole. No overlay text, no cropping, no filter. Its own
+     ~2.5:1 aspect preserved (1983 x 793), never stretched to the old
+     3:1. The wordmark and tagline already live inside the artwork, so
+     nothing is written over it. The PNG's own alpha blends it into
+     the page sage: no border, no panel background, no shadow around
+     the figure, so it reads as part of the page instead of a poster
+     inside a frame. Served as WebP with the original PNG as fallback;
+     the PNG file itself is untouched. */
   .hero-header-figure {
-    margin: 0;
+    margin: 0 auto;
+    width: 100%;
+    max-width: min(920px, 100%, calc((100vh - 300px) * 2.5));
   }
 
   .hero-header-figure img {
