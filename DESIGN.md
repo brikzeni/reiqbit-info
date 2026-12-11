@@ -34,10 +34,10 @@ decorative accents only: none of them passes 4.5:1 as small text on sage,
 so they never carry text. No gradients, neon, glow, glassmorphism, heavy
 shadows, or cyberpunk styling.
 
-The legacy navy tokens (`--navy`, `--rei-blue`, `--porcelain`, and friends)
-stay defined in `src/styles/global.css` for one reason only: the protected
-Proof Archive. The `#proofs` block at the end of that file re-declares them
-inside the archive section so it keeps its v1.1 dark navy appearance.
+The old navy tokens (`--navy`, `--rei-blue`, `--porcelain`, and friends)
+were removed in v2.1. The Proof Archive used them until v2.0 to keep its
+v1.1 dark navy look; since v2.1 it uses the same sage tokens as every
+other section.
 
 ## Typography
 
@@ -69,8 +69,9 @@ excessive uppercase, no tiny technical text, no wide letter spacing.
 - No rounded cards, no bento grids. Content sits on the grid with rules and
   whitespace, not inside boxes. Flat sage background, no patterns, no
   decorative symbols.
-- The Proof Archive section keeps its own dark navy background inside the
-  sage page, so it reads as a distinct archive block.
+- The Proof Archive uses the same flat sage background as every other
+  section (v2.1). Its dark proof screenshots sit on the sage grid
+  unchanged.
 
 ## Background
 

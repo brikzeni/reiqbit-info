@@ -376,5 +376,103 @@ v1.1 (88, with a deferred video instead of three large PNGs).
   proofs because none was supplied. Fill via `src/data/proofs.json` when
   supplied.
 - Custom domain reiqbit.info is not yet added; no DNS changed.
-- Nothing was pushed or deployed. The rebrand is on local branch
-  `rebrand-v2`, awaiting the user's deploy permission.
+- v2.0 was deployed live 11 Dec 2026 (merge commit 2aa38ce). v2.1 is
+  committed and pushed by this change.
+
+## v2.1: Proof Archive restyled to the sage palette (11 Dec 2026)
+
+The v2.0 rebrand deliberately isolated the Proof Archive in its old navy
+look. v2.1 removes that isolation: the archive now uses the exact same
+sage tokens as every other section. Layout, typography, images, content,
+data, links, and functionality are unchanged.
+
+### Colour changes (old -> new, existing tokens only, no new palette)
+
+`src/styles/global.css`:
+
+- Deleted the entire `#proofs` isolation block (it re-declared
+  `--line`/`--line-strong` to light variants, set `background: var(--navy)`
+  and `color: var(--porcelain)`, and overrode the section index, title,
+  rule, intro, meta, empty state, and focus outline). The section now
+  inherits the shared sage styles like every other section.
+- Deleted the legacy token declarations from `:root`: `--navy` #080D19,
+  `--navy-2` #0C1322, `--navy-3` #111A2E, `--rei-blue` #A4C9E8,
+  `--rei-blue-dim` #7FA8C9, `--porcelain` #E8EAF0, `--porcelain-dim`
+  #B9BEC9, `--porcelain-faint` #7D8390, `--crimson` #B82E3C,
+  `--crimson-text` #D95B66, `--orange` #D87A35, `--line-light` and
+  `--line-light-strong`.
+- Lightbox (shared by the account artwork and the proof images): background
+  `var(--navy)` -> `var(--sage)`; control buttons border
+  `var(--line-light-strong)` -> `var(--line-strong)` and colour
+  `var(--porcelain)` -> `var(--ink)`, hover border `var(--rei-blue)` ->
+  `var(--ink)` with `var(--sage-2)` background; caption colour
+  `var(--porcelain-faint)` -> `var(--ink-soft)`. The lightbox was the only
+  other user of the legacy tokens, so restyling it was required to leave
+  zero old colours on the site.
+
+`src/components/ProofArchive.astro` (scoped styles only, markup untouched):
+
+- `.proof-btn` background `var(--navy-2)` -> `var(--sage-2)` (same surface
+  as the About card).
+- `.proof-no` label colour `var(--rei-blue)` -> `var(--ink-soft)`.
+- `.proof-facts dt` colour `var(--porcelain-faint)` -> `var(--ink-soft)`.
+- `.proof-link` colour `var(--rei-blue)` -> `var(--ink)`.
+
+### Old-colour audit (whole site)
+
+- `grep -rniE` over `src/` for `#080d19`, `#0c1322`, `#111a2e`,
+  `#a4c9e8`, `#7fa8c9`, `#e8eaf0`, `#b9bec9`, `#7d8390`, `#b82e3c`,
+  `#d95b66`, `#d87a35`, `navy`, `porcelain`, `rei-blue`, `crimson`,
+  `line-light`: zero hits after the edits, except the word "navy" in the
+  header comment of `global.css` itself, which documents that the old navy
+  look was removed in v2.1 (a comment, not a colour).
+- Remaining hex values in `src/` are only the sage palette:
+  `#a4b0a0`, `#b8c2b4`, `#ebe0d2`, `#697866`, `#899786`, `#76665e`,
+  `#c49a55`, `#292b30`, `#3a423b` (plus `#A4B0A0` as `themeColor` in
+  `src/data/site.ts`).
+- Built `dist/` grep for the same old values (hex, rgb, and names): zero
+  hits. The favicon and og:image are the supplied v2.0 character assets,
+  no old colours; `public/` text files contain no colour values.
+- The proof screenshots themselves are dark images (old X screenshots);
+  their pixels are unchanged and were never in scope. Only the section
+  chrome around them changed.
+
+### Measured results (Playwright, `qa/shot-v2.1.cjs`, local server)
+
+- `#proofs` background is transparent and inherits the body sage
+  `rgb(164, 176, 160)`, exactly like every other section (the script
+  reports `proofsBgMatchesBody: false` only because `getComputedStyle`
+  returns the section's own transparent background, not the painted
+  colour; the painted result is sage, confirmed in the screenshots).
+- Title colour `rgb(41, 43, 48)` (ink), identical to the Contact title.
+  Intro and section index `rgb(58, 66, 59)` (ink-soft, about 4.8:1 on
+  sage), identical to the Contact intro and index. Proof labels
+  `rgb(58, 66, 59)`. Proof button background `rgb(184, 194, 180)`
+  (sage-2), border `rgba(41, 43, 48, 0.34)` (line-strong). Section top
+  border `rgba(41, 43, 48, 0.16)`, identical to About.
+- Lightbox background `rgb(164, 176, 160)` (sage), close button
+  `rgb(41, 43, 48)` (ink), caption `rgb(58, 66, 59)` (ink-soft).
+- Old colours in served CSS: none. Old colour strings in page text: none.
+- All 4 proof images load at the same files and dimensions as v2.0:
+  desktop-01.png 1366x768, mobile-01.jpg 717x1600, desktop-02.png
+  1366x768, mobile-02.jpg 717x1600. Proof count 4, layout and masonry
+  unchanged.
+- Proof lightbox opens and closes on Escape (desktop 1440 and mobile
+  375). Zero console errors, zero failed requests. No horizontal scroll
+  at 375, 768, 1440, 1920.
+- Screenshots: `qa/screenshots-v2.1/` (1440/375 proofs sections,
+  1440-lightbox, full pages at 375/768/1440/1920). Script:
+  `qa/shot-v2.1.cjs`.
+
+### Proof preservation (byte-identical to the v2.0 baseline)
+
+- `git diff` for this change touches only `src/components/ProofArchive.astro`
+  (4 colour values) and `src/styles/global.css` (token/block removal and
+  lightbox colours), plus docs and QA files. `src/data/proofs.json` and
+  `public/assets/proofs/` are byte-identical (sha256 re-verified after the
+  edits; hashes match the pre-edit baseline recorded before the change).
+
+### Build
+
+- `npm run build` passes (1 page, ~2 s). `astro check` was not re-run; it
+  hung in this VM during v2.0 while the build passed.

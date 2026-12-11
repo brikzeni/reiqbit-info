@@ -39,20 +39,22 @@ Node 18 or newer is required.
 
 ## Proof Archive protection
 
-The Proof Archive is outside the scope of the v2.0 rebrand and must stay
-exactly as it was in v1.1:
+The Proof Archive is protected: its files, data, layout, images, links,
+and functionality must stay exactly as supplied:
 
 - Do not modify, delete, regenerate, compress, rename, replace, or move
-  anything under `public/assets/proofs/`, `src/data/proofs.json`, or
-  `src/components/ProofArchive.astro`.
-- The component still uses the legacy navy tokens (`--navy`, `--rei-blue`,
-  `--porcelain`, and friends) kept in `src/styles/global.css`. The `#proofs`
-  block at the end of that file restores the legacy tokens and the shared
-  class styling inside the section only, so the archive keeps its dark
-  navy appearance on the new sage site.
+  anything under `public/assets/proofs/` or `src/data/proofs.json`, and do
+  not change the archive layout, labels, or functionality.
+- v2.1 restyled only the section colours: the archive now uses the same
+  sage tokens as the rest of the site (`--sage`, `--ink`, `--ink-soft`,
+  `--line`, `--line-strong`, `--sage-2`). The old navy isolation (the
+  `#proofs` block and the legacy `--navy` / `--rei-blue` / `--porcelain`
+  tokens) was removed in v2.1. Colour-only changes to
+  `src/components/ProofArchive.astro` and `src/styles/global.css` are the
+  only permitted edits in this section.
 - Verify after any change with
-  `git diff main...rebrand-v2 -- public/assets/proofs src/data/proofs.json src/components/ProofArchive.astro`
-  (must be empty) and a visual screenshot comparison against v1.1.
+  `git diff <base> -- public/assets/proofs src/data/proofs.json`
+  (must be empty) and a visual screenshot comparison.
 
 ## Adding content
 
@@ -150,8 +152,8 @@ copy or code.
 Vercel is the host. See [DEPLOY.md](DEPLOY.md). In short: import this repo in
 Vercel, framework preset Astro, build command `npm run build`, output
 directory `dist`, free Hobby plan. Every push to `main` redeploys
-automatically. The v2.0 rebrand lives on the local branch `rebrand-v2` and
-is NOT deployed until the user approves it.
+automatically. The v2.0 rebrand was deployed live 11 Dec 2026; v2.1 (Proof
+Archive restyled to the sage palette) follows the same flow.
 
 ## Legacy v1.1 background video
 

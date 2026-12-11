@@ -1,8 +1,6 @@
-/* reiqbit.info design system v2.0. See DESIGN.md for the token reference.
-   Sage, charcoal, and ivory. The Proof Archive keeps the old navy look:
-   its component styles are untouched, and the #proofs block at the end of
-   this file restores the legacy tokens and shared-class styling inside
-   that section only. */
+/* reiqbit.info design system v2.1. See DESIGN.md for the token reference.
+   Sage, charcoal, and ivory throughout, including the Proof Archive,
+   which used the old navy look until v2.1. No legacy navy tokens remain. */
 
 @import "@fontsource/bodoni-moda/400.css";
 @import "@fontsource/bodoni-moda/500.css";
@@ -29,23 +27,6 @@
   --ink-soft: #3a423b; /* secondary text on sage, about 4.8:1 */
   --line: rgba(41, 43, 48, 0.16);
   --line-strong: rgba(41, 43, 48, 0.34);
-
-  /* Legacy tokens. Only the Proof Archive (and the shared lightbox) still
-     use these; the #proofs block below re-declares them locally so the
-     archive keeps its v1.1 navy appearance exactly. Do not remove them. */
-  --navy: #080d19;
-  --navy-2: #0c1322;
-  --navy-3: #111a2e;
-  --rei-blue: #a4c9e8;
-  --rei-blue-dim: #7fa8c9;
-  --porcelain: #e8eaf0;
-  --porcelain-dim: #b9bec9;
-  --porcelain-faint: #7d8390;
-  --crimson: #b82e3c;
-  --crimson-text: #d95b66;
-  --orange: #d87a35;
-  --line-light: rgba(232, 234, 240, 0.14);
-  --line-light-strong: rgba(232, 234, 240, 0.28);
 
   /* Type */
   --font-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
@@ -316,9 +297,9 @@ ol {
   margin-bottom: var(--s2);
 }
 
-/* Lightbox, shared by the account list artwork and proof images. Kept
-   dark on purpose: a dark viewer suits both the light site and the dark
-   proof screenshots. */
+/* Lightbox, shared by the account list artwork and proof images. v2.1:
+   same sage tokens as the rest of the site, so the viewer reads as part
+   of the page instead of a leftover dark panel. */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -326,7 +307,7 @@ ol {
   display: none;
   align-items: center;
   justify-content: center;
-  background: var(--navy);
+  background: var(--sage);
   padding: var(--s3);
 }
 
@@ -359,8 +340,8 @@ ol {
   width: 44px;
   height: 44px;
   background: transparent;
-  border: 1px solid var(--line-light-strong);
-  color: var(--porcelain);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: 18px;
   font-weight: 600;
@@ -370,8 +351,9 @@ ol {
 }
 
 .lightbox-controls button:hover {
-  border-color: var(--rei-blue);
-  color: var(--rei-blue);
+  border-color: var(--ink);
+  background: var(--sage-2);
+  color: var(--ink);
 }
 
 .lightbox-close {
@@ -379,8 +361,8 @@ ol {
   top: var(--s3);
   right: var(--s3);
   background: transparent;
-  border: 1px solid var(--line-light-strong);
-  color: var(--porcelain);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: 13px;
   font-weight: 600;
@@ -392,8 +374,9 @@ ol {
 }
 
 .lightbox-close:hover {
-  border-color: var(--rei-blue);
-  color: var(--rei-blue);
+  border-color: var(--ink);
+  background: var(--sage-2);
+  color: var(--ink);
 }
 
 .lightbox-hint {
@@ -408,67 +391,7 @@ ol {
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.08em;
-  color: var(--porcelain-faint);
-}
-
-/* Proof Archive isolation. This section is protected and must keep its
-   v1.1 navy appearance exactly, even though the rest of the site is now
-   sage. The component file itself is untouched; this block restores the
-   legacy tokens and the shared-class styling inside #proofs only. */
-#proofs {
-  --line: var(--line-light);
-  --line-strong: var(--line-light-strong);
-  background: var(--navy);
-  color: var(--porcelain);
-}
-
-#proofs .section {
-  border-top-color: var(--line-light);
-}
-
-#proofs .section-index {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--rei-blue);
-}
-
-#proofs .section-title {
-  color: var(--porcelain);
-}
-
-#proofs .section-rule {
-  background: var(--line-light);
-}
-
-#proofs .section-intro {
-  color: var(--porcelain-dim);
-}
-
-#proofs .meta {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  color: var(--porcelain-faint);
-}
-
-#proofs .meta .accent {
-  color: var(--rei-blue);
-}
-
-#proofs .empty {
-  border-color: var(--line-light-strong);
-}
-
-#proofs .empty p {
-  color: var(--porcelain-dim);
-}
-
-#proofs a:focus-visible,
-#proofs button:focus-visible {
-  outline-color: var(--rei-blue);
+  color: var(--ink-soft);
 }
 
 @media (prefers-reduced-motion: reduce) {
