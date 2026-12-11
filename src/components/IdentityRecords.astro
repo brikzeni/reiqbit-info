@@ -4,7 +4,7 @@ import accounts from "../data/accounts.json";
 const { current, previous } = accounts;
 ---
 
-<section class="section" id="records" aria-labelledby="records-heading">
+<section class="section section-compact" id="records" aria-labelledby="records-heading">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="section-index">02</span>
@@ -13,23 +13,25 @@ const { current, previous } = accounts;
     </div>
 
     <div class="records-list reveal">
+      {
+        /* v3.1: one row, one status. The handle links out; the single
+           status reads "Current account" with a dot. No record number,
+           no second "Current account" note, no doubled divider lines. */
+      }
       <article class="record-row record-current">
-        <p class="meta record-no">Record 01</p>
         <h3 class="record-handle">
           <a href={current.url} target="_blank" rel="noopener noreferrer">{current.handle}</a>
         </h3>
         <p class="record-status">
           <span class="status-dot" aria-hidden="true"></span>
-          {current.status}
+          {current.status} account
         </p>
-        <p class="record-note">Current account</p>
       </article>
 
       {
         previous.length > 0 &&
-          previous.map((record: any, i: number) => (
+          previous.map((record: any) => (
             <article class="record-row">
-              <p class="meta record-no">Record {String(i + 2).padStart(2, "0")}</p>
               <h3 class="record-handle">{record.handle}</h3>
               <p class="record-status record-status-past">{record.status}</p>
               <p class="record-note">{record.note ?? ""}</p>
@@ -55,26 +57,25 @@ const { current, previous } = accounts;
 
 <style>
   .records-list {
-    margin-top: var(--s5);
+    margin-top: var(--s4);
   }
 
+  /* One compact row: handle left, status right. The section-head rule
+     above is the only top divider; the row closes with a bottom border
+     instead of repeating a top one. */
   .record-row {
     display: grid;
     grid-template-columns: 1fr;
     gap: 4px 24px;
-    padding: 20px 0;
-    border-top: 1px solid var(--line-strong);
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
     align-items: baseline;
   }
 
   @media (min-width: 768px) {
     .record-row {
-      grid-template-columns: 90px 1fr 140px 1fr;
+      grid-template-columns: 1fr auto;
     }
-  }
-
-  .record-no {
-    color: var(--ink-soft);
   }
 
   .record-handle {

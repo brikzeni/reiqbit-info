@@ -21,6 +21,17 @@ const labeled = entries.map((entry) => {
   const deviceLabel = entry.device === "mobile" ? "Mobile Proof" : "Desktop Proof";
   return { ...entry, label: `${deviceLabel} ${n}` };
 });
+
+// v3.1: the gallery is grouped by device, mobile first, so the two
+// phone captures sit together and the two laptop captures sit together
+// instead of interleaving in one masonry flow.
+const mobileEntries = labeled.filter((entry) => entry.device === "mobile");
+const desktopEntries = labeled.filter((entry) => entry.device === "desktop");
+
+const proofGroups = [
+  { device: "mobile" as const, title: "mobile", items: mobileEntries },
+  { device: "desktop" as const, title: "desktop", items: desktopEntries },
+].filter((group) => group.items.length > 0);
 ---
 
 <section class="section" id="proofs" aria-labelledby="proofs-heading">
@@ -32,10 +43,10 @@ const labeled = entries.map((entry) => {
     </div>
 
     <p class="section-intro reveal">
-      Screenshots captured across mobile and desktop, kept here as a record.
+      A collection of screenshots showing my activity on X across mobile and desktop.
     </p>
-    <p class="section-intro reveal">
-      Each entry shows the original capture, labelled by device.
+    <p class="proof-note reveal">
+      Some captures predate the current reiqbit branding.
     </p>
 
     {
@@ -49,53 +60,60 @@ const labeled = entries.map((entry) => {
           </p>
         </div>
       ) : (
-        <div class="proof-masonry">
-          {labeled.map((entry) => (
-            <article class="proof-item reveal">
-              <button
-                type="button"
-                class="proof-btn"
-                data-lightbox-open
-                data-src={entry.image}
-                data-full={entry.image}
-                data-alt={`Device screenshot, ${entry.device}`}
-                data-caption={entry.label}
-                aria-label={`Open ${entry.label} full screen`}
-              >
-                <img
-                  src={entry.image}
-                  alt={`Device screenshot, ${entry.device}`}
-                  loading="lazy"
-                />
-              </button>
-              <div class="proof-meta">
-                <p class="meta proof-no">{entry.label}</p>
-                {entry.prize && <h3 class="proof-prize">{entry.prize}</h3>}
-                {(entry.organizer || entry.date) && (
-                  <dl class="proof-facts">
-                    {entry.organizer && (
-                      <div>
-                        <dt>Organizer</dt>
-                        <dd>{entry.organizer}</dd>
-                      </div>
-                    )}
-                    {entry.date && (
-                      <div>
-                        <dt>Date</dt>
-                        <dd>
-                          <time datetime={entry.date}>{entry.date}</time>
-                        </dd>
-                      </div>
-                    )}
-                  </dl>
-                )}
-                {entry.postUrl && (
-                  <a class="proof-link" href={entry.postUrl} target="_blank" rel="noopener noreferrer">
-                    View original post <span aria-hidden="true">-&gt;</span>
-                  </a>
-                )}
+        <div class="proof-groups">
+          {proofGroups.map((group) => (
+            <section class="proof-group" aria-label={`${group.title} screenshots`}>
+              <h3 class="proof-group-title">{group.title}</h3>
+              <div class="proof-grid">
+                {group.items.map((entry) => (
+                  <article class="proof-item reveal">
+                    <button
+                      type="button"
+                      class="proof-btn"
+                      data-lightbox-open
+                      data-src={entry.image}
+                      data-full={entry.image}
+                      data-alt={`Device screenshot, ${entry.device}`}
+                      data-caption={entry.label}
+                      aria-label={`Open ${entry.label} full screen`}
+                    >
+                      <img
+                        src={entry.image}
+                        alt={`Device screenshot, ${entry.device}`}
+                        loading="lazy"
+                      />
+                    </button>
+                    <div class="proof-meta">
+                      <p class="meta proof-no">{entry.label}</p>
+                      {entry.prize && <h3 class="proof-prize">{entry.prize}</h3>}
+                      {(entry.organizer || entry.date) && (
+                        <dl class="proof-facts">
+                          {entry.organizer && (
+                            <div>
+                              <dt>Organizer</dt>
+                              <dd>{entry.organizer}</dd>
+                            </div>
+                          )}
+                          {entry.date && (
+                            <div>
+                              <dt>Date</dt>
+                              <dd>
+                                <time datetime={entry.date}>{entry.date}</time>
+                              </dd>
+                            </div>
+                          )}
+                        </dl>
+                      )}
+                      {entry.postUrl && (
+                        <a class="proof-link" href={entry.postUrl} target="_blank" rel="noopener noreferrer">
+                          View original post <span aria-hidden="true">-&gt;</span>
+                        </a>
+                      )}
+                    </div>
+                  </article>
+                ))}
               </div>
-            </article>
+            </section>
           ))}
         </div>
       )
@@ -104,31 +122,49 @@ const labeled = entries.map((entry) => {
 </section>
 
 <style>
-  .section-intro + .section-intro {
+  /* Short factual note under the description: some of the supplied
+     captures show earlier branding, stated plainly with no dates or
+     claims invented. */
+  .proof-note {
     margin-top: var(--s2);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink-soft);
   }
 
   .proofs-empty {
     margin-top: var(--s6);
   }
 
-  /* Masonry columns: tall mobile shots stay tall, wide desktop shots stay
-     wide. Natural aspect ratios only, no cropping, no fixed heights. */
-  .proof-masonry {
+  /* Grouped gallery: one group per device, each a two-column grid.
+     Tall mobile shots stay tall, wide desktop shots stay wide. Natural
+     aspect ratios only, no cropping, no fixed heights. */
+  .proof-groups {
     margin-top: var(--s6);
-    columns: 1;
-    column-gap: var(--s4);
+  }
+
+  .proof-group + .proof-group {
+    margin-top: var(--s8);
+  }
+
+  .proof-group-title {
+    font-size: clamp(24px, 3vw, 30px);
+    margin-bottom: var(--s3);
+  }
+
+  .proof-grid {
+    display: grid;
+    gap: var(--s4);
   }
 
   @media (min-width: 768px) {
-    .proof-masonry {
-      columns: 2;
+    .proof-grid {
+      grid-template-columns: 1fr 1fr;
     }
   }
 
   .proof-item {
-    break-inside: avoid;
-    margin-bottom: var(--s6);
+    min-width: 0;
   }
 
   .proof-btn {

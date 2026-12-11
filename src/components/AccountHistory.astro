@@ -22,12 +22,9 @@ const { artwork } = Astro.props;
             Different usernames, different chapters, same person behind the screen.
           </p>
           <p class="previous-note">
-            A little archive of the accounts I&rsquo;ve used over time. Different
-            names, different moments, all part of my internet history.
-          </p>
-          <p class="previous-note">
-            The list represents my personal account history, not a public
-            blacklist or an accusation against other users.
+            Every username in this artwork is one of my own previous accounts,
+            from different moments of my internet history, kept here as a
+            personal archive rather than a list of other people.
           </p>
         </div>
 
@@ -52,9 +49,6 @@ const { artwork } = Astro.props;
                   loading="lazy"
                 />
               </button>
-              <figcaption class="artwork-meta">
-                <span class="meta">Click to enlarge</span>
-              </figcaption>
             </figure>
           ) : null
         }
@@ -148,9 +142,5 @@ const { artwork } = Astro.props;
   .artwork-btn:focus-visible {
     outline: 2px solid var(--ink);
     outline-offset: 6px;
-  }
-
-  .artwork-meta {
-    padding-top: 12px;
   }
 </style>

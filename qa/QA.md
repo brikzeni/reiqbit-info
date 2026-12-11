@@ -477,7 +477,7 @@ data, links, and functionality are unchanged.
 - `npm run build` passes (1 page, ~2 s). `astro check` was not re-run; it
   hung in this VM during v2.0 while the build passed.
 
-## v2.2 — transparent sus list artwork, frameless (11 Dec 2026)
+## v2.2: transparent sus list artwork, frameless (11 Dec 2026)
 
 ### Change
 
@@ -536,7 +536,7 @@ data, links, and functionality are unchanged.
   files. `src/data/proofs.json`, `public/assets/proofs/`, and
   `src/components/ProofArchive.astro` are untouched (diff empty).
 
-## v2.3 — branding artwork integration, frameless editorial (11 Dec 2026)
+## v2.3: branding artwork integration, frameless editorial (11 Dec 2026)
 
 ### Change
 
@@ -1038,3 +1038,172 @@ numbering on the page disagreed with the navigation.
 - Branding images: the optimised `-v2` files are pngquant encodings of
   the supplied originals (pixel diffs recorded above); no artwork was
   regenerated, cropped, recoloured, or redesigned.
+
+## v3.1, 11 Dec 2026: final UI/UX refinement, deduped hero, compact sections, device proofs grouping
+
+Method: `npm run build`, then Playwright (Chromium) against `dist/` served
+on http://localhost:8128 via `qa/shot-v3.1.cjs` (adapted from the v3.0
+script with v3.1 checks). Before screenshots in
+`qa/screenshots-v3.1/before/`, after screenshots in
+`qa/screenshots-v3.1/after/` (full pages at 360/375/390/768/1024/1280/
+1440/1920, per-section at 1440/375). Lighthouse via `npx lighthouse@12`
+against the local server, using the Playwright Chromium binary
+(`~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome`, launched
+manually with remote debugging on port 9333; chrome-launcher could not
+start it directly in this VM). Output `qa/lighthouse-v3.1.json`.
+
+### Already correct from v3.0 (verified, not assumed)
+
+- Domain rename: 0 occurrences of `reiqbit.info` in `src/`, `public/`,
+  or the built `dist/`; title, canonical, og:url, og:image, sitemap,
+  and robots already point at `https://www.reiqbit.my.id/`.
+- Section 04 already headed "device proofs." with nav item "Device Proofs".
+- No "Original Artwork" labels and no "HEADER / ORIGINAL ARTWORK" caption
+  remained; no em dashes anywhere.
+- Footer already used reiqbit.my.id with the small transparent profile mark.
+
+### What changed
+
+- Hero: the visible oversized "reiqbit" heading, tagline, and kicker are
+  gone. The transparent banner is the first visual, with the X and
+  Telegram buttons directly beneath it. The h1 stays as visually hidden
+  text ("reiqbit", plus an sr-only tagline) for screen readers and SEO,
+  documented in `Hero.astro`. Hero padding tightened (40px mobile /
+  48px desktop top). Pass 2 found the wordmark link (#top) scrolling
+  the banner under the sticky header; fixed with
+  `scroll-margin-top: 68px` on the hero, verified in the 375-top shot.
+- About: copy untouched, word for word. The "Fig. 01 / reiqbit" caption
+  is removed. The facts moved out of the side column into a full-width
+  compact strip below the copy and portrait: on desktop the five facts
+  sit side by side in one row (label above value, each cell with its own
+  top rule); on phones they read as a compact label/value table. No
+  empty column remains.
+- Identity Records: one row, one status. "Record 01", the second
+  "Current account" note, and the doubled divider are gone; the status
+  reads "Current account" with a dot, the handle links out. Section
+  uses the new `.section-compact` shell (40px mobile / 48px desktop).
+  Height at 1440: 284px.
+- Account History: the two overlapping description paragraphs are now
+  one concise statement ("Every username in this artwork is one of my
+  own previous accounts, from different moments of my internet history,
+  kept here as a personal archive rather than a list of other people.")
+  under the unchanged signature sentence. The "Click to enlarge"
+  caption is removed; the lightbox still opens on click with Escape
+  to close. Two-column layout unchanged.
+- Device Proofs: description replaced with exactly "A collection of
+  screenshots showing my activity on X across mobile and desktop." plus
+  the factual note "Some captures predate the current reiqbit branding."
+  The gallery is now grouped by device, mobile first, each group with a
+  lowercase serif group title ("mobile", "desktop") and a two-column
+  grid; original aspect ratios, labels, and lightbox behaviour kept.
+- Contact: intro margin 48px to 32px, row padding 32px to 20px. Rows
+  were already whole-row links; unchanged.
+- Footer: top padding 64px to 48px. Wordmark, tagline, profile mark,
+  and copyright unchanged.
+- Global layout: section padding 64/80px to 48/64px, section-head
+  margin 40px to 32px, `scroll-margin-top` 48px to 64px. Inter-section
+  heading gaps at 1440 are now 130/113/129/143px (v3.0: 175/161/161/175),
+  consistent across sections. No minimum heights anywhere.
+
+### Pass 1 (build + full QA run)
+
+All structural checks green: headings 01-05 in order with the exact
+texts; hero title/tagline/kicker absent, sr-only h1 present, banner
+visible in the first viewport; records 0 numbers, 0 notes, status
+"Current account"; proofs description exact, groups mobile/desktop
+with 2 items each; transparency corners alpha 0 for all three branding
+images (checked in-browser via canvas); heading styles identical
+(Bodoni Moda, 52px, 600); zero console errors, zero failed requests;
+all 5 anchors land with headings fully visible below the sticky
+header at desktop and mobile; lightbox opens/closes on Escape at
+desktop and mobile; reduced motion 19/19 reveals visible; no
+horizontal scroll at any width.
+
+### Pass 2 (visual inspection)
+
+Inspected 1440/375/768 full pages plus 1440-about, 375-top, and
+1440-proofs. Found one issue: the 375-top per-section shot showed the
+banner top cut behind the sticky header when jumping to #top. Fixed
+with the hero `scroll-margin-top` above. Everything else read as
+intended: banner-led hero, balanced About with the facts strip, compact
+records row, grouped proofs, clean contact and footer.
+
+### Pass 3 (final re-run after the fix)
+
+Full QA suite re-run clean: same structural results as pass 1, hero
+height 639px at 1440, records height 284px, gaps unchanged, anchors
+and lightbox verified again, no horizontal scroll. The 375-top shot
+now shows the banner fully below the header.
+
+### Lighthouse (`qa/lighthouse-v3.1.json`, local server, simulated slow 4G)
+
+Performance 74, Accessibility 100, Best Practices 100, SEO 100.
+LCP 9.9s, CLS 0, TBT 80ms, Speed Index 1.8s, interactive 10.1s, total
+page weight 2,310 KiB. Performance is down from 78 in v3.0, and the
+reason is measured: the LCP element is now the 475 KB hero banner
+image itself (it was the text heading in v3.0), downloading under
+Lighthouse's slow-4G throttling against the single-threaded local
+python test server. The image is already preloaded with fetchpriority
+high and is the smallest allowed encoding without altering the
+supplied artwork (pngquant, v3.0). Lighthouse also flags responsive
+images (1,519 KiB) and modern formats (1,366 KiB); a smaller
+display-size derivative or a WebP/AVIF variant was not made, because
+it would change the supplied artwork file, a decision already taken
+in v3.0. On Vercel's CDN the same file loads far faster than in this
+lab run, so 74 is a lab floor, not a live-site measurement. TBT 80ms
+and CLS 0 show the page itself is light and stable. No JavaScript
+was added; 0 third-party requests.
+
+### Self-assessment (with evidence, not 10/10)
+
+- Brand recognition 9: wordmark, tagline, character, and sage palette
+  consistent on every section and in the tab, footer, and social
+  preview; recognisable without the illustrations. Point off: the
+  banner still carries the wordmark inside the artwork, so the brand
+  name appears twice on the page (nav + banner), which is inherent to
+  the supplied artwork.
+- Typography 9: one serif, one sans, mono only for metadata; balanced
+  breaks; consistent 52px titles; lowercase headings throughout.
+  Point off: body text uses the system 16/17px scale, not a bespoke
+  scale.
+- Visual composition 9: consistent 113-143px rhythm, banner-led hero,
+  centred About, compact records, grouped proofs. Point off: the
+  mobile proof group is inherently very tall because the original
+  phone captures are tall.
+- Content clarity 10: device proofs labelled honestly by device with
+  the predate-branding note; account history states plainly the
+  accounts belong to the user; one status in records.
+- Interaction quality 9: anchors land correctly, lightbox with zoom
+  and Escape, hover states, 44px touch targets, reduced-motion
+  respected.
+- Responsive design 9: verified at 8 widths, no overflow or cropping,
+  mobile-specific portrait sizing and stacked layouts.
+- Accessibility 10: Lighthouse 100, semantic headings in order
+  (sr-only h1, then h2 sections, h3 groups), skip link, focus states,
+  alt text, contrast-checked tokens.
+- Performance 8: lab 74 (see Lighthouse note); TBT 80ms, CLS 0,
+  images already optimised, no added JS.
+- Technical reliability 10: build passes, zero console errors, zero
+  failed requests, canonical/metadata verified, external links 200.
+- Overall visual personality 9: the sage editorial system with the
+  original character feels like one independent brand, not a template.
+  Overall 9/10: the remaining point is the LCP lab number, which is
+  bound to the supplied 475 KB banner under throttled lab conditions.
+
+### Proof and asset preservation
+
+- `git diff` for this change touches only the files listed in the
+  commit; `src/data/proofs.json` and `public/assets/proofs/` are
+  untouched. sha256 re-verified after the edits against the v3.0
+  baseline (`/tmp/proofs-baseline.txt`): all 6 hashes match exactly
+  (proofs.json `2810f08f...`, desktop-01 `c977bc96...`, desktop-02
+  `651eca10...`, mobile-01 `f4716d1e...`, mobile-02 `cfb9128e...`,
+  proofs README `ce24b6af...`). No proof file was modified, renamed,
+  moved, compressed, or regenerated. The only Proof Archive changes
+  are the authorised ones: the description replaced with the exact
+  required sentence, the predate-branding note, and the Mobile/Desktop
+  grouping (same files, same records, same links, same lightbox).
+- Branding images: untouched in v3.1 (same `-v2` files, same bytes).
+  No artwork was regenerated, cropped, recoloured, or redesigned.
+- No em dashes in src, public, README, or DESIGN (grep-verified).
+  0 occurrences of `reiqbit.info` in the built `dist/`.

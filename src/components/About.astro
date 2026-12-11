@@ -39,46 +39,46 @@ const { profileImage } = Astro.props;
         <p class="about-closing">somewhere between blocks and dreams.</p>
       </div>
 
-      <div class="about-side reveal">
-        {
-          profileImage ? (
-            <figure class="about-portrait">
-              <img
-                src={profileImage}
-                alt="Profile picture of reiqbit, the original character mascot"
-                width="1254"
-                height="1254"
-                loading="eager"
-                fetchpriority="high"
-              />
-              <figcaption class="portrait-caption">
-                <span>Fig. 01</span>
-                <span>reiqbit</span>
-              </figcaption>
-            </figure>
-          ) : (
-            <div class="about-portrait about-portrait-empty" role="img" aria-label="Profile picture of reiqbit, to be added">
-              <span class="portrait-mono" aria-hidden="true">r</span>
-              <span class="portrait-note">Profile picture, to be added</span>
-            </div>
-          )
-        }
-
-        <aside class="about-facts" aria-label="A little about reiqbit">
-          <h3 class="about-facts-title">a little about me.</h3>
-          <dl>
-            {
-              aboutFacts.map((fact) => (
-                <div class="fact-row">
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value}</dd>
-                </div>
-              ))
-            }
-          </dl>
-        </aside>
-      </div>
+      {
+        profileImage ? (
+          <figure class="about-portrait reveal">
+            <img
+              src={profileImage}
+              alt="Profile picture of reiqbit, the original character mascot"
+              width="1254"
+              height="1254"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </figure>
+        ) : (
+          <div class="about-portrait about-portrait-empty reveal" role="img" aria-label="Profile picture of reiqbit, to be added">
+            <span class="portrait-mono" aria-hidden="true">r</span>
+            <span class="portrait-note">Profile picture, to be added</span>
+          </div>
+        )
+      }
     </div>
+
+    {
+      /* v3.1: the facts live in a full-width compact strip below the
+         copy and portrait, instead of a side column that ran past the
+         portrait and left an empty column under the copy. No decorative
+         figure caption, no repeated labels. */
+    }
+    <aside class="about-facts reveal" aria-label="A little about reiqbit">
+      <h3 class="about-facts-title">a little about me.</h3>
+      <dl>
+        {
+          aboutFacts.map((fact) => (
+            <div class="fact-row">
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </aside>
   </div>
 </section>
 
@@ -92,9 +92,9 @@ const { profileImage } = Astro.props;
     .about-grid {
       grid-template-columns: 7fr 5fr;
       gap: var(--s8);
-      /* Centre the copy against the taller portrait + facts column,
-         so the two columns read as one composition instead of the copy
-         ending early with empty space below it. */
+      /* Centre the copy against the portrait, so the two read as one
+         composition instead of the copy ending early with empty space
+         below it. */
       align-items: center;
     }
   }
@@ -122,15 +122,66 @@ const { profileImage } = Astro.props;
     font-style: italic;
   }
 
+  /* Facts strip, full width under the copy and portrait. On phones it
+     reads as a compact two-column table (label left, value right), with
+     a line between rows only. On desktop the five facts sit side by
+     side in one row, label stacked above value, each cell with its own
+     top rule, so the strip stays short and no column is left empty. */
   .about-facts {
-    border-top: 1px solid var(--line-strong);
-    padding-top: var(--s3);
-    margin-top: var(--s5);
+    margin-top: var(--s8);
   }
 
   .about-facts-title {
     font-size: 24px;
     margin-bottom: var(--s3);
+  }
+
+  .fact-row {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--s2);
+    padding: 14px 0;
+  }
+
+  .fact-row + .fact-row {
+    border-top: 1px solid var(--line);
+  }
+
+  .fact-row dt {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .fact-row dd {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 900px) {
+    .about-facts dl {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: var(--s3);
+    }
+
+    .fact-row {
+      display: block;
+      padding: 12px 0 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .fact-row + .fact-row {
+      border-top: 1px solid var(--line);
+    }
+
+    .fact-row dt {
+      margin-bottom: 6px;
+    }
   }
 
   /* Profile portrait, v2.5 frameless: original square transparent
@@ -159,24 +210,6 @@ const { profileImage } = Astro.props;
     display: block;
   }
 
-  .portrait-caption {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    padding: 12px 0 0;
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-
-  .portrait-caption span {
-    white-space: nowrap;
-  }
-
   .about-portrait-empty {
     aspect-ratio: 1 / 1;
     display: flex;
@@ -200,28 +233,5 @@ const { profileImage } = Astro.props;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ink-soft);
-  }
-
-  .fact-row {
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    gap: var(--s2);
-    padding: 14px 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .fact-row dt {
-    font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
-  }
-
-  .fact-row dd {
-    margin: 0;
-    font-size: 16px;
-    line-height: 1.6;
   }
 </style>
