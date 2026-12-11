@@ -535,3 +535,89 @@ data, links, and functionality are unchanged.
   `src/components/IdentityRecords.astro` (frame removal), plus QA
   files. `src/data/proofs.json`, `public/assets/proofs/`, and
   `src/components/ProofArchive.astro` are untouched (diff empty).
+
+## v2.3 — branding artwork integration, frameless editorial (11 Dec 2026)
+
+### Change
+
+Goal: the site should read as one cohesive character brand, not a
+collection of separate posters. Audit of every branding image found
+two remaining framed containers (the sus list artwork was already
+frameless since v2.2):
+
+- Hero header figure (`src/components/Hero.astro`,
+  `.hero-header-figure`): removed `border: 1px solid
+  var(--line-strong)` and `background: var(--sage-2)`. The caption
+  below it (`.hero-header-caption`) lost its `border-top` and side
+  padding (now `padding: 12px 0 0`); the caption text itself is kept
+  as a plain editorial label.
+- Profile portrait (`src/components/About.astro`,
+  `.about-portrait`): removed `border`, `background: var(--sage-2)`,
+  `border-radius`, and `overflow: hidden`. The caption
+  (`.portrait-caption`, "Fig. 01 / reiqbit") lost its `border-top`
+  and side padding (now `padding: 12px 0 0`); the caption text is
+  kept.
+- Sus list artwork: already frameless since v2.2, no change.
+- Deliberately kept as functional surfaces, not image frames: the
+  sticky site header and mobile nav panel (`var(--sage-2)`, needed so
+  the bar stays legible over scrolling content), buttons, the
+  lightbox controls and their hover state, contact-row hover, and
+  the Proof Archive `.proof-btn` frame (the archive is preserved
+  exactly as it is, per the brief).
+- Decorative element: none added. The only transparent chibi asset
+  that exists is the sus list PNG itself, a whole poster carrying
+  the 23 usernames; cropping individual chibis out of it is not
+  allowed, and reusing the whole poster a second time (for example
+  as a footer mark) would duplicate the username list and look
+  repetitive and cluttered. The three artworks already on the page
+  (header, portrait, sus list) carry the character identity; a
+  fourth reuse would weaken, not strengthen, the cohesion.
+- No new colours, no new fonts, no new sections, no new features,
+  no written-content changes. Typography, spacing, dividers, and
+  section numbering are unchanged.
+
+Note on blending: the header and portrait images have baked-in sage
+backgrounds that are close to, but not pixel-identical with, the
+page sage (header corners about rgb(155,166,146), portrait corners
+about rgb(150,162,145), page rgb(164,176,160)). Removing the
+sage-2 panels still reduces the visible seam: the panel
+(#B8C2B4, rgb(184,194,180)) contrasted with the image backgrounds
+by roughly 29 units, while the page sage differs by only about
+10-14 units. The remaining faint edge is part of the original
+artwork itself; the artwork files were not modified, as required.
+
+### QA (Playwright, script `qa/shot-v2.3.cjs`, served from `dist/`)
+
+- `npm run build` passes (1 page, ~2 s).
+- Computed styles at 1440: hero figure, hero caption, portrait,
+  portrait caption, and artwork button are all border 0px / none,
+  background rgba(0,0,0,0), radius 0px, box-shadow none. Page
+  background rgb(164, 176, 160) (#A4B0A0). Lightbox image
+  background transparent, border 0, no shadow.
+- Lightbox opens and closes on Escape at desktop 1440 and mobile
+  375.
+- Zero console errors, zero failed requests. No horizontal scroll
+  at 375, 768, 1440, 1920.
+- Visual inspection: at 1440 and 375 the header artwork and the
+  portrait sit directly on the sage page with no frame, panel, or
+  shadow; captions read as plain editorial labels underneath.
+  The sus list artwork still blends perfectly (transparent PNG).
+  No layout regressions in any section; the Proof Archive section
+  is unchanged.
+- Screenshots: `qa/screenshots-v2.3/` (per-section at 1440/375:
+  top, about, records, suspicious, proofs, contact; lightbox at
+  1440; full pages at 375/768/1440/1920). Script:
+  `qa/shot-v2.3.cjs`.
+
+### Proof and asset preservation
+
+- `git diff` for this change touches only
+  `src/components/Hero.astro` and `src/components/About.astro`
+  (style-only edits), plus QA files. `src/data/proofs.json`,
+  `public/assets/proofs/`, and `src/components/ProofArchive.astro`
+  are untouched (diff empty).
+- sha256 verified identical to the v2.2 baseline: header-chibi.png
+  `00fde8b8…`, profile.png `e7deaa30…`, suspicious-list.png
+  `bdb67c8d…`, all proof files and `src/data/proofs.json`
+  (`2810f08f…`) unchanged. No image file was re-encoded, cropped,
+  recoloured, or regenerated.

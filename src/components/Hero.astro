@@ -86,14 +86,15 @@ const { headerImage } = Astro.props;
     gap: 12px;
   }
 
-  /* Header artwork: the original image, shown whole. No overlay text, no
-     cropping, no filter. Width 100 percent, height auto, 3:1 aspect
-     preserved. The wordmark and tagline already live inside the artwork,
-     so nothing is written over it. */
+  /* Header artwork, v2.3 frameless: the original image, shown whole. No
+     overlay text, no cropping, no filter. Width 100 percent, height auto,
+     3:1 aspect preserved. The wordmark and tagline already live inside
+     the artwork, so nothing is written over it. The artwork's own
+     baked-in sage background sits directly on the page sage: no border,
+     no panel background, no shadow around the figure, so it reads as
+     part of the page instead of a poster inside a frame. */
   .hero-header-figure {
     margin: var(--s8) 0 0;
-    border: 1px solid var(--line-strong);
-    background: var(--sage-2);
   }
 
   .hero-header-figure img {
@@ -103,7 +104,6 @@ const { headerImage } = Astro.props;
   }
 
   .hero-header-caption {
-    padding: 12px 16px;
-    border-top: 1px solid var(--line);
+    padding: 12px 0 0;
   }
 </style>
