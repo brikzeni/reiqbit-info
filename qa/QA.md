@@ -621,3 +621,69 @@ artwork itself; the artwork files were not modified, as required.
   `bdb67c8d…`, all proof files and `src/data/proofs.json`
   (`2810f08f…`) unchanged. No image file was re-encoded, cropped,
   recoloured, or regenerated.
+
+## v2.4 (11 Dec 2026): sus list artwork under a cache-busting URL
+
+### Problem
+
+The transparent sus list artwork was already deployed in v2.2 and the
+served file was verified RGBA with fully transparent corners, but the
+user still saw the old opaque version. Cause: the file kept the same
+URL (`/assets/suspicious-list.png`), so browsers and the CDN kept
+serving the cached opaque bytes. Fix: rename the file so the new URL
+cannot match any old cache entry, and delete the old file so the old
+URL 404s instead of serving stale bytes.
+
+### Change
+
+- Old URL: `/assets/suspicious-list.png`
+  New URL: `/assets/suspicious-list-transparent.png`
+- `git mv` only, no re-encode, recolour, crop, or regeneration.
+  sha256 identical before and after the move, and identical to the
+  supplied source
+  `~/workspace/user/media_library/image/Transparent_Chibi__Sus_List__Poster.png`:
+  `bdb67c8dc9adc933345ea4999589a0cb717f2895720329658a2be112c5ecf088`
+  (1,454,084 bytes, RGBA 1122 x 1402, alpha range 0-255; corner
+  pixels alpha 0, 0, 1, 0 in the built copy).
+- Reference updated in `src/pages/index.astro` (first candidate of the
+  `firstExisting` list); the dead `/assets/suspicious/suspicious-list.png`
+  fallback candidate was removed so no `suspicious-list.png` string
+  remains in `src/`. Provenance updated in
+  `public/assets/suspicious/README.md`, including a note to use a new
+  filename (never overwrite the same URL) when an artwork is replaced.
+- No other image, section, or written content changed. The transparent
+  header and profile versions the user attached in the same message
+  were deliberately left alone, per the instruction to change nothing
+  else. Frameless styling and lightbox behaviour unchanged.
+
+### QA
+
+- `npm run build` passes (1 page, ~2 s).
+- `dist/` checks: no `suspicious-list.png` reference in HTML/CSS/JS
+  (the only occurrences of that string anywhere in `dist/` are prose
+  inside the copied `public/assets/suspicious/README.md`, which
+  documents the rename; it triggers no browser request).
+  `dist/index.html` references only
+  `/assets/suspicious-list-transparent.png`. The file in `dist/` is
+  byte-identical to the supplied source (sha256 `bdb67c8d…`).
+- Playwright (`qa/shot-v2.4.cjs`, served from `dist/`): img `src` is
+  the new URL, natural size 1122 x 1402, opacity 1; artwork button
+  border 0px/none, background transparent, radius 0px, box-shadow
+  none; page background rgb(164, 176, 160) (#A4B0A0); lightbox opens
+  and closes on Escape at desktop 1440 and mobile 375; zero console
+  errors, zero failed requests, and zero requests for the old URL
+  (tracked explicitly). No horizontal scroll at 375, 768, 1440, 1920.
+- Visual inspection: at 1440 and 375 the artwork blends into the sage
+  background with no visible rectangle edge, border, or shadow, and
+  all usernames stay readable; desktop two-column, mobile stacked.
+- Screenshots: `qa/screenshots-v2.4/` (1440/375 suspicious sections,
+  1440 lightbox, full pages at 1440/375). Script: `qa/shot-v2.4.cjs`.
+
+### Proof and asset preservation
+
+- `git diff` for this change touches only `src/pages/index.astro`,
+  `public/assets/suspicious/README.md`, the renamed artwork file,
+  plus QA files. `src/data/proofs.json`, `public/assets/proofs/`, and
+  `src/components/ProofArchive.astro` are untouched (diff empty).
+- Header and profile images unchanged (sha256 identical to the v2.3
+  baseline).

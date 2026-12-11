@@ -1,8 +1,21 @@
 # Account list artwork
 
+## Supplied original, v2.4 (11 Dec 2026): cache-busting rename only
+
+- File: `public/assets/suspicious-list-transparent.png` (renamed from
+  `public/assets/suspicious-list.png`, same bytes, sha256
+  `bdb67c8dc9adc933345ea4999589a0cb717f2895720329658a2be112c5ecf088`,
+  verified unchanged by the move). The old URL kept serving the cached
+  opaque v2.0 bytes in some browsers/CDN, so the transparent artwork now
+  lives under a new URL that cannot match any old cache entry. The old
+  file was deleted from the repo, so `/assets/suspicious-list.png` now
+  404s instead of serving stale bytes. No visual, content, or code change
+  beyond the filename and its reference.
+
 ## Supplied original, v2.2 (11 Dec 2026)
 
-- File: `public/assets/suspicious-list.png`
+- File: `public/assets/suspicious-list-transparent.png` (was
+  `public/assets/suspicious-list.png` until the v2.4 rename)
 - Dimensions: 1122 x 1402 px, portrait, transparent PNG (RGBA, alpha
   range 0-255)
 - Source: supplied by the user 11 Dec 2026, file
@@ -50,8 +63,11 @@ NOT create individual account cards. Alt text stays generic, for example
 
 ## Replacing it later
 
-Drop a new original file here as `public/assets/suspicious-list.png` (or
+Drop a new original file here as `public/assets/suspicious-list-transparent.png` (or
 into `public/assets/suspicious/` as `suspicious-list.png`, `.jpg`, or
 `.webp`). The site picks the first file it finds, in that order, and uses
 it automatically on the next build. Until a file is placed here, the
-section shows an honest empty state.
+section shows an honest empty state. Note: if an artwork is ever replaced
+by a visually different file, give the new file a new name (as v2.4 did)
+instead of overwriting the same URL, so browsers and CDNs cannot serve a
+stale cached copy.
