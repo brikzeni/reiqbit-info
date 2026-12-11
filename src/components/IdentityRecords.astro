@@ -1,11 +1,6 @@
 ---
 import accounts from "../data/accounts.json";
 
-interface Props {
-  artwork: string | null;
-}
-
-const { artwork } = Astro.props;
 const { current, previous } = accounts;
 ---
 
@@ -54,54 +49,6 @@ const { current, previous } = accounts;
             </article>
           ))
       }
-    </div>
-
-    <div class="previous-accounts reveal" id="suspicious">
-      <div class="previous-grid">
-        <div class="previous-copy">
-          <p class="meta previous-eyebrow">Account history / Archive</p>
-          <h3 class="previous-title">my previous accounts.</h3>
-          <p class="previous-desc">
-            Different usernames, different chapters, same person behind the screen.
-          </p>
-          <p class="previous-note">
-            A little archive of the accounts I&rsquo;ve used over time. Different
-            names, different moments, all part of my internet history.
-          </p>
-          <p class="previous-note">
-            The list represents my personal account history, not a public
-            blacklist or an accusation against other users.
-          </p>
-        </div>
-
-        {
-          artwork ? (
-            <figure class="artwork-figure">
-              <button
-                type="button"
-                class="artwork-btn"
-                data-lightbox-open
-                data-src={artwork}
-                data-full={artwork}
-                data-alt="reiqbit's sus list artwork, a personal archive of previous X accounts"
-                data-caption="reiqbit's sus list"
-                aria-label="Open reiqbit's sus list artwork full screen"
-              >
-                <img
-                  src={artwork}
-                  alt="reiqbit's sus list artwork, a personal archive of previous X accounts"
-                  width="1122"
-                  height="1402"
-                  loading="lazy"
-                />
-              </button>
-              <figcaption class="artwork-meta">
-                <span class="meta">Original artwork / click to enlarge</span>
-              </figcaption>
-            </figure>
-          ) : null
-        }
-      </div>
     </div>
   </div>
 </section>
@@ -195,94 +142,4 @@ const { current, previous } = accounts;
     background: var(--ivory);
   }
 
-  /* Previous accounts: one editorial two-column composition. The original
-     artwork sits on one side, the title and description on the other.
-     Shown once, whole, original aspect ratio. No overlay text, no
-     cropping, no filter, no usernames as text. The artwork title
-     (reiqbit's sus list) already lives inside the image. */
-  .previous-accounts {
-    margin-top: var(--s10);
-    scroll-margin-top: var(--s6);
-  }
-
-  .previous-grid {
-    display: grid;
-    gap: var(--s6);
-    align-items: start;
-  }
-
-  @media (min-width: 900px) {
-    .previous-grid {
-      grid-template-columns: 5fr 6fr;
-      gap: var(--s10);
-      align-items: center;
-    }
-    .artwork-figure {
-      order: 1;
-    }
-    .previous-copy {
-      order: 2;
-    }
-  }
-
-  .previous-eyebrow {
-    margin-bottom: var(--s2);
-  }
-
-  .previous-title {
-    font-size: clamp(28px, 4vw, 40px);
-  }
-
-  .previous-desc {
-    margin-top: var(--s3);
-    font-family: var(--font-display);
-    font-size: clamp(19px, 2.4vw, 23px);
-    line-height: 1.5;
-    color: var(--ink);
-    max-width: 30ch;
-  }
-
-  .previous-note {
-    margin-top: var(--s3);
-    font-size: 16px;
-    line-height: 1.7;
-    color: var(--ink-soft);
-    max-width: 46ch;
-  }
-
-  .artwork-figure {
-    margin: 0;
-    max-width: 480px;
-  }
-
-  /* Frameless: the v2.2 artwork is a transparent PNG, so the button has
-     no border, background, radius, or shadow. The artwork blends
-     directly into the sage page background instead of sitting inside a
-     rectangular poster frame. No opacity is applied to the image; the
-     PNG's own alpha is the only transparency. */
-  .artwork-btn {
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    cursor: zoom-in;
-    border-radius: 0;
-    box-shadow: none;
-  }
-
-  .artwork-btn img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  .artwork-btn:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 6px;
-  }
-
-  .artwork-meta {
-    padding-top: 12px;
-  }
 </style>

@@ -783,3 +783,83 @@ the old URLs 404.
   `src/data/proofs.json`, `public/assets/proofs/`, and
   `src/components/ProofArchive.astro` are untouched (diff empty).
 - Sus list artwork unchanged (sha256 `bdb67c8d…`, same as v2.4).
+
+## v2.6 (11 Dec 2026): missing 03 account history heading, section spacing
+
+### Problem
+
+The page visually jumped from section 02 to section 04. Cause: the
+Account History content lived as a plain `<div class="previous-accounts"
+id="suspicious">` inside the Identity Records section, with no section
+number and no h2 heading. The nav already listed it as 03, so the
+numbering on the page disagreed with the navigation.
+
+### Change
+
+- Before: 01 About ("hey, i'm reiqbit."), 02 Identity Records
+  ("identity records.", containing the current-account record list AND
+  the previous-accounts block), 04 Proof Archive, 05 Contact.
+- After: 01 About, 02 Identity Records (record list only), 03 Account
+  History ("account history."), 04 Proof Archive, 05 Contact.
+- New component `src/components/AccountHistory.astro` holds the
+  previous-accounts block as its own `<section class="section"
+  id="suspicious" aria-labelledby="history-heading">`, with the
+  standard section-head pattern reused exactly: `<span
+  class="section-index">03</span>`, `<h2 class="section-title"
+  id="history-heading">account history.</h2>`, `<div
+  class="section-rule">`. No new heading styles were invented.
+  `src/pages/index.astro` renders it after `<IdentityRecords />` and
+  passes it the artwork; `IdentityRecords` no longer takes the artwork
+  prop and its moved styles went with the block.
+- The `id="suspicious"` moved from the inner div to the new section,
+  so the nav link `#suspicious` and any bookmarked URLs keep working
+  unchanged. The "my previous accounts." line stays as the h3 lead-in
+  inside the new section; no written content was deleted or rewritten.
+  Other headings are unchanged: "hey, i'm reiqbit.", "identity
+  records.", "Proof Archive", "find me online.".
+- Spacing: the old `.previous-accounts` carried `margin-top:
+  var(--s10)` (80px) plus its old `scroll-margin-top`, which pushed
+  the block away from the records list with no heading in between.
+  Inside the new section the block has `margin-top: 0`; the
+  section-head `margin-bottom` (48px) sets the rhythm, the same as in
+  every other section, and the section itself uses the standard
+  `.section` padding. Measured content-to-heading gaps at 1440px:
+  About -> Records 207px, Records -> History 193px, History -> Proofs
+  193px, i.e. the 02 -> 03 gap now matches the standard rhythm
+  instead of floating as an unheaded block.
+
+### QA
+
+- `npm run build` passes (1 page, ~2 s). (First build failed on a
+  missing opening `---` frontmatter fence in the new component file;
+  fixed, rebuilt clean.)
+- `dist/index.html` heading order is 01, 02, 03, 04, 05 with no number
+  skipped; "account history." exists exactly once; `id="suspicious"`
+  exists exactly once (on the new section); sections appear in order
+  top, about, records, suspicious, proofs, contact.
+- Playwright (`qa/shot-v2.6.cjs`, served from `dist/`): the 03 heading
+  computed style is identical to 02 and 04 (Bodoni Moda, 52px, weight
+  600; index 13px, weight 700). All 5 nav links were clicked at
+  desktop 1440 and mobile 375: each lands on the right section with
+  its heading fully visible below the sticky header (heading top
+  129-170px vs header bottom 69px at both widths; opacity 1), so the
+  existing `scroll-margin-top: 48px` needed no change. Lightbox opens
+  and closes on Escape at desktop and mobile. Zero console errors,
+  zero failed requests. No horizontal scroll at 375, 768, 1440, 1920.
+- Visual inspection: at 1440 and 375 the 03 heading looks identical in
+  style to the 02/04/05 headings; spacing between 02 and 03 is
+  consistent with the other section gaps; no layout regressions.
+- Screenshots: `qa/screenshots-v2.6/` (1440/375 records and history
+  sections, full pages at 375/768/1440/1920). Script: `qa/shot-v2.6.cjs`.
+
+### Proof and asset preservation
+
+- `git diff` for this change touches only
+  `src/components/IdentityRecords.astro` (block + styles moved out),
+  `src/components/AccountHistory.astro` (new file),
+  `src/pages/index.astro` (import + render), plus QA files.
+  `src/data/proofs.json`, `public/assets/proofs/`, and
+  `src/components/ProofArchive.astro` are untouched (diff empty); the
+  Proof Archive keeps its existing 04 heading, which was already
+  correct. No image file changed; no colour, typography, branding, or
+  written-content change.

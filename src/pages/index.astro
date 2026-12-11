@@ -5,6 +5,7 @@ import Nav from "../components/Nav.astro";
 import Hero from "../components/Hero.astro";
 import About from "../components/About.astro";
 import IdentityRecords from "../components/IdentityRecords.astro";
+import AccountHistory from "../components/AccountHistory.astro";
 import ProofArchive from "../components/ProofArchive.astro";
 import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
@@ -43,7 +44,8 @@ const suspiciousArtwork = firstExisting([
   <main id="main">
     <Hero headerImage={headerImage} />
     <About profileImage={profileImage} />
-    <IdentityRecords artwork={suspiciousArtwork} />
+    <IdentityRecords />
+    <AccountHistory artwork={suspiciousArtwork} />
     <ProofArchive />
     <Contact />
   </main>
