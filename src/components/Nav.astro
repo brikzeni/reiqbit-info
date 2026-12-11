@@ -5,20 +5,9 @@ import { site, navItems } from "../data/site";
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="wordmark" href="#top">
-      <span class="wordmark-mark" aria-hidden="true">R</span>
+      <span class="wordmark-mark" aria-hidden="true">r</span>
       <span class="wordmark-text">reiqbit<span class="wordmark-dot">.</span>info</span>
     </a>
-
-    <button
-      class="bg-toggle"
-      type="button"
-      data-bg-toggle
-      aria-pressed="false"
-      aria-label="Pause background video"
-    >
-      <span class="bg-toggle-glyph" data-bg-toggle-glyph aria-hidden="true">II</span>
-      <span class="bg-toggle-text" data-bg-toggle-text>Pause video</span>
-    </button>
 
     <button
       class="nav-toggle"
@@ -59,9 +48,8 @@ import { site, navItems } from "../data/site";
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(8, 13, 25, 0.86);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
+    background: var(--sage-2);
+    border-bottom: 1px solid var(--border);
   }
 
   .header-inner {
@@ -85,59 +73,24 @@ import { site, navItems } from "../data/site";
     justify-content: center;
     width: 34px;
     height: 34px;
-    border: 1px solid var(--rei-blue);
-    border-bottom: 3px solid var(--crimson);
-    color: var(--rei-blue);
+    background: var(--ink);
+    border-bottom: 3px solid var(--eyes);
+    color: var(--ivory);
     font-family: var(--font-display);
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 22px;
+    font-weight: 700;
   }
 
   .wordmark-text {
     font-family: var(--font-display);
     font-size: 23px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.01em;
-    color: var(--porcelain);
+    color: var(--ink);
   }
 
   .wordmark-dot {
-    color: var(--rei-blue);
-  }
-
-  /* Background video control. Icon only on small screens, labelled on
-     desktop, so it never floats over page content. */
-  .bg-toggle {
-    order: 3;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    flex: none;
-    background: transparent;
-    border: 1px solid var(--line-strong);
-    color: var(--porcelain);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 10px 12px;
-    cursor: pointer;
-    border-radius: var(--radius);
-  }
-
-  .bg-toggle:hover {
-    border-color: var(--rei-blue);
-    color: var(--rei-blue);
-  }
-
-  .bg-toggle-text {
-    display: none;
-  }
-
-  .bg-toggle-glyph {
-    font-size: 11px;
-    line-height: 1;
-    letter-spacing: 0;
+    color: var(--hair);
   }
 
   .nav-toggle {
@@ -157,7 +110,7 @@ import { site, navItems } from "../data/site";
   .nav-toggle span {
     display: block;
     height: 1px;
-    background: var(--porcelain);
+    background: var(--ink);
     transition: transform 0.25s ease;
   }
 
@@ -167,8 +120,8 @@ import { site, navItems } from "../data/site";
     top: 100%;
     left: 0;
     right: 0;
-    background: var(--navy-2);
-    border-bottom: 1px solid var(--line);
+    background: var(--sage-2);
+    border-bottom: 1px solid var(--border);
     padding: var(--s3) var(--s3) var(--s4);
   }
 
@@ -190,19 +143,20 @@ import { site, navItems } from "../data/site";
     font-family: var(--font-body);
     font-size: 15px;
     font-weight: 600;
-    color: var(--porcelain-dim);
+    color: var(--ink-soft);
     border-bottom: 1px solid var(--line);
     transition: color 0.25s ease;
   }
 
   .site-nav a:hover {
-    color: var(--rei-blue);
+    color: var(--ink);
   }
 
   .nav-index {
-    color: var(--rei-blue);
-    font-family: var(--font-mono);
-    font-size: 11px;
+    color: var(--ink-soft);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
     letter-spacing: 0.06em;
   }
 
@@ -214,20 +168,16 @@ import { site, navItems } from "../data/site";
     font-family: var(--font-body);
     font-size: 14px;
     font-weight: 600;
-    color: var(--porcelain-faint);
+    color: var(--ink-soft);
   }
 
   .nav-social a {
     border-bottom: none;
     padding: 0;
-    color: var(--porcelain);
+    color: var(--ink);
   }
 
   @media (min-width: 900px) {
-    .bg-toggle-text {
-      display: inline;
-    }
-
     .nav-toggle {
       display: none;
     }

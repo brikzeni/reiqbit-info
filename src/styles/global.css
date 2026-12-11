@@ -1,8 +1,13 @@
-/* reiqbit.info design system. See DESIGN.md for the full token reference. */
+/* reiqbit.info design system v2.0. See DESIGN.md for the token reference.
+   Sage, charcoal, and ivory. The Proof Archive keeps the old navy look:
+   its component styles are untouched, and the #proofs block at the end of
+   this file restores the legacy tokens and shared-class styling inside
+   that section only. */
 
 @import "@fontsource/bodoni-moda/400.css";
 @import "@fontsource/bodoni-moda/500.css";
 @import "@fontsource/bodoni-moda/600.css";
+@import "@fontsource/bodoni-moda/700.css";
 @import "@fontsource/bodoni-moda/400-italic.css";
 @import "@fontsource/manrope/400.css";
 @import "@fontsource/manrope/500.css";
@@ -11,30 +16,23 @@
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 
-/* Noto Serif JP, subset to the three glyphs used on this site only
-   (零号機, U+96F6 U+53F7 U+6A5F). Subset files were produced from the
-   @fontsource/noto-serif-jp package with fontTools pyftsubset and live in
-   public/fonts/. The full package ships ~200 subsets and is not imported. */
-@font-face {
-  font-family: "Noto Serif JP";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/noto-serif-jp-400-subset.woff2") format("woff2");
-  unicode-range: U+96F6, U+53F7, U+6A5F;
-}
-
-@font-face {
-  font-family: "Noto Serif JP";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/fonts/noto-serif-jp-600-subset.woff2") format("woff2");
-  unicode-range: U+96F6, U+53F7, U+6A5F;
-}
-
 :root {
-  /* Color */
+  /* v2.0 palette: sage green, charcoal, ivory */
+  --sage: #a4b0a0;
+  --sage-2: #b8c2b4;
+  --ivory: #ebe0d2;
+  --sage-dark: #697866;
+  --border: #899786;
+  --hair: #76665e;
+  --eyes: #c49a55;
+  --ink: #292b30;
+  --ink-soft: #3a423b; /* secondary text on sage, about 4.8:1 */
+  --line: rgba(41, 43, 48, 0.16);
+  --line-strong: rgba(41, 43, 48, 0.34);
+
+  /* Legacy tokens. Only the Proof Archive (and the shared lightbox) still
+     use these; the #proofs block below re-declares them locally so the
+     archive keeps its v1.1 navy appearance exactly. Do not remove them. */
   --navy: #080d19;
   --navy-2: #0c1322;
   --navy-3: #111a2e;
@@ -44,16 +42,15 @@
   --porcelain-dim: #b9bec9;
   --porcelain-faint: #7d8390;
   --crimson: #b82e3c;
-  --crimson-text: #d95b66; /* lighter crimson for small text, 5.2:1 on navy */
+  --crimson-text: #d95b66;
   --orange: #d87a35;
-  --line: rgba(232, 234, 240, 0.14);
-  --line-strong: rgba(232, 234, 240, 0.28);
+  --line-light: rgba(232, 234, 240, 0.14);
+  --line-light-strong: rgba(232, 234, 240, 0.28);
 
   /* Type */
   --font-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
   --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
-  --font-jp: "Noto Serif JP", serif;
 
   /* Spacing, 8 point system */
   --s1: 8px;
@@ -68,7 +65,6 @@
   --s16: 128px;
 
   --max: 1160px;
-  --bg-overlay-opacity: 0.68;
   --radius: 2px;
 }
 
@@ -84,8 +80,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--navy) url("/assets/background-poster.jpg") center / cover fixed no-repeat;
-  color: var(--porcelain);
+  background: var(--sage);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.7;
@@ -100,20 +96,9 @@ body {
   }
 }
 
-body::before {
-  /* Subtle paper grain, fixed, barely there. */
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.028;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 ::selection {
-  background: var(--rei-blue);
-  color: var(--navy);
+  background: var(--ivory);
+  color: var(--ink);
 }
 
 img {
@@ -129,7 +114,7 @@ a {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--rei-blue);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
@@ -137,7 +122,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.01em;
   margin: 0;
@@ -160,11 +145,11 @@ ol {
   left: var(--s2);
   top: -64px;
   z-index: 200;
-  background: var(--rei-blue);
-  color: var(--navy);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
   padding: 10px 16px;
   transition: top 0.2s ease;
 }
@@ -189,22 +174,19 @@ ol {
   }
 }
 
-/* Technical labels */
+/* Small labels: sans, semibold, modest tracking, no wide mono caps. */
 .meta {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
   line-height: 1.5;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--porcelain-faint);
+  color: var(--ink-soft);
 }
 
 .meta .accent {
-  color: var(--rei-blue);
-}
-
-.meta .crimson {
-  color: var(--crimson-text);
+  color: var(--ink);
 }
 
 /* Section shell */
@@ -231,10 +213,11 @@ ol {
 }
 
 .section-index {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  color: var(--rei-blue);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
 }
 
 .section-title {
@@ -250,7 +233,7 @@ ol {
 
 .section-intro {
   max-width: 56ch;
-  color: var(--porcelain-dim);
+  color: var(--ink-soft);
   font-size: 16px;
   line-height: 1.7;
 }
@@ -260,14 +243,13 @@ ol {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
   padding: 14px 22px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--ink);
   border-radius: var(--radius);
-  color: var(--porcelain);
+  color: var(--ink);
   background: transparent;
   cursor: pointer;
   transition:
@@ -277,24 +259,22 @@ ol {
 }
 
 .btn:hover {
-  border-color: var(--rei-blue);
-  color: var(--rei-blue);
+  background: var(--ivory);
 }
 
 .btn-solid {
-  background: var(--rei-blue);
-  border-color: var(--rei-blue);
-  color: var(--navy);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ivory);
 }
 
 .btn-solid:hover {
-  background: var(--porcelain);
-  border-color: var(--porcelain);
-  color: var(--navy);
+  background: var(--ink-soft);
+  border-color: var(--ink-soft);
+  color: var(--ivory);
 }
 
 .btn .btn-arrow {
-  font-family: var(--font-mono);
   transition: transform 0.25s ease;
 }
 
@@ -326,7 +306,7 @@ ol {
 .empty p {
   max-width: 46ch;
   margin: 0 auto;
-  color: var(--porcelain-dim);
+  color: var(--ink-soft);
   font-size: 15px;
   line-height: 1.7;
 }
@@ -336,71 +316,9 @@ ol {
   margin-bottom: var(--s2);
 }
 
-
-/* Animated background: fixed full screen video with an adjustable dark
-   navy overlay. --bg-overlay-opacity is the single control for how much
-   of the animation shows through. Sections stay transparent so the scene
-   is visible between content; the poster frame is the static fallback. */
-.bg-scene {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background: var(--navy);
-}
-
-.bg-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.bg-overlay {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(8, 13, 25, 0.55) 0%, rgba(8, 13, 25, 0.35) 42%, rgba(8, 13, 25, 0.6) 100%),
-    rgba(8, 13, 25, var(--bg-overlay-opacity));
-}
-
-.bg-fade {
-  position: absolute;
-  inset: 0;
-  background: var(--navy);
-  opacity: 0;
-  transition: opacity 0.7s ease;
-  pointer-events: none;
-}
-
-.bg-fade.fading {
-  opacity: 1;
-}
-
-.bg-poster {
-  position: absolute;
-  inset: 0;
-  display: none;
-  background: var(--navy) url("/assets/background-poster.jpg") center / cover no-repeat;
-}
-
-/* Reduced motion: no video at all, poster frame only. */
-@media (prefers-reduced-motion: reduce) {
-  .bg-video,
-  .bg-overlay,
-  .bg-fade,
-  .bg-toggle {
-    display: none;
-  }
-  .bg-poster {
-    display: block;
-  }
-}
-
-/* Lightbox */
+/* Lightbox, shared by the account list artwork and proof images. Kept
+   dark on purpose: a dark viewer suits both the light site and the dark
+   proof screenshots. */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -441,10 +359,11 @@ ol {
   width: 44px;
   height: 44px;
   background: transparent;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-light-strong);
   color: var(--porcelain);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 18px;
+  font-weight: 600;
   line-height: 1;
   cursor: pointer;
   border-radius: var(--radius);
@@ -460,11 +379,12 @@ ol {
   top: var(--s3);
   right: var(--s3);
   background: transparent;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line-light-strong);
   color: var(--porcelain);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 10px 16px;
   cursor: pointer;
@@ -482,6 +402,73 @@ ol {
   left: 50%;
   transform: translateX(-50%);
   white-space: nowrap;
+}
+
+.lightbox .meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--porcelain-faint);
+}
+
+/* Proof Archive isolation. This section is protected and must keep its
+   v1.1 navy appearance exactly, even though the rest of the site is now
+   sage. The component file itself is untouched; this block restores the
+   legacy tokens and the shared-class styling inside #proofs only. */
+#proofs {
+  --line: var(--line-light);
+  --line-strong: var(--line-light-strong);
+  background: var(--navy);
+  color: var(--porcelain);
+}
+
+#proofs .section {
+  border-top-color: var(--line-light);
+}
+
+#proofs .section-index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--rei-blue);
+}
+
+#proofs .section-title {
+  color: var(--porcelain);
+}
+
+#proofs .section-rule {
+  background: var(--line-light);
+}
+
+#proofs .section-intro {
+  color: var(--porcelain-dim);
+}
+
+#proofs .meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--porcelain-faint);
+}
+
+#proofs .meta .accent {
+  color: var(--rei-blue);
+}
+
+#proofs .empty {
+  border-color: var(--line-light-strong);
+}
+
+#proofs .empty p {
+  color: var(--porcelain-dim);
+}
+
+#proofs a:focus-visible,
+#proofs button:focus-visible {
+  outline-color: var(--rei-blue);
 }
 
 @media (prefers-reduced-motion: reduce) {

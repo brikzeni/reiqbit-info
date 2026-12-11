@@ -8,9 +8,9 @@ interface Props {
 }
 
 const { title = site.title, description = site.description } = Astro.props;
-// Social preview uses the original hero banner artwork. The profile picture
-// is the fallback if no banner is supplied.
-const ogImage = `${site.url}assets/branding/hero-banner.jpg`;
+// Social preview uses the chibi header artwork. The profile picture is the
+// fallback if no header is supplied.
+const ogImage = `${site.url}assets/branding/header-chibi.png`;
 ---
 
 <!doctype html>
@@ -22,7 +22,7 @@ const ogImage = `${site.url}assets/branding/hero-banner.jpg`;
     <meta name="description" content={description} />
     <link rel="canonical" href={site.url} />
     <meta name="theme-color" content={site.themeColor} />
-    <meta name="author" content="Rei Ayanami" />
+    <meta name="author" content="reiqbit" />
     <meta name="robots" content="index, follow" />
 
     <meta property="og:type" content="website" />
@@ -31,7 +31,9 @@ const ogImage = `${site.url}assets/branding/hero-banner.jpg`;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={site.url} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content="reiqbit.info, Rei Ayanami, somewhere between blocks and dreams." />
+    <meta property="og:image:width" content="2172" />
+    <meta property="og:image:height" content="724" />
+    <meta property="og:image:alt" content="reiqbit, somewhere between blocks and dreams." />
     <meta property="og:locale" content="en_US" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -40,101 +42,17 @@ const ogImage = `${site.url}assets/branding/hero-banner.jpg`;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="reiqbit.info, Rei Ayanami, somewhere between blocks and dreams." />
+    <meta name="twitter:image:alt" content="reiqbit, somewhere between blocks and dreams." />
 
-    <link rel="icon" type="image/jpeg" href="/assets/profile.jpg" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/assets/profile.jpg" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/profile-180.png" />
+    <link rel="preload" as="image" href="/assets/branding/header-chibi.png" fetchpriority="high" />
+    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
   </head>
   <body>
-    <div class="bg-scene" aria-hidden="true">
-      <video
-        class="bg-video"
-        data-bg-video
-        muted
-        loop
-        playsinline
-        preload="none"
-        poster="/assets/background-poster.jpg"
-      >
-        <source src="/assets/background-video-720.mp4" type="video/mp4" media="(max-width: 767px)" />
-        <source src="/assets/background-video-1080.mp4" type="video/mp4" />
-      </video>
-      <div class="bg-overlay"></div>
-      <div class="bg-fade" data-bg-fade></div>
-      <div class="bg-poster"></div>
-    </div>
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
     <script>
-      // Background video: fixed, muted, looping. The source is a slow
-      // push-in, so the end does not match the start. A navy fade covers
-      // the last 700ms of each loop and lifts again at the start, so the
-      // jump back is a soft dissolve instead of a cut.
-      const bgVideo = document.querySelector<HTMLVideoElement>("[data-bg-video]");
-      const bgFade = document.querySelector<HTMLElement>("[data-bg-fade]");
-      const bgToggle = document.querySelector<HTMLButtonElement>("[data-bg-toggle]");
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      const bgToggleText = bgToggle?.querySelector<HTMLElement>("[data-bg-toggle-text]");
-      const bgToggleGlyph = bgToggle?.querySelector<HTMLElement>("[data-bg-toggle-glyph]");
-
-      function setBgLabel(paused: boolean) {
-        if (!bgToggle) return;
-        bgToggle.setAttribute("aria-pressed", String(!paused));
-        bgToggle.setAttribute("aria-label", paused ? "Play background video" : "Pause background video");
-        if (bgToggleText) bgToggleText.textContent = paused ? "Play video" : "Pause video";
-        if (bgToggleGlyph) bgToggleGlyph.textContent = paused ? "\u25B6" : "II";
-      }
-
-      if (bgVideo) {
-        if (reduceMotion) {
-          // No autoplay at all. CSS shows the static poster frame instead.
-          bgVideo.removeAttribute("autoplay");
-          bgVideo.pause();
-        } else {
-          // Start playback after the page has loaded, so the video never
-          // competes with first paint, fonts, or the hero for bandwidth.
-          // The poster frame shows until the first frame arrives.
-          const startVideo = () => {
-            bgVideo.play().catch(() => {
-              // Autoplay blocked by the browser. The poster frame shows
-              // until the visitor presses play.
-              setBgLabel(true);
-            });
-          };
-          if (document.readyState === "complete") {
-            window.setTimeout(startVideo, 300);
-          } else {
-            window.addEventListener("load", () => window.setTimeout(startVideo, 300));
-          }
-          // timeupdate fires only a few times per second, too coarse for a
-          // 700ms fade, so poll on a short interval instead.
-          window.setInterval(() => {
-            if (!bgVideo.duration || bgVideo.paused) return;
-            const remaining = bgVideo.duration - bgVideo.currentTime;
-            if (remaining <= 0.7) {
-              bgFade?.classList.add("fading");
-            } else if (bgVideo.currentTime < 0.5) {
-              bgFade?.classList.remove("fading");
-            }
-          }, 100);
-        }
-      }
-
-      if (reduceMotion && bgToggle) bgToggle.hidden = true;
-
-      bgToggle?.addEventListener("click", () => {
-        if (!bgVideo) return;
-        if (bgVideo.paused) {
-          bgVideo.play().catch(() => {});
-          setBgLabel(false);
-        } else {
-          bgVideo.pause();
-          setBgLabel(true);
-        }
-      });
-
       // Reveal on scroll, minimal and dependency free.
       const revealEls = document.querySelectorAll(".reveal");
       if ("IntersectionObserver" in window) {
@@ -169,7 +87,7 @@ const ogImage = `${site.url}assets/branding/hero-banner.jpg`;
         });
       });
 
-      // Lightbox, shared by the suspicious list artwork and proof images.
+      // Lightbox, shared by the account list artwork and proof images.
       const lightbox = document.querySelector<HTMLElement>("[data-lightbox]");
       const lightboxImg = lightbox?.querySelector<HTMLImageElement>("img");
       const lightboxCaption = lightbox?.querySelector<HTMLElement>("[data-lightbox-caption]");

@@ -1,77 +1,82 @@
-# Design system: reiqbit.info
+# Design system: reiqbit.info, v2.0
 
 ## Brand
 
-Rei Ayanami, @reiqbit, reiqbit.info. Tagline: "Somewhere between blocks and
-dreams." Location: Genesis. Personality: mysterious, independent, understated,
-cinematic, minimalist, distinctive, authentic. Inspiration: Neon Genesis
-Evangelion, Rei Ayanami, UNIT-00, NERV classified interfaces, MAGI system
-aesthetics, Japanese editorial design. This is an independent personal site,
-not an official Evangelion site, and it claims no affiliation. The footer
-carries a disclaimer to that effect.
+reiqbit, @reiqbit, reiqbit.info. Tagline: "somewhere between blocks and
+dreams." (lowercase, exact punctuation). The public name is only reiqbit.
+The original character is a personal visual mascot, not the user's gender
+or real-life identity. No fictional organisation, designation, or character
+classification is used anywhere. This is a personal corner of the internet,
+not a crypto project, NFT marketplace, business, or corporate portfolio.
 
-The wordmark is typographic: Bodoni Moda "reiqbit.info" with a blue dot and a
-framed "R" mark. It stays recognizable without any profile picture.
+The wordmark is typographic: Bodoni Moda "reiqbit.info" with a framed "r"
+mark in charcoal with a gold bottom edge. It stays recognizable without any
+profile picture.
 
 ## Color
 
 | Token | Value | Role |
 | --- | --- | --- |
-| Midnight Navy | `#080D19` | Page background, dominant |
-| Navy 2 | `#0C1322` | Panels, placeholder frames |
-| Porcelain White | `#E8EAF0` | Headlines and body text, dominant |
-| Rei Blue | `#A4C9E8` | Signature accent, links, labels |
-| NERV Crimson | `#B82E3C` | Sparing, UNIT-00 identifiers, the heart |
-| Signal Orange | `#D87A35` | Sparing, past account status |
-| Line | `rgba(232,234,240,0.14)` | Fine dividing lines |
-| Line strong | `rgba(232,234,240,0.28)` | Borders |
+| Sage | `#A4B0A0` | Page background, dominant |
+| Secondary surface | `#B8C2B4` | Header, frames, hover surfaces |
+| Warm ivory | `#EBE0D2` | Solid buttons, selection, light surfaces |
+| Dark sage | `#697866` | Decorative accents only (dots, non-text) |
+| Muted border | `#899786` | Borders on light surfaces |
+| Hair | `#76665E` | Decorative accent, wordmark dot |
+| Eyes | `#C49A55` | Decorative accent, wordmark mark edge |
+| Charcoal | `#292B30` | Body text, headings, dominant |
+| Ink soft | `#3A423B` | Secondary text, about 4.8:1 on sage |
+| Line | `rgba(41,43,48,0.16)` | Fine dividing lines |
+| Line strong | `rgba(41,43,48,0.34)` | Borders |
 
-Navy and porcelain dominate. Blue is the signature accent. Crimson and orange
-appear only on selected technical details. No purple neon gradients, no
-glassmorphism, no glowing cards, no particle backgrounds.
+Sage, charcoal, and ivory dominate. Dark sage, hair, and eyes are
+decorative accents only: none of them passes 4.5:1 as small text on sage,
+so they never carry text. No gradients, neon, glow, glassmorphism, heavy
+shadows, or cyberpunk styling.
+
+The legacy navy tokens (`--navy`, `--rei-blue`, `--porcelain`, and friends)
+stay defined in `src/styles/global.css` for one reason only: the protected
+Proof Archive. The `#proofs` block at the end of that file re-declares them
+inside the archive section so it keeps its v1.1 dark navy appearance.
 
 ## Typography
 
 | Role | Family | Sizes |
 | --- | --- | --- |
-| Editorial headlines | Bodoni Moda 400/500/600, italic 400 | Hero `clamp(36px, 8.5vw, 96px)`, sections `clamp(32px, 5vw, 48px)` |
-| Body, nav, buttons | Manrope 400/500/600/700 | `clamp(15px, 2vw, 17px)`, line height 1.6-1.75 |
-| Technical labels, archive numbers, metadata | IBM Plex Mono 400/500 | 11-13px, letter spacing 0.12-0.14em, uppercase |
-| Japanese accent | Noto Serif JP 400/600 | One accent only: 零号機 (Unit 00), used twice |
+| Editorial headlines, wordmark, section titles | Bodoni Moda 400/500/600/700, italic 400 | Hero `clamp(56px, 11vw, 120px)`, sections `clamp(34px, 5vw, 52px)` |
+| Body, nav, buttons, labels | Manrope 400/500/600/700 | 16px mobile, 17px desktop, line height 1.7 |
+| Proof Archive metadata only | IBM Plex Mono 400/500 | 12px, kept for the protected archive |
 
 Fonts are locally hosted WOFF2 via @fontsource (Bodoni Moda, Manrope, IBM
-Plex Mono). Noto Serif JP is subset to the three glyphs actually used
-(零号機) with fontTools, about 2 KB per weight, in `public/fonts/`. The full
-@fontsource Noto Serif JP package is deliberately not a dependency: it ships
-around 200 subsets and adds about 19 MB to the build output.
+Plex Mono). The v1.1 Noto Serif JP subset (three glyphs) is removed: no
+Japanese text is used in v2.0.
 
-Rules: never monospace for long paragraphs, never generic futuristic gaming
+Rules: never monospace for long paragraphs, never generic futuristic Web3
 fonts, never stretch or artificially compress type, never use an em dash
-anywhere in copy, CSS, or docs. Use commas and periods instead.
+anywhere in copy, CSS, or docs. Use commas and periods instead. No
+excessive uppercase, no tiny technical text, no wide letter spacing.
 
 ## Layout
 
-- CSS design tokens in `src/styles/global.css` (`--navy`, `--rei-blue`,
+- CSS design tokens in `src/styles/global.css` (`--sage`, `--ink`, `--ivory`,
   spacing scale, font stacks).
 - 8 point spacing system: 8, 16, 24, 32, 40, 48, 64, 80, 96, 128.
-- Max content width 1200px, generous negative space, asymmetric hero grid
-  (7fr / 5fr on desktop).
+- Max content width 1160px, generous negative space, two-column grids for
+  About (7fr / 5fr) and Previous Accounts (5fr / 6fr) on desktop.
 - Fine 1px dividing lines between sections and rows. Archive numbering
   (01-05) on every section.
 - Sharp corners: border radius 0, or 2px maximum on buttons and frames.
-- No rounded cards. Content sits on the grid with rules and whitespace,
-  not inside boxes.
-- Subtle fixed paper grain at 2.8% opacity is the only texture.
+- No rounded cards, no bento grids. Content sits on the grid with rules and
+  whitespace, not inside boxes. Flat sage background, no patterns, no
+  decorative symbols.
+- The Proof Archive section keeps its own dark navy background inside the
+  sage page, so it reads as a distinct archive block.
 
-## Animated background
+## Background
 
-A fixed full screen video (supplied anime night cityscape) sits behind all
-content. Overlay `--bg-overlay-opacity` (0.68) keeps text contrast while the
-animation stays clearly visible. The video starts after page load, loops
-with a 700 ms navy crossfade at the seam, and never plays under
-`prefers-reduced-motion`, where the poster frame is the background instead.
-Pause/play lives in the header. See README.md for the FFmpeg commands and
-file sizes.
+Flat sage `#A4B0A0`. No background video in v2.0. The v1.1 video files
+remain in `public/assets/` but are not referenced or loaded anywhere. No
+stars, floating cubes, tech symbols, or background patterns.
 
 ## Motion and interaction
 
@@ -83,37 +88,43 @@ file sizes.
   returns to the trigger.
 - `prefers-reduced-motion`: scrolling becomes instant, reveals are disabled,
   transitions collapse to near zero.
-- No fake loading screens, no animations that delay access to content.
+- No fake loading screens, no animations that delay access to content, no
+  background video, no autoplay music.
 
 ## Components
 
-- `Nav.astro`: sticky header, wordmark, section nav, mobile toggle.
-- `Hero.astro`: headline, identity, links, then the original hero banner
-  artwork full width, shown whole with no text overlaid and no cropping.
-  The banner appears only when `public/assets/branding/hero-banner.jpg`
-  (or `.png` / `.webp`) exists.
-- `About.astro`: the exact introduction copy, the original profile picture
-  (square, whole, no crop, no filter) alongside, plus the fact file.
+- `Nav.astro`: sticky header in secondary sage, wordmark, section nav,
+  mobile toggle. No video pause control.
+- `Hero.astro`: the `reiqbit` heading, the tagline, X and Telegram buttons,
+  then the original header artwork full width at 3:1, shown whole with no
+  text overlaid and no cropping. The artwork appears only when
+  `public/assets/branding/header-chibi.png` (or `.jpg` / `.webp`) exists.
+- `About.astro`: the exact approved copy, the original profile picture
+  (square, whole, no crop, no filter) alongside, plus the "a little about
+  me." card.
 - `IdentityRecords.astro`: current account row plus previous records from
-  `src/data/accounts.json`, and the "My Previous Accounts" sub-block showing
-  the original suspicious list artwork once, in full, with a lightbox and
-  zoom. Empty previous list renders an honest note. No username from the
-  artwork is ever extracted or listed.
-- `ProofArchive.astro`: masonry gallery from `src/data/proofs.json`, natural
-  aspect ratios, no cropping, lightbox with zoom. Items are labelled only by
-  device type and number (Mobile Proof 01, Desktop Proof 01). No metadata
-  line is rendered for a field that is null. Empty state when there are no
-  entries.
-- `Contact.astro`: X and Telegram rows with inline SVG icons.
-- `Footer.astro`: wordmark, tagline, disclaimer, and the shared lightbox.
-- `Base.astro`: SEO, Open Graph, X card, skip link, reveal, nav, and
-  lightbox scripts (one small inline script, no framework JS).
+  `src/data/accounts.json`, and the "my previous accounts." sub-block
+  showing the original account list artwork once, in full, with a lightbox
+  and zoom. The navigation item "Account History" anchors to this artwork
+  (`#suspicious`, kept for compatibility). No username from the artwork is
+  ever extracted or listed.
+- `ProofArchive.astro`: protected, unchanged from v1.1. Masonry gallery
+  from `src/data/proofs.json`, natural aspect ratios, no cropping, lightbox
+  with zoom. Items are labelled only by device type and number (Mobile
+  Proof 01, Desktop Proof 01). No metadata line is rendered for a field
+  that is null. Empty state when there are no entries.
+- `Contact.astro`: X and Telegram rows with inline SVG icons, fully
+  clickable, hover and focus states.
+- `Footer.astro`: wordmark, tagline, copyright, and the shared lightbox.
+- `Base.astro`: SEO, Open Graph (header artwork, 2172 x 724), X card, skip
+  link, reveal, nav, and lightbox scripts (one small inline script, no
+  framework JS).
 
 ## Content rules
 
 - No invented content anywhere: no fake proofs, prizes, statistics, account
-  usernames, suspension reasons, or dates.
+  usernames, suspension reasons, dates, achievements, or credentials.
 - No AI generated artwork, illustrations, profile pictures, or branding
   images. Original assets only, shown exactly as supplied.
-- English throughout. Japanese text is limited to the single 零号機 accent.
+- English throughout. The only public name is reiqbit.
 - Every external link opens in a new tab with `rel="noopener noreferrer"`.

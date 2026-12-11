@@ -1,32 +1,41 @@
-# Suspicious list artwork
+# Account list artwork
 
-## Supplied original (4 Dec 2026)
+## Supplied original, v2.0 (11 Dec 2026)
 
-- File: `public/assets/suspicious-list.jpg`
-- Dimensions: 1856 x 2304 px, portrait, JPEG
-- Source: supplied by Rei, copied verbatim (sha256
-  `a828672dba22d30fa68be5dd2ec7920b7fa19b01e767343ebcc570f31a4680af`)
-- Title: "Rei's Little Suspicious List". The user states all usernames shown
-  in it are their own previous X accounts.
-- Placement: inside the Account History section, under the sub-heading "My
-  Previous Accounts". Displayed once, complete, original aspect ratio
-  preserved, no overlay text, no crop, no filter. Full screen lightbox with
-  zoom (+ / - controls, click to zoom, Escape to close). The navigation item
-  "Suspicious List" anchors to this same artwork, it does not render a second
-  copy.
+- File: `public/assets/suspicious-list.png`
+- Dimensions: 1122 x 1402 px, portrait, PNG
+- Source: supplied by the user 11 Dec 2026, file
+  `Reiqbit_s_Chibi_Sus_List.png`, copied verbatim then losslessly
+  recompressed with Pillow `optimize=True` (pixels identical, verified by
+  decoded-pixel hash): 1,979,448 bytes down to 1,742,099 bytes (12.0%
+  saved). Original sha256 before recompression:
+  `d0f7041b6ab7566d6156ae80e9ef75bb388ab311aea5ba5ad71bc38fe1beadc1`
+- Title: "reiqbit's sus list". The user states all usernames shown in it
+  are their own previous X accounts.
+- Placement: inside the Identity Records section, under the sub-heading
+  "my previous accounts." Displayed once, complete, original aspect ratio
+  preserved, no overlay text, no crop, no filter. Full screen lightbox
+  with zoom (+ / - controls, click to zoom, Escape to close). The
+  navigation item "Account History" anchors to this same artwork, it does
+  not render a second copy.
+
+## Superseded v1.0 asset
+
+- `public/assets/suspicious-list.jpg` (1856 x 2304, Rei themed artwork)
+  is no longer displayed. It stays in git history on `main` and is not
+  referenced anywhere in v2.0.
 
 ## No extraction rule
 
 Do NOT extract, rewrite, list, or transcribe any username shown in the
 artwork, anywhere: not in code, data files, alt text, captions, or docs. Do
 NOT create individual account cards. Alt text stays generic, for example
-"Rei's Little Suspicious List artwork, a personal archive of previous X
-accounts".
+"reiqbit's sus list artwork, a personal archive of previous X accounts".
 
 ## Replacing it later
 
-Drop a new original file here as `public/assets/suspicious-list.jpg` (or
-into `public/assets/suspicious/` as `suspicious-list.jpg`, `.png`, or
-`.webp`). The site picks the first file it finds, in that order, and uses it
-automatically on the next build. Until a file is placed here, the section
-shows an honest empty state.
+Drop a new original file here as `public/assets/suspicious-list.png` (or
+into `public/assets/suspicious/` as `suspicious-list.png`, `.jpg`, or
+`.webp`). The site picks the first file it finds, in that order, and uses
+it automatically on the next build. Until a file is placed here, the
+section shows an honest empty state.

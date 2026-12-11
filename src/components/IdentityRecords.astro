@@ -13,13 +13,13 @@ const { current, previous } = accounts;
   <div class="wrap">
     <div class="section-head reveal">
       <span class="section-index">02</span>
-      <h2 class="section-title" id="records-heading">Identity Records</h2>
+      <h2 class="section-title" id="records-heading">identity records.</h2>
       <div class="section-rule" aria-hidden="true"></div>
     </div>
 
     <div class="records-list reveal">
       <article class="record-row record-current">
-        <p class="meta record-no">REC. 001</p>
+        <p class="meta record-no">Record 01</p>
         <h3 class="record-handle">
           <a href={current.url} target="_blank" rel="noopener noreferrer">{current.handle}</a>
         </h3>
@@ -34,7 +34,7 @@ const { current, previous } = accounts;
         previous.length > 0 &&
           previous.map((record: any, i: number) => (
             <article class="record-row">
-              <p class="meta record-no">REC. {String(i + 2).padStart(3, "0")}</p>
+              <p class="meta record-no">Record {String(i + 2).padStart(2, "0")}</p>
               <h3 class="record-handle">{record.handle}</h3>
               <p class="record-status record-status-past">{record.status}</p>
               <p class="record-note">{record.note ?? ""}</p>
@@ -59,23 +59,18 @@ const { current, previous } = accounts;
     <div class="previous-accounts reveal" id="suspicious">
       <div class="previous-grid">
         <div class="previous-copy">
-          <p class="meta previous-eyebrow">
-            <span class="accent">Rei&rsquo;s Little Suspicious List</span>
-            <span aria-hidden="true"> / </span>
-            <span>Archive</span>
-          </p>
-          <h3 class="previous-title">My Previous Accounts</h3>
+          <p class="meta previous-eyebrow">Account history / Archive</p>
+          <h3 class="previous-title">my previous accounts.</h3>
           <p class="previous-desc">
             Different usernames, different chapters, same person behind the screen.
           </p>
           <p class="previous-note">
-            Every account in this artwork is a previous identity of the same person,
-            kept here as one archive instead of a list of names.
+            A little archive of the accounts I&rsquo;ve used over time. Different
+            names, different moments, all part of my internet history.
           </p>
-          <p class="suspicious-caption">just keeping notes, nothing personal <span aria-hidden="true">&#9825;</span></p>
-          <p class="suspicious-note">
-            This artwork reflects personal observations only. It is not a verified
-            accusation, and no names from it are listed or reported here.
+          <p class="previous-note">
+            The list represents my personal account history, not a public
+            blacklist or an accusation against other users.
           </p>
         </div>
 
@@ -88,15 +83,15 @@ const { current, previous } = accounts;
                 data-lightbox-open
                 data-src={artwork}
                 data-full={artwork}
-                data-alt="Rei's Little Suspicious List artwork, a personal archive of previous X accounts"
-                data-caption="Rei's Little Suspicious List"
-                aria-label="Open Rei's Little Suspicious List artwork full screen"
+                data-alt="reiqbit's sus list artwork, a personal archive of previous X accounts"
+                data-caption="reiqbit's sus list"
+                aria-label="Open reiqbit's sus list artwork full screen"
               >
                 <img
                   src={artwork}
-                  alt="Rei's Little Suspicious List artwork, a personal archive of previous X accounts"
-                  width="1856"
-                  height="2304"
+                  alt="reiqbit's sus list artwork, a personal archive of previous X accounts"
+                  width="1122"
+                  height="1402"
                   loading="lazy"
                 />
               </button>
@@ -132,25 +127,33 @@ const { current, previous } = accounts;
   }
 
   .record-no {
-    color: var(--porcelain-faint);
+    color: var(--ink-soft);
   }
 
   .record-handle {
     font-family: var(--font-display);
     font-size: 30px;
-    font-weight: 500;
+    font-weight: 600;
+  }
+
+  .record-handle a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--line-strong);
   }
 
   .record-handle a:hover {
-    color: var(--rei-blue);
+    text-decoration-color: var(--ink);
   }
 
   .record-status {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 13px;
-    letter-spacing: 0.08em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--rei-blue);
+    color: var(--ink-soft);
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -159,17 +162,17 @@ const { current, previous } = accounts;
   .status-dot {
     width: 7px;
     height: 7px;
-    background: var(--rei-blue);
+    background: var(--sage-dark);
     border-radius: 50%;
   }
 
   .record-status-past {
-    color: var(--orange);
+    color: var(--ink-soft);
   }
 
   .record-note {
     font-size: 15px;
-    color: var(--porcelain-dim);
+    color: var(--ink-soft);
   }
 
   .record-shot {
@@ -177,10 +180,11 @@ const { current, previous } = accounts;
     justify-self: start;
     background: transparent;
     border: 1px solid var(--line-strong);
-    color: var(--porcelain);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.08em;
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     padding: 10px 16px;
     cursor: pointer;
@@ -188,14 +192,14 @@ const { current, previous } = accounts;
   }
 
   .record-shot:hover {
-    border-color: var(--rei-blue);
-    color: var(--rei-blue);
+    background: var(--ivory);
   }
 
   /* Previous accounts: one editorial two-column composition. The original
      artwork sits on one side, the title and description on the other.
      Shown once, whole, original aspect ratio. No overlay text, no
-     cropping, no filter, no usernames as text. */
+     cropping, no filter, no usernames as text. The artwork title
+     (reiqbit's sus list) already lives inside the image. */
   .previous-accounts {
     margin-top: var(--s10);
     scroll-margin-top: var(--s6);
@@ -234,7 +238,7 @@ const { current, previous } = accounts;
     font-family: var(--font-display);
     font-size: clamp(19px, 2.4vw, 23px);
     line-height: 1.5;
-    color: var(--porcelain);
+    color: var(--ink);
     max-width: 30ch;
   }
 
@@ -242,7 +246,7 @@ const { current, previous } = accounts;
     margin-top: var(--s3);
     font-size: 16px;
     line-height: 1.7;
-    color: var(--porcelain-dim);
+    color: var(--ink-soft);
     max-width: 46ch;
   }
 
@@ -256,7 +260,7 @@ const { current, previous } = accounts;
     width: 100%;
     padding: 0;
     border: 1px solid var(--line-strong);
-    background: rgba(12, 19, 34, 0.72);
+    background: var(--sage-2);
     cursor: zoom-in;
     border-radius: var(--radius);
   }
@@ -273,27 +277,5 @@ const { current, previous } = accounts;
 
   .artwork-meta {
     padding-top: 12px;
-  }
-
-  .suspicious-caption {
-    margin-top: var(--s5);
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 22px;
-    line-height: 1.4;
-    color: var(--porcelain);
-  }
-
-  .suspicious-caption span {
-    color: var(--crimson-text);
-    font-size: 0.8em;
-  }
-
-  .suspicious-note {
-    margin-top: var(--s2);
-    font-size: 13px;
-    line-height: 1.65;
-    color: var(--porcelain-faint);
-    max-width: 52ch;
   }
 </style>

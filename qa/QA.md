@@ -240,3 +240,141 @@ file is not in the repo.
   proofs because none was supplied. Fill via `src/data/proofs.json` when
   supplied.
 - Custom domain reiqbit.info is not yet added; no DNS changed.
+
+---
+
+## v2.0 rebrand (11 Dec 2026, branch `rebrand-v2`, NOT deployed)
+
+Complete rebrand from the Evangelion inspired v1.1 identity to the user's
+original reiqbit character branding. Work sits on local branch `rebrand-v2`
+only; nothing was pushed or deployed, per the user's instruction.
+
+### What changed
+
+- Palette: flat sage `#A4B0A0` background, charcoal `#292B30` text, ivory
+  `#EBE0D2`, dark sage `#697866`, muted border `#899786`, hair `#76665E`,
+  eyes `#C49A55`. Tokens in `src/styles/global.css`.
+- Background video removed everywhere: no `<video>` element, no pause
+  control, no poster. The v1.1 video files stay in `public/assets/` but
+  nothing references or loads them.
+- Nav: brand `reiqbit.info`, items 01 About, 02 Identity Records,
+  03 Account History (renamed from Suspicious List), 04 Proof Archive,
+  05 Contact. Anchors preserved, including `#suspicious`.
+- Hero: `reiqbit` heading, exact tagline, X and Telegram buttons, then the
+  supplied 2172 x 724 header artwork at 3:1, no overlay text.
+- About: heading "hey, i'm reiqbit." with the approved copy verbatim, new
+  square profile picture, "a little about me." card (Alias, Main account,
+  Field of study, Interests, Everyday setup). No fictional panel.
+- Identity Records: current account @reiqbit only. Previous accounts use
+  the new "reiqbit's sus list" artwork with the approved supporting text.
+- Contact: "find me online.", "usually somewhere on the internet.", X and
+  Telegram rows fully clickable.
+- Footer: `reiqbit.info`, `somewhere between blocks and dreams.`,
+  `© 2026 reiqbit.` No franchise references.
+- Metadata: title "reiqbit.info | somewhere between blocks and dreams.",
+  new description, og:image is the header artwork (2172 x 724), favicon
+  is a 64 x 64 downscale of the supplied profile picture
+  (`public/favicon.png`), Apple touch icon 180 x 180
+  (`public/assets/profile-180.png`).
+- Typography: Bodoni Moda headlines, Manrope body, IBM Plex Mono only
+  where the protected Proof Archive needs it. Noto Serif JP subset removed
+  (no Japanese text in v2.0). No excessive uppercase, no wide tracking.
+
+### New assets (lossless PNG recompression only, pixels verified identical)
+
+| File | Source | Original | Optimised | Saving |
+| --- | --- | --- | --- | --- |
+| `public/assets/branding/header-chibi.png` | `c5f811b0-7e86-4dfb-a234-df89eded59d0.png`, 2172x724 | 1,701,967 B | 1,456,465 B | 14.4% |
+| `public/assets/profile.png` | `01d7c75c-f058-4672-b931-29d0026b6395.png`, 1254x1254 | 1,997,312 B | 1,783,268 B | 10.7% |
+| `public/assets/suspicious-list.png` | `Reiqbit_s_Chibi_Sus_List.png`, 1122x1402 | 1,979,448 B | 1,742,099 B | 12.0% |
+
+Recompression was Pillow `optimize=True` (lossless). Decoded-pixel sha256
+before and after matched for all three. Original file sha256 values are in
+the asset READMEs.
+
+Superseded v1.1 files removed from the working tree (they stay in git
+history on `main`): `public/assets/branding/hero-banner.jpg`,
+`public/assets/profile.jpg`, `public/assets/suspicious-list.jpg`,
+`public/favicon.svg`, `public/fonts/` (Noto Serif JP subsets).
+
+### Proof Archive preservation
+
+- `git diff main...rebrand-v2 -- public/assets/proofs src/data/proofs.json src/components/ProofArchive.astro` is EMPTY.
+- All 5 proof files re-verified byte-identical by sha256 against the v1.1
+  baseline (desktop-01.png, desktop-02.png, mobile-01.jpg, mobile-02.jpg,
+  proofs README).
+- Isolation: the component file is untouched. The `#proofs` block at the
+  end of `src/styles/global.css` restores the legacy navy tokens and the
+  shared-class styling inside that section only. Measured in the browser:
+  `#proofs` background `rgb(8, 13, 25)`, title `rgb(232, 234, 240)`,
+  intro `rgb(185, 190, 201)`, identical to v1.1. Side-by-side screenshot
+  comparison (`qa/screenshots-v2.0/1440-proofs.png` vs
+  `qa/screenshots-v1.1/1440-proofs.png`) shows the same title, intro,
+  masonry, and labels; the only difference is the section background,
+  which is solid navy in v2.0 instead of the removed video showing faintly
+  through it.
+
+### Visual refinement passes
+
+1. **Rebrand and first audit.** Full rebuild, Playwright checks and
+   screenshots at 360/375/390/768/1024/1366/1440/1920. Found: hero tagline
+   wrapped to two lines at 24ch on desktop; the mobile About portrait and
+   identity card stayed invisible in full-page captures because the QA
+   script jumped straight to the bottom and the reveal-on-scroll elements
+   never entered the viewport.
+2. **Tagline and reveal robustness.** Tagline max-width 24ch became 34ch
+   (one line on desktop). Added a `<noscript>` fallback so `.reveal`
+   content is visible with JavaScript disabled. QA script now step-scrolls
+   the page in 600px increments before capturing, so every reveal fires.
+   Rebuilt and re-ran: desktop hero tagline on one line, mobile About
+   portrait and card visible.
+3. **Final review.** Re-inspected 1440 and 375 full pages, 768 full page,
+   1440 proofs vs v1.1 proofs, mobile nav open, reduced-motion shot. No
+   further layout issues. No horizontal scroll at any width.
+
+### Final QA run (production build served locally, Node Playwright 1.65.1)
+
+- Build: `npm run build` passes (1 page, ~2 s). `npm run check`
+  (`astro check`) hung in this VM at near-zero CPU for 6+ minutes and was
+  killed; the build plus the Playwright checks below are the verification
+  instead. `npm install` ran clean.
+- Zero console errors, zero failed requests.
+- No `<video>` elements, no pause toggle, no "Pause video" text anywhere.
+- Tagline exact, zero forbidden terms in the rendered page (checked: Rei
+  Ayanami, NERV, UNIT-00, UNIT-001, PROJECT-00, SILENT PROTOCOL, GENESIS,
+  REI-00, Khara, Gainax, Evangelion, Ash). Zero forbidden terms and zero
+  video references in `dist/index.html`.
+- All 7 content images load with correct dimensions (header 2172x724,
+  profile 1254x1254, list 1122x1402, proofs as supplied). The one empty
+  `<img src="">` in the check output is the lightbox placeholder, which
+  is filled only when opened; expected.
+- Anchors: #about, #records, #suspicious, #proofs, #contact all navigate
+  and set the hash. X and Telegram links present and correct.
+- Lightbox opens and closes on Escape (desktop and mobile), mobile nav
+  opens, reduced-motion reveals are visible with no video.
+- No horizontal scroll at 360, 375, 390, 768, 1024, 1366, 1440, 1920.
+- Screenshots: `qa/screenshots-v2.0/` (per-section at 1440 and 375, full
+  pages at 360/390/768/1024/1366/1440/1920, 375 nav-open, 1440
+  reduced-motion). Script: `qa/shot-v2.0.cjs` (Node; the VM python has no
+  playwright module, node playwright 1.65.1 was used instead). The old
+  `qa/shot-v2.0.py` was removed; it was never runnable here.
+
+### Lighthouse (`qa/lighthouse-v2.0.json`, local server, simulated slow 4G)
+
+Performance 70, Accessibility 100, Best Practices 100, SEO 100. LCP 16.3s,
+CLS 0.015, TBT 250ms. Performance is limited by the three supplied PNG
+artworks (1.4 + 1.7 + 1.7 MB) under Lighthouse's simulated slow-4G
+throttling against the single-threaded local test server. The originals
+must stay verbatim per the brief, so no downscaled display derivative was
+made; the real load on Vercel's CDN will be much faster than this lab
+number. The same verbatim-asset trade-off was accepted in v1.0 (84) and
+v1.1 (88, with a deferred video instead of three large PNGs).
+
+### Open items (unchanged)
+
+- Proof metadata (prize, organizer, date, post link) is null for all 4
+  proofs because none was supplied. Fill via `src/data/proofs.json` when
+  supplied.
+- Custom domain reiqbit.info is not yet added; no DNS changed.
+- Nothing was pushed or deployed. The rebrand is on local branch
+  `rebrand-v2`, awaiting the user's deploy permission.

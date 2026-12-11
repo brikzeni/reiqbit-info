@@ -1,34 +1,31 @@
 export const site = {
   domain: "reiqbit.info",
   url: "https://reiqbit.info/",
-  title: "reiqbit.info | Rei Ayanami",
+  title: "reiqbit.info | somewhere between blocks and dreams.",
   description:
-    "Somewhere between blocks and dreams. The personal archive of @reiqbit.",
-  name: "Rei Ayanami",
+    "The personal corner of reiqbit. Web3, giveaways, account history, music, and everything in between.",
+  name: "reiqbit",
   handle: "@reiqbit",
-  tagline: "Somewhere between blocks and dreams.",
-  location: "Genesis",
-  designation: "UNIT-00",
+  tagline: "somewhere between blocks and dreams.",
   links: {
     x: "https://x.com/reiqbit",
     telegram: "https://t.me/akunwnii",
   },
-  themeColor: "#080D19",
+  themeColor: "#A4B0A0",
 } as const;
 
 export const navItems = [
   { label: "About", href: "#about", index: "01" },
   { label: "Identity Records", href: "#records", index: "02" },
-  { label: "Suspicious List", href: "#suspicious", index: "03" },
+  { label: "Account History", href: "#suspicious", index: "03" },
   { label: "Proof Archive", href: "#proofs", index: "04" },
   { label: "Contact", href: "#contact", index: "05" },
 ] as const;
 
 export const aboutFacts = [
-  { label: "Name", value: "Rei" },
-  { label: "Origin", value: "Genesis" },
-  { label: "Interests", value: "Web3 & Giveaways" },
-  { label: "Equipment", value: "Smartphone / Laptop" },
+  { label: "Alias", value: "reiqbit" },
   { label: "Main account", value: "@reiqbit" },
-  { label: "Designation", value: "UNIT-00", note: "fictional branding element" },
+  { label: "Field of study", value: "English Literature" },
+  { label: "Interests", value: "Web3, giveaways, music, anime, and digital culture" },
+  { label: "Everyday setup", value: "Smartphone and laptop" },
 ] as const;
