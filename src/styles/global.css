@@ -1,18 +1,14 @@
-/* reiqbit.info design system v2.1. See DESIGN.md for the token reference.
-   Sage, charcoal, and ivory throughout, including the Proof Archive,
-   which used the old navy look until v2.1. No legacy navy tokens remain. */
+/* reiqbit.my.id design system v3.0. See DESIGN.md for the token reference.
+   Sage, charcoal, and ivory throughout, including the device proofs
+   section. No legacy navy tokens remain. */
 
-@import "@fontsource/bodoni-moda/400.css";
-@import "@fontsource/bodoni-moda/500.css";
 @import "@fontsource/bodoni-moda/600.css";
 @import "@fontsource/bodoni-moda/700.css";
 @import "@fontsource/bodoni-moda/400-italic.css";
 @import "@fontsource/manrope/400.css";
-@import "@fontsource/manrope/500.css";
 @import "@fontsource/manrope/600.css";
 @import "@fontsource/manrope/700.css";
 @import "@fontsource/ibm-plex-mono/400.css";
-@import "@fontsource/ibm-plex-mono/500.css";
 
 :root {
   /* v2.0 palette: sage green, charcoal, ivory */
@@ -69,6 +65,20 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+}
+
+/* Extremely subtle paper grain: a tiny static SVG turbulence texture at
+   very low opacity, fixed behind the content. No animation, no motion,
+   so it needs no reduced-motion handling. It only textures the flat
+   sage, never the text, which sits above it. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
 }
 
 @media (min-width: 768px) {
@@ -170,18 +180,19 @@ ol {
   color: var(--ink);
 }
 
-/* Section shell */
+/* Section shell: tighter vertical rhythm in v3.0 (64px mobile, 80px
+   desktop) so sections flow into each other instead of floating apart. */
 .section {
-  padding-top: var(--s10);
-  padding-bottom: var(--s10);
+  padding-top: var(--s8);
+  padding-bottom: var(--s8);
   border-top: 1px solid var(--line);
   scroll-margin-top: var(--s6);
 }
 
 @media (min-width: 768px) {
   .section {
-    padding-top: var(--s12);
-    padding-bottom: var(--s12);
+    padding-top: var(--s10);
+    padding-bottom: var(--s10);
   }
 }
 
@@ -190,7 +201,7 @@ ol {
   grid-template-columns: auto 1fr;
   gap: var(--s2);
   align-items: baseline;
-  margin-bottom: var(--s6);
+  margin-bottom: var(--s5);
 }
 
 .section-index {
@@ -203,6 +214,7 @@ ol {
 
 .section-title {
   font-size: clamp(34px, 5vw, 52px);
+  text-wrap: balance;
 }
 
 .section-rule {
@@ -217,6 +229,7 @@ ol {
   color: var(--ink-soft);
   font-size: 16px;
   line-height: 1.7;
+  text-wrap: balance;
 }
 
 /* Buttons, sharp corners, no pills */

@@ -1,7 +1,7 @@
 export const site = {
-  domain: "reiqbit.info",
-  url: "https://reiqbit.info/",
-  title: "reiqbit.info | somewhere between blocks and dreams.",
+  domain: "reiqbit.my.id",
+  url: "https://www.reiqbit.my.id/",
+  title: "reiqbit.my.id | somewhere between blocks and dreams.",
   description:
     "The personal corner of reiqbit. Web3, giveaways, account history, music, and everything in between.",
   name: "reiqbit",
@@ -18,7 +18,7 @@ export const navItems = [
   { label: "About", href: "#about", index: "01" },
   { label: "Identity Records", href: "#records", index: "02" },
   { label: "Account History", href: "#suspicious", index: "03" },
-  { label: "Proof Archive", href: "#proofs", index: "04" },
+  { label: "Device Proofs", href: "#proofs", index: "04" },
   { label: "Contact", href: "#contact", index: "05" },
 ] as const;
 

@@ -1,4 +1,4 @@
-# reiqbit.info
+# reiqbit.my.id
 
 The personal corner of reiqbit (@reiqbit). somewhere between blocks and
 dreams.
@@ -7,7 +7,7 @@ A single page Astro site. Static, no backend, no database, no tracking, no
 paid services. Hosted on Vercel (free Hobby plan) from this repository, which
 is the source of truth.
 
-Live site: https://reiqbit-info.vercel.app (canonical domain reiqbit.info)
+Live site: https://www.reiqbit.my.id (also https://reiqbit-info.vercel.app, canonical domain reiqbit.my.id)
 
 ## Quick start
 
@@ -32,14 +32,14 @@ Node 18 or newer is required.
    once, in full, with a lightbox and zoom. The artwork is the only place
    previous accounts appear. No usernames are extracted, listed, or
    transcribed anywhere; no account cards, no reporting.
-4. **Proof Archive.** A masonry editorial gallery of 4 supplied screenshots
+4. **Device Proofs.** A masonry editorial gallery of 4 supplied screenshots
    (2 desktop, 2 mobile), labelled only by device type and number.
    Protected: see below.
 5. **Contact.** X and Telegram only.
 
-## Proof Archive protection
+## Device proofs protection
 
-The Proof Archive is protected: its files, data, layout, images, links,
+The device proofs section (formerly Proof Archive) is protected: its files, data, layout, images, links,
 and functionality must stay exactly as supplied:
 
 - Do not modify, delete, regenerate, compress, rename, replace, or move
@@ -52,6 +52,11 @@ and functionality must stay exactly as supplied:
   tokens) was removed in v2.1. Colour-only changes to
   `src/components/ProofArchive.astro` and `src/styles/global.css` are the
   only permitted edits in this section.
+- v3.0 renamed the section to "device proofs." and reframed its two intro
+  lines as plain device captures (no win/prize claims). The heading text,
+  nav label, intro lines, empty-state copy, and image alt text are the
+  only permitted edits in v3.0. Proof files, data, layout, labels, links,
+  and gallery functionality are unchanged.
 - Verify after any change with
   `git diff <base> -- public/assets/proofs src/data/proofs.json`
   (must be empty) and a visual screenshot comparison.

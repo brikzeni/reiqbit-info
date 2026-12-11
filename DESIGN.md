@@ -1,15 +1,15 @@
-# Design system: reiqbit.info, v2.0
+# Design system: reiqbit.my.id, v3.0
 
 ## Brand
 
-reiqbit, @reiqbit, reiqbit.info. Tagline: "somewhere between blocks and
+reiqbit, @reiqbit, reiqbit.my.id. Tagline: "somewhere between blocks and
 dreams." (lowercase, exact punctuation). The public name is only reiqbit.
 The original character is a personal visual mascot, not the user's gender
 or real-life identity. No fictional organisation, designation, or character
 classification is used anywhere. This is a personal corner of the internet,
 not a crypto project, NFT marketplace, business, or corporate portfolio.
 
-The wordmark is typographic: Bodoni Moda "reiqbit.info" with a framed "r"
+The wordmark is typographic: Bodoni Moda "reiqbit.my.id" with a framed "r"
 mark in charcoal with a gold bottom edge. It stays recognizable without any
 profile picture.
 
@@ -43,9 +43,9 @@ other section.
 
 | Role | Family | Sizes |
 | --- | --- | --- |
-| Editorial headlines, wordmark, section titles | Bodoni Moda 400/500/600/700, italic 400 | Hero `clamp(56px, 11vw, 120px)`, sections `clamp(34px, 5vw, 52px)` |
-| Body, nav, buttons, labels | Manrope 400/500/600/700 | 16px mobile, 17px desktop, line height 1.7 |
-| Proof Archive metadata only | IBM Plex Mono 400/500 | 12px, kept for the protected archive |
+| Editorial headlines, wordmark, section titles | Bodoni Moda 600/700, italic 400 | Hero `clamp(56px, 11vw, 120px)`, sections `clamp(34px, 5vw, 52px)` |
+| Body, nav, buttons, labels | Manrope 400/600/700 | 16px mobile, 17px desktop, line height 1.7 |
+| Device proofs metadata only | IBM Plex Mono 400 | 12px, kept for the protected archive |
 
 Fonts are locally hosted WOFF2 via @fontsource (Bodoni Moda, Manrope, IBM
 Plex Mono). The v1.1 Noto Serif JP subset (three glyphs) is removed: no
@@ -77,7 +77,10 @@ excessive uppercase, no tiny technical text, no wide letter spacing.
 
 Flat sage `#A4B0A0`. No background video in v2.0. The v1.1 video files
 remain in `public/assets/` but are not referenced or loaded anywhere. No
-stars, floating cubes, tech symbols, or background patterns.
+stars, floating cubes, tech symbols, or background patterns. Since v3.0 a
+single extremely subtle static paper grain (SVG turbulence, 5% opacity,
+behind the content) textures the flat sage; it never moves and needs no
+reduced-motion handling.
 
 ## Motion and interaction
 
@@ -97,27 +100,36 @@ stars, floating cubes, tech symbols, or background patterns.
 - `Nav.astro`: sticky header in secondary sage, wordmark, section nav,
   mobile toggle. No video pause control.
 - `Hero.astro`: the `reiqbit` heading, the tagline, X and Telegram buttons,
-  then the original header artwork full width at 3:1, shown whole with no
-  text overlaid and no cropping. The artwork appears only when
-  `public/assets/branding/header-chibi.png` (or `.jpg` / `.webp`) exists.
+  then the original header artwork full width at its own ~2.5:1 ratio
+  (1983 x 793), shown whole with no text overlaid and no cropping. The
+  artwork appears only when
+  `public/assets/branding/header-chibi-transparent-v2.png` (or an older
+  fallback) exists. No "Original Artwork" caption: the figure has no
+  caption at all since v3.0.
 - `About.astro`: the exact approved copy, the original profile picture
   (square, whole, no crop, no filter) alongside, plus the "a little about
   me." card.
 - `IdentityRecords.astro`: current account row plus previous records from
-  `src/data/accounts.json`, and the "my previous accounts." sub-block
-  showing the original account list artwork once, in full, with a lightbox
-  and zoom. The navigation item "Account History" anchors to this artwork
-  (`#suspicious`, kept for compatibility). No username from the artwork is
-  ever extracted or listed.
-- `ProofArchive.astro`: protected, unchanged from v1.1. Masonry gallery
-  from `src/data/proofs.json`, natural aspect ratios, no cropping, lightbox
-  with zoom. Items are labelled only by device type and number (Mobile
-  Proof 01, Desktop Proof 01). No metadata line is rendered for a field
-  that is null. Empty state when there are no entries.
+  `src/data/accounts.json`.
+- `AccountHistory.astro` (since v2.6): its own section 03, "account
+  history.", showing the original account list artwork once, in full, with
+  a lightbox and zoom. The navigation item "Account History" anchors to
+  this section (`#suspicious`, kept for compatibility). No username from
+  the artwork is ever extracted or listed.
+- `ProofArchive.astro`: protected. Renamed "device proofs." in v3.0 with
+  two reframed intro lines (plain device captures, no win claims); files,
+  data, layout, labels, links, and gallery functionality unchanged since
+  v1.1. Masonry gallery from `src/data/proofs.json`, natural aspect
+  ratios, no cropping, lightbox with zoom. Items are labelled only by
+  device type and number (Mobile Proof 01, Desktop Proof 01). No metadata
+  line is rendered for a field that is null. Empty state when there are
+  no entries.
 - `Contact.astro`: X and Telegram rows with inline SVG icons, fully
   clickable, hover and focus states.
-- `Footer.astro`: wordmark, tagline, copyright, and the shared lightbox.
-- `Base.astro`: SEO, Open Graph (header artwork, 2172 x 724), X card, skip
+- `Footer.astro`: wordmark, tagline, copyright, a small quiet profile
+  mark (the same transparent portrait, decorative only), and the shared
+  lightbox.
+- `Base.astro`: SEO, Open Graph (header artwork, 1983 x 793), X card, skip
   link, reveal, nav, and lightbox scripts (one small inline script, no
   framework JS).
 

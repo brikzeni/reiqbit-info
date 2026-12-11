@@ -48,7 +48,8 @@ const { profileImage } = Astro.props;
                 alt="Profile picture of reiqbit, the original character mascot"
                 width="1254"
                 height="1254"
-                loading="lazy"
+                loading="eager"
+                fetchpriority="high"
               />
               <figcaption class="portrait-caption">
                 <span>Fig. 01</span>
@@ -90,7 +91,11 @@ const { profileImage } = Astro.props;
   @media (min-width: 900px) {
     .about-grid {
       grid-template-columns: 7fr 5fr;
-      gap: var(--s10);
+      gap: var(--s8);
+      /* Centre the copy against the taller portrait + facts column,
+         so the two columns read as one composition instead of the copy
+         ending early with empty space below it. */
+      align-items: center;
     }
   }
 
@@ -120,7 +125,7 @@ const { profileImage } = Astro.props;
   .about-facts {
     border-top: 1px solid var(--line-strong);
     padding-top: var(--s3);
-    margin-top: var(--s6);
+    margin-top: var(--s5);
   }
 
   .about-facts-title {
@@ -132,9 +137,19 @@ const { profileImage } = Astro.props;
      image, shown whole. No crop, no filter, square aspect preserved,
      corners sharp. The PNG's own alpha blends it into the page sage:
      no border, no panel background, no radius, no shadow, so the
-     portrait reads as part of the page instead of a card. */
+     portrait reads as part of the page instead of a card. On phones
+     it is capped at 480px and centred, so it balances with the copy
+     instead of dominating the screen. */
   .about-portrait {
-    margin: 0;
+    margin: 0 auto;
+    max-width: 480px;
+  }
+
+  @media (min-width: 900px) {
+    .about-portrait {
+      margin: 0;
+      max-width: 440px;
+    }
   }
 
   .about-portrait img {

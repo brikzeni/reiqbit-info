@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://reiqbit.info/sitemap.xml
+Sitemap: https://www.reiqbit.my.id/sitemap.xml

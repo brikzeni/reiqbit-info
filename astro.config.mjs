@@ -1,7 +1,7 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://reiqbit.info",
+  site: "https://www.reiqbit.my.id",
   base: "/",
   output: "static",
   build: {

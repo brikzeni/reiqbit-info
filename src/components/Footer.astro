@@ -6,12 +6,21 @@ const year = new Date().getFullYear();
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <p class="footer-wordmark">
-        reiqbit<span aria-hidden="true">.</span>info
+        reiqbit<span aria-hidden="true">.</span>my.id
       </p>
       <p class="footer-tagline">somewhere between blocks and dreams.</p>
     </div>
 
     <div class="footer-meta">
+      <img
+        class="footer-mark"
+        src="/assets/profile-transparent-v2.png"
+        alt=""
+        aria-hidden="true"
+        width="64"
+        height="64"
+        loading="lazy"
+      />
       <p class="meta">&copy; {year} reiqbit.</p>
     </div>
   </div>
@@ -72,5 +81,20 @@ const year = new Date().getFullYear();
     display: flex;
     flex-direction: column;
     gap: 8px;
+    align-items: flex-start;
+  }
+
+  /* Small character mark in the footer: the same transparent portrait
+     used in About, shown small and quiet. Decorative only (aria-hidden,
+     empty alt), no border, no background, no shadow. */
+  .footer-mark {
+    width: 56px;
+    height: 56px;
+  }
+
+  @media (min-width: 900px) {
+    .footer-meta {
+      align-items: flex-end;
+    }
   }
 </style>

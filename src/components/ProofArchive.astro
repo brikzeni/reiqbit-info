@@ -27,15 +27,15 @@ const labeled = entries.map((entry) => {
   <div class="wrap">
     <div class="section-head reveal">
       <span class="section-index">04</span>
-      <h2 class="section-title" id="proofs-heading">Proof Archive</h2>
+      <h2 class="section-title" id="proofs-heading">device proofs.</h2>
       <div class="section-rule" aria-hidden="true"></div>
     </div>
 
     <p class="section-intro reveal">
-      A small collection of giveaway proof, captured across mobile and desktop.
+      Screenshots captured across mobile and desktop, kept here as a record.
     </p>
     <p class="section-intro reveal">
-      This section documents wins, participation, and screenshots collected over time.
+      Each entry shows the original capture, labelled by device.
     </p>
 
     {
@@ -43,9 +43,9 @@ const labeled = entries.map((entry) => {
         <div class="empty reveal proofs-empty">
           <span class="meta">Archive, awaiting entries</span>
           <p>
-            No proofs have been added yet. Each win will appear here with its original
-            screenshot, the prize, the organizer, the date, and a link to the original
-            post on X.
+            No captures have been added yet. Each entry will appear here with
+            its original screenshot, the device it came from, and a link to the
+            original post on X.
           </p>
         </div>
       ) : (
@@ -58,13 +58,13 @@ const labeled = entries.map((entry) => {
                 data-lightbox-open
                 data-src={entry.image}
                 data-full={entry.image}
-                data-alt={`Giveaway proof screenshot, ${entry.device}`}
+                data-alt={`Device screenshot, ${entry.device}`}
                 data-caption={entry.label}
                 aria-label={`Open ${entry.label} full screen`}
               >
                 <img
                   src={entry.image}
-                  alt={`Giveaway proof screenshot, ${entry.device}`}
+                  alt={`Device screenshot, ${entry.device}`}
                   loading="lazy"
                 />
               </button>

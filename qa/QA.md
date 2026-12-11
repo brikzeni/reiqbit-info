@@ -863,3 +863,178 @@ numbering on the page disagreed with the navigation.
   Proof Archive keeps its existing 04 heading, which was already
   correct. No image file changed; no colour, typography, branding, or
   written-content change.
+
+## v3.0, 11 Dec 2026: final design refinement, reiqbit.my.id branding, device proofs, performance
+
+### What changed
+
+- Brand/domain: every user-facing `reiqbit.info` reference became
+  `reiqbit.my.id`: nav wordmark, hero kicker, footer wordmark, browser
+  title (`reiqbit.my.id | somewhere between blocks and dreams.`),
+  canonical URL, og:url, og:image URL, og:site_name, `site` in
+  `astro.config.mjs`, robots.txt sitemap URL, sitemap.xml loc, README and
+  DESIGN. GitHub repo name and Vercel project name unchanged (infra, not
+  brand copy).
+- Section 04 renamed: heading `Proof Archive` became `device proofs.`
+  (lowercase, period, same section-head pattern) and the nav item became
+  `Device Proofs`. Section id `proofs` and the `#proofs` anchor unchanged.
+  The two intro lines were reframed factually as device captures, no win
+  or prize claims: "Screenshots captured across mobile and desktop, kept
+  here as a record." / "Each entry shows the original capture, labelled
+  by device." Empty-state copy and image alt text reframed the same way
+  ("Device screenshot, mobile/desktop"). No proof file, record, link,
+  label, or gallery function changed.
+- Labels: "Header / original artwork" caption removed from the hero;
+  "Original artwork / click to enlarge" became plain "Click to enlarge";
+  the duplicate "Account history / Archive" eyebrow above "my previous
+  accounts." removed. No "Original Artwork" label remains anywhere.
+- Typography: same fonts (Bodoni Moda serif headings, Manrope body, IBM
+  Plex Mono only for technical details). Removed four unused font
+  imports (Bodoni 400 and 500, Manrope 500, Mono 500; only weights 600
+  and 700 plus body 400 are used). Added `text-wrap: balance` to the hero
+  tagline, section titles, section intros, and the previous-accounts
+  description, fixing the awkward "screen." orphan and the mobile
+  tagline break.
+- Layout: section padding tightened (80/96px became 64/80px),
+  section-head margin 48px became 40px, hero padding tightened, Identity
+  Records made more compact (row padding 32px became 20px, handle 30px
+  became 28px, list margin 48px became 40px). About desktop grid now
+  vertically centres the copy against the portrait + facts column, so
+  the two columns read as one composition. About facts margin tightened.
+  Inter-section heading gaps are now 175/161/161/175px at 1440 (was
+  207/193/193), consistent across sections.
+- Subtle personality: an extremely subtle static paper grain
+  (`body::before`, inline SVG turbulence, 5% opacity, fixed behind the
+  content, no animation). One quiet decorative element: a small
+  transparent profile mark (56px, same portrait file, decorative only)
+  in the footer next to the copyright. No other decoration added: no
+  spot fit a second use of the transparent artwork without repeating the
+  mascot. Reduced-motion behaviour unchanged (reveals visible, transitions
+  collapsed).
+- Mobile: portrait capped at 480px and centred on phones (it previously
+  filled the full width and dominated the screen); touch targets already
+  44px or larger; nav, viewers, and branding verified at 360/375/390.
+- Performance: the three branding PNGs were optimised with pngquant 2.17
+  (quality 80-95, speed 1), alpha preserved: profile 1,421,664 became
+  464,042 bytes (33%), header 1,382,596 became 475,032 (34%), sus list
+  1,454,084 became 489,749 (34%). Total branding images 4.26 MB became
+  1.43 MB. Pixel diff vs originals: mean absolute RGB difference 0.85
+  (profile), 1.08 (header), 1.66 (sus list); p99 9/12/15; alpha max diff
+  42-72 on semi-transparent edge pixels. Visually verified identical in
+  the after screenshots at 1440 and 375. Optimised files use new
+  versioned filenames (`*-transparent-v2.png`); the old files were
+  deleted so their URLs 404. Favicon and 180px touch icon regenerated
+  from the optimised profile composited on sage. Profile image is now
+  eager (hero/profile eager, proofs and sus list lazy, as briefed).
+  The dead v1.1 video files (~5 MB, unreferenced since v2.0) were
+  deleted from the repo. No JavaScript was added; the single inline
+  script is unchanged.
+- No em dashes in src, public, README, or DESIGN (grep-verified). No
+  user-facing `reiqbit.info` remains in src or dist (grep-verified).
+  External links checked live: x.com/reiqbit 200, t.me/akunwnii 200.
+
+### Refinement passes
+
+1. Domain rename, 04 rename + intro reframe, label removal, typography
+   and layout tightening, grain, footer mark, image optimisation, font
+   trimming. Before screenshots captured at all 8 widths plus
+   per-section shots at 1440/375. Build passed; Playwright after-run
+   clean; Lighthouse run (see below).
+2. Visual inspection of the after screenshots found the About copy
+   column still ending early against the taller portrait + facts column
+   on desktop. Fixed by vertically centring the About grid on desktop
+   (`align-items: center` at 900px and up). Rebuilt, re-ran the full
+   Playwright suite: clean.
+3. Final inspection of 1440, 1024, and 375 full pages plus the About
+   section at 1440: composition holds at every width, no further issues.
+   The sticky header appearing mid-page in full-page screenshots is a
+   capture stitching artefact, not a page defect.
+
+### Playwright audit (`qa/shot-v3.0.cjs`, served from `dist/`)
+
+- Full pages at 360, 375, 390, 768, 1024, 1280, 1440, 1920; per-section
+  shots at 1440 and 375.
+- Zero console errors, zero failed requests. No horizontal scroll at any
+  of the 8 widths.
+- Heading order 01, 02, 03, 04, 05; heading texts "hey, i'm reiqbit." /
+  "identity records." / "account history." / "device proofs." /
+  "find me online."; all four section titles identical computed style
+  (Bodoni Moda, 52px, weight 600).
+- All 5 nav anchors clicked at desktop 1440 and mobile 375: each lands
+  on the right section with its heading fully visible below the sticky
+  header (heading top 113-140px vs header bottom 69px; opacity 1).
+- Lightbox opens and closes on Escape at desktop and mobile. Reduced
+  motion: all 18 reveal elements visible (opacity 1).
+- Grain verified rendering (`body::before`, opacity 0.05, fixed, SVG
+  data URI). All branding images load at full natural size
+  (1983x793 header, 1254x1254 profile, 1122x1402 sus list).
+- Screenshots: `qa/screenshots-v3.0/before/` and
+  `qa/screenshots-v3.0/after/` (full pages at all 8 widths, per-section
+  at 1440/375). Script: `qa/shot-v3.0.cjs`.
+
+### Lighthouse (`qa/lighthouse-v3.0.json`, local server, simulated slow 4G)
+
+- Performance 78, Accessibility 100, Best Practices 100, SEO 100.
+  LCP 6.3s, CLS 0.018, TBT 30ms, Speed Index 1.1s, total page weight
+  1,556 KiB. The only flagged opportunity is 40 KiB of unused CSS
+  (shared global rules) at 150ms.
+- Why Performance is not 95: LCP is the 475 KB hero header image
+  loading under Lighthouse's simulated slow-4G throttling against the
+  single-threaded local python test server. The image is already
+  preloaded with fetchpriority high, and its bytes are the smallest
+  allowed without altering the artwork (pngquant cut it from 1.38 MB).
+  On Vercel's CDN the same file loads far faster than in this lab run;
+  the 78 is a lab floor, not a live-site measurement. TBT 30ms and CLS
+  0.018 show the page itself is light and stable. A smaller display-size
+  derivative was considered and rejected: it would change the supplied
+  artwork file, which the brief forbids.
+
+### Self-assessment (evidence, not a claim of 10/10)
+
+- Brand recognition 9: wordmark, tagline, character, and sage palette
+  are consistent on every section and in the tab, footer, and social
+  preview; the site is recognisable without the illustrations because
+  the Bodoni wordmark and tagline carry it. Point off: the hero heading
+  and the header artwork still repeat the same wordmark and tagline.
+- Typography 9: one serif, one sans, mono only for metadata; balanced
+  line breaks; consistent 52px section titles; no decorative type.
+  Point off: body text is system-scale 16/17px, not a bespoke scale.
+- Visual composition 9: consistent 161-175px section rhythm, centred
+  About composition, frameless transparent artwork, tight records.
+  Point off: Identity Records is inherently sparse with one record.
+- Content clarity 9: device proofs are now labelled honestly by device;
+  account history states plainly that the accounts belong to the user.
+  Point off: the proof screenshots themselves still show giveaway
+  content, which is their nature as supplied captures.
+- Interaction quality 9: anchors land correctly, lightbox with zoom and
+  Escape, hover states, 44px touch targets, reduced-motion respected.
+- Responsive design 9: verified at 8 widths, no overflow or cropping,
+  mobile-specific portrait sizing.
+- Accessibility 10: Lighthouse 100, semantic headings in order, skip
+  link, focus states, alt text, contrast-checked tokens.
+- Performance 8: lab 78 (see Lighthouse note); TBT 30ms, CLS 0.018,
+  images cut 66%, fonts trimmed, no added JS.
+- Technical reliability 9: build passes, zero console errors, zero
+  failed requests, canonical and metadata verified, external links 200.
+- Overall visual personality 9: the sage editorial system with the
+  original character, grain, and footer mark feels like one independent
+  brand, not a template. Overall 9/10: a polished, cohesive personal
+  brand; the remaining point is the LCP lab number and the single-record
+  sparseness, neither of which can be fixed without changing the
+  artwork or inventing content.
+
+### Proof and asset preservation
+
+- `git diff` for this change touches only the files listed in the commit;
+  `src/data/proofs.json` and `public/assets/proofs/` are untouched.
+  sha256 re-verified after the edits against the v2.6 baseline
+  (`/tmp/proof-baseline.txt`): all 6 hashes match exactly
+  (proofs.json `2810f08f...`, desktop-01 `c977bc96...`, desktop-02
+  `651eca10...`, mobile-01 `f4716d1e...`, mobile-02 `cfb9128e...`,
+  proofs README `ce24b6af...`). No proof file was modified, renamed,
+  moved, compressed, or regenerated. The only Proof Archive changes are
+  the authorised ones: section heading, nav label, two intro lines,
+  empty-state copy, and image alt text.
+- Branding images: the optimised `-v2` files are pngquant encodings of
+  the supplied originals (pixel diffs recorded above); no artwork was
+  regenerated, cropped, recoloured, or redesigned.

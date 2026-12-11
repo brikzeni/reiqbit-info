@@ -17,7 +17,6 @@ const { artwork } = Astro.props;
     <div class="previous-accounts reveal">
       <div class="previous-grid">
         <div class="previous-copy">
-          <p class="meta previous-eyebrow">Account history / Archive</p>
           <h3 class="previous-title">my previous accounts.</h3>
           <p class="previous-desc">
             Different usernames, different chapters, same person behind the screen.
@@ -54,7 +53,7 @@ const { artwork } = Astro.props;
                 />
               </button>
               <figcaption class="artwork-meta">
-                <span class="meta">Original artwork / click to enlarge</span>
+                <span class="meta">Click to enlarge</span>
               </figcaption>
             </figure>
           ) : null
@@ -97,10 +96,6 @@ const { artwork } = Astro.props;
     }
   }
 
-  .previous-eyebrow {
-    margin-bottom: var(--s2);
-  }
-
   .previous-title {
     font-size: clamp(28px, 4vw, 40px);
   }
@@ -112,6 +107,7 @@ const { artwork } = Astro.props;
     line-height: 1.5;
     color: var(--ink);
     max-width: 30ch;
+    text-wrap: balance;
   }
 
   .previous-note {
