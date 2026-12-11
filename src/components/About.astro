@@ -128,9 +128,9 @@ const { profileImage } = Astro.props;
     margin-bottom: var(--s3);
   }
 
-  /* Profile portrait, v2.3 frameless: original square image, shown whole.
-     No crop, no filter, square aspect preserved, corners sharp. The
-     image's own baked-in sage background sits directly on the page sage:
+  /* Profile portrait, v2.5 frameless: original square transparent
+     image, shown whole. No crop, no filter, square aspect preserved,
+     corners sharp. The PNG's own alpha blends it into the page sage:
      no border, no panel background, no radius, no shadow, so the
      portrait reads as part of the page instead of a card. */
   .about-portrait {

@@ -10,7 +10,7 @@ interface Props {
 const { title = site.title, description = site.description } = Astro.props;
 // Social preview uses the chibi header artwork. The profile picture is the
 // fallback if no header is supplied.
-const ogImage = `${site.url}assets/branding/header-chibi.png`;
+const ogImage = `${site.url}assets/branding/header-chibi-transparent.png`;
 ---
 
 <!doctype html>
@@ -31,8 +31,8 @@ const ogImage = `${site.url}assets/branding/header-chibi.png`;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={site.url} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="2172" />
-    <meta property="og:image:height" content="724" />
+    <meta property="og:image:width" content="1983" />
+    <meta property="og:image:height" content="793" />
     <meta property="og:image:alt" content="reiqbit, somewhere between blocks and dreams." />
     <meta property="og:locale" content="en_US" />
 
@@ -46,7 +46,7 @@ const ogImage = `${site.url}assets/branding/header-chibi.png`;
 
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/assets/profile-180.png" />
-    <link rel="preload" as="image" href="/assets/branding/header-chibi.png" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/branding/header-chibi-transparent.png" fetchpriority="high" />
     <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
   </head>
   <body>

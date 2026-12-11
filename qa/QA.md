@@ -687,3 +687,99 @@ URL 404s instead of serving stale bytes.
   `src/components/ProofArchive.astro` are untouched (diff empty).
 - Header and profile images unchanged (sha256 identical to the v2.3
   baseline).
+
+## v2.5 (11 Dec 2026): transparent profile and header, versioned filenames
+
+### Problem
+
+Same caching problem as v2.4, now for the other two branding images:
+the user confirmed the transparent sus list now displays correctly,
+but the profile picture and header still showed their old opaque
+versions under the unchanged URLs. Fix: same approach, new versioned
+filenames that cannot match any old cache entry, old files deleted so
+the old URLs 404.
+
+### Change
+
+- Profile: old `/assets/profile.png` -> new
+  `/assets/profile-transparent.png`. Source supplied by the user 11 Dec
+  2026, `ChatGPT_Image_Dec_11__2026__04_35_50_AM.png`: 1254 x 1254,
+  RGBA, alpha 0-255, 1,421,664 bytes, sha256
+  `ec6c7b669bc5381422449b1a893e6c0269f335877ddbf5035f64349a188a69e6`.
+  Copied verbatim, no re-encode, recolour, crop, or regeneration.
+- Header: old `/assets/branding/header-chibi.png` -> new
+  `/assets/branding/header-chibi-transparent.png`. Source supplied by
+  the user 11 Dec 2026,
+  `ChatGPT_Image_Dec_11__2026__04_35_59_AM.png`: 1983 x 793, about
+  2.5:1, RGBA, alpha 0-255, 1,382,596 bytes, sha256
+  `d3fcd0f5a653a9ec99b3cb43eb34aaf195d3514b659f30e9906fc052fcab160a`.
+  Copied verbatim. Displayed at its own ~2.5:1 proportions (img
+  width/height attributes updated to 1983/793); never stretched to the
+  old 3:1. No hero layout change was needed: the taller ratio just
+  renders a slightly taller hero, which still looks intentional.
+- References updated everywhere: `src/pages/index.astro` (both
+  `firstExisting` candidate lists; dead `/assets/profile/profile.png`
+  fallback removed), `src/layouts/Base.astro` (og:image URL,
+  og:image:width 1983 / height 793, preload URL),
+  `src/components/Hero.astro` (img dimensions + comment),
+  `src/components/About.astro` (comment only; profile dimensions
+  unchanged at 1254 x 1254).
+- Derived metadata assets regenerated from the new transparent
+  profile (Pillow Lanczos downscale, composited onto the site sage
+  #A4B0A0 instead of kept transparent: a transparent Apple touch icon
+  renders its transparent pixels as black on iOS home screens, and a
+  transparent favicon loses contrast on dark browser themes, so the
+  sage backing keeps both icons looking like the site; the full-size
+  profile image itself stays transparent):
+  `public/favicon.png` 64 x 64 (6,838 bytes),
+  `public/assets/profile-180.png` 180 x 180 (40,368 bytes).
+  og:image points at the new transparent header. Note: the favicon
+  keeps its `/favicon.png` URL, so browsers with a cached favicon may
+  take a while to show the new tab icon.
+- Framing: none was left to remove. The hero figure and portrait
+  figure were already frameless since v2.3 (margin only, no border,
+  background, radius, or shadow), and the captions carry no
+  background/border. Verified by computed styles in QA. No opacity is
+  applied to either image; the PNG alpha is the only transparency.
+- No other image, section, or written content changed. The sus list
+  artwork, colour palette, typography, and branding are untouched.
+
+### QA
+
+- `npm run build` passes (1 page, ~2 s).
+- `dist/` checks: old files `dist/assets/profile.png` and
+  `dist/assets/branding/header-chibi.png` are gone; no old URL strings
+  in `dist/index.html` or the built CSS (the only remaining
+  `profile.png` / `header-chibi.png` strings anywhere are the dead
+  `.jpg`/`.webp` fallback candidates in source, which never resolve and
+  are not rendered). New files in `dist/` are byte-identical to the
+  supplied sources (sha256 `ec6c7b66…` profile, `d3fcd0f5…` header).
+  `og:image` is the new header URL with 1983 x 793 dimensions.
+  Corners of both images are fully transparent (alpha 0).
+- Playwright (`qa/shot-v2.5.cjs`, served from `dist/`): header `src`
+  is the new URL, natural 1983 x 793, displayed 1080 x 432, aspect
+  natural 2.501 = displayed 2.501 (no distortion); profile `src` is
+  the new URL, natural 1254 x 1254, displayed 417 x 417 (square);
+  both figures border 0px/none, background transparent, radius 0px,
+  box-shadow none; page background rgb(164, 176, 160) (#A4B0A0);
+  lightbox opens and closes on Escape at desktop 1440 and mobile 375;
+  zero console errors, zero failed requests, and zero requests for the
+  old profile/header URLs (tracked explicitly). No horizontal scroll
+  at 375, 768, 1440, 1920.
+- Visual inspection: at 1440 and 375 both images blend into the sage
+  background with no visible rectangle edge, border, frame, or shadow
+  (the header chibis and the portrait hair now float directly on the
+  page sage); the header keeps its own proportions; the portrait stays
+  square and sharp; no layout regressions.
+- Screenshots: `qa/screenshots-v2.5/` (1440/375 hero and About
+  sections, full pages at 1440/375). Script: `qa/shot-v2.5.cjs`.
+
+### Proof and asset preservation
+
+- `git diff` for this change touches only `src/pages/index.astro`,
+  `src/layouts/Base.astro`, `src/components/Hero.astro`,
+  `src/components/About.astro`, the two asset READMEs, the renamed
+  image files, the two regenerated icon files, plus QA files.
+  `src/data/proofs.json`, `public/assets/proofs/`, and
+  `src/components/ProofArchive.astro` are untouched (diff empty).
+- Sus list artwork unchanged (sha256 `bdb67c8d…`, same as v2.4).

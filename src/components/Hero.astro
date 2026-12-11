@@ -31,8 +31,8 @@ const { headerImage } = Astro.props;
           <img
             src={headerImage}
             alt="reiqbit header artwork: three chibi illustrations of the original reiqbit character with the reiqbit wordmark and the tagline somewhere between blocks and dreams"
-            width="2172"
-            height="724"
+            width="1983"
+            height="793"
             loading="eager"
             fetchpriority="high"
           />
@@ -86,13 +86,14 @@ const { headerImage } = Astro.props;
     gap: 12px;
   }
 
-  /* Header artwork, v2.3 frameless: the original image, shown whole. No
-     overlay text, no cropping, no filter. Width 100 percent, height auto,
-     3:1 aspect preserved. The wordmark and tagline already live inside
-     the artwork, so nothing is written over it. The artwork's own
-     baked-in sage background sits directly on the page sage: no border,
-     no panel background, no shadow around the figure, so it reads as
-     part of the page instead of a poster inside a frame. */
+  /* Header artwork, v2.5 frameless: the original transparent image,
+     shown whole. No overlay text, no cropping, no filter. Width 100
+     percent, height auto, its own ~2.5:1 aspect preserved (1983 x 793),
+     never stretched to the old 3:1. The wordmark and tagline already
+     live inside the artwork, so nothing is written over it. The PNG's
+     own alpha blends it into the page sage: no border, no panel
+     background, no shadow around the figure, so it reads as part of
+     the page instead of a poster inside a frame. */
   .hero-header-figure {
     margin: var(--s8) 0 0;
   }
