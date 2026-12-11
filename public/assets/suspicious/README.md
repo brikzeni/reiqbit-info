@@ -1,5 +1,21 @@
 # Account list artwork
 
+## Supplied original, v2.2 (11 Dec 2026)
+
+- File: `public/assets/suspicious-list.png`
+- Dimensions: 1122 x 1402 px, portrait, transparent PNG (RGBA, alpha
+  range 0-255)
+- Source: supplied by the user 11 Dec 2026, file
+  `Transparent_Chibi__Sus_List__Poster.png`, copied verbatim (no
+  re-encode, no recompression): 1,454,084 bytes, sha256
+  `bdb67c8dc9adc933345ea4999589a0cb717f2895720329658a2be112c5ecf088`
+- Display: frameless. The button wrapping the artwork has no border,
+  background, radius, or shadow, so the transparent artwork blends
+  directly into the sage page background. No opacity is applied to the
+  image; the PNG's own alpha is the only transparency. The lightbox
+  overlay is the same sage as the page, so the artwork stays frameless
+  there too.
+
 ## Supplied original, v2.0 (11 Dec 2026)
 
 - File: `public/assets/suspicious-list.png`

@@ -476,3 +476,62 @@ data, links, and functionality are unchanged.
 
 - `npm run build` passes (1 page, ~2 s). `astro check` was not re-run; it
   hung in this VM during v2.0 while the build passed.
+
+## v2.2 — transparent sus list artwork, frameless (11 Dec 2026)
+
+### Change
+
+- Replaced `public/assets/suspicious-list.png` with the user-supplied
+  transparent PNG `Transparent_Chibi__Sus_List__Poster.png`, copied
+  verbatim (no re-encode, no recompression): 1,742,099 bytes (opaque
+  RGB, v2.0) down to 1,454,084 bytes (RGBA). Source sha256
+  `bdb67c8dc9adc933345ea4999589a0cb717f2895720329658a2be112c5ecf088`
+  matches the file in the repo and in `dist/` exactly.
+- Verified: RGBA, 1122 x 1402, alpha extrema (0, 255) in the source,
+  in the repo copy, and in `dist/assets/suspicious-list.png`.
+- Removed the frame around the artwork in
+  `src/components/IdentityRecords.astro` (`.artwork-btn`): border,
+  `var(--sage-2)` background, border-radius, and box-shadow all
+  removed; button is now transparent with no border. The hover opacity
+  fade (0.92) was also removed, so no opacity is applied to the image
+  at all; the PNG's own alpha is the only transparency. A
+  `:focus-visible` outline was added for keyboard users.
+- The "Original artwork / click to enlarge" caption sits outside the
+  image and was kept, with no background added behind it.
+- Nothing else changed: same filename/path, same two-column desktop
+  layout, same stacked mobile layout, same palette, typography,
+  branding, and written content. The lightbox overlay is the same sage
+  as the page (`var(--sage)`), so the artwork stays frameless in the
+  viewer too; the lightbox image itself has no background, border, or
+  shadow (verified in-browser).
+
+### QA (Playwright, script `qa/shot-v2.2.cjs`, served from `dist/`)
+
+- `npm run build` passes (1 page, ~2 s).
+- Artwork button computed styles: border 0px / none, background
+  rgba(0,0,0,0), radius 0px, box-shadow none; image opacity 1,
+  natural size 1122 x 1402, complete. Page background rgb(164, 176,
+  160) (#A4B0A0); figure background transparent.
+- Lightbox opens and closes on Escape at desktop 1440 and mobile 375;
+  lightbox image background transparent, border 0, no shadow.
+- Zero console errors, zero failed requests. No horizontal scroll at
+  375, 768, 1440, 1920.
+- Visual inspection: at 1440 and 375 the artwork blends into the sage
+  background with no visible rectangle edge, border, or shadow, and
+  all 23 usernames stay readable. Lightbox shows the artwork floating
+  on sage with no rectangle behind it.
+- Old opaque file is no longer referenced anywhere in `src/` or
+  `dist/` (only the pre-existing `firstExisting` fallback list in
+  `src/pages/index.astro` names a `.jpg` path, which never resolved to
+  a file and is not served).
+- Screenshots: `qa/screenshots-v2.2/` (1440/375 suspicious sections,
+  1440-lightbox, full pages at 1440/375). Script: `qa/shot-v2.2.cjs`.
+
+### Proof preservation
+
+- `git diff` for this change touches only
+  `public/assets/suspicious-list.png` (binary swap),
+  `public/assets/suspicious/README.md`, and
+  `src/components/IdentityRecords.astro` (frame removal), plus QA
+  files. `src/data/proofs.json`, `public/assets/proofs/`, and
+  `src/components/ProofArchive.astro` are untouched (diff empty).

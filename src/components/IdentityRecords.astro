@@ -255,24 +255,31 @@ const { current, previous } = accounts;
     max-width: 480px;
   }
 
+  /* Frameless: the v2.2 artwork is a transparent PNG, so the button has
+     no border, background, radius, or shadow. The artwork blends
+     directly into the sage page background instead of sitting inside a
+     rectangular poster frame. No opacity is applied to the image; the
+     PNG's own alpha is the only transparency. */
   .artwork-btn {
     display: block;
     width: 100%;
     padding: 0;
-    border: 1px solid var(--line-strong);
-    background: var(--sage-2);
+    border: 0;
+    background: transparent;
     cursor: zoom-in;
-    border-radius: var(--radius);
+    border-radius: 0;
+    box-shadow: none;
   }
 
   .artwork-btn img {
+    display: block;
     width: 100%;
     height: auto;
-    transition: opacity 0.3s ease;
   }
 
-  .artwork-btn:hover img {
-    opacity: 0.92;
+  .artwork-btn:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 6px;
   }
 
   .artwork-meta {
