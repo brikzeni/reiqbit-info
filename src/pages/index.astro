@@ -20,22 +20,22 @@ function firstExisting(candidates: string[]): string | null {
 }
 
 const profileImage = firstExisting([
-  "/assets/profile.jpg",
-  "/assets/profile/profile.jpg",
+  "/assets/profile.png",
   "/assets/profile/profile.png",
+  "/assets/profile/profile.jpg",
   "/assets/profile/profile.webp",
 ]);
 
-const heroBanner = firstExisting([
-  "/assets/branding/hero-banner.jpg",
-  "/assets/branding/hero-banner.png",
-  "/assets/branding/hero-banner.webp",
+const headerImage = firstExisting([
+  "/assets/branding/header-chibi.png",
+  "/assets/branding/header-chibi.jpg",
+  "/assets/branding/header-chibi.webp",
 ]);
 
 const suspiciousArtwork = firstExisting([
-  "/assets/suspicious-list.jpg",
-  "/assets/suspicious/suspicious-list.jpg",
+  "/assets/suspicious-list.png",
   "/assets/suspicious/suspicious-list.png",
+  "/assets/suspicious/suspicious-list.jpg",
   "/assets/suspicious/suspicious-list.webp",
 ]);
 ---
@@ -43,7 +43,7 @@ const suspiciousArtwork = firstExisting([
 <Base>
   <Nav />
   <main id="main">
-    <Hero heroBanner={heroBanner} />
+    <Hero headerImage={headerImage} />
     <About profileImage={profileImage} />
     <IdentityRecords artwork={suspiciousArtwork} />
     <ProofArchive />

@@ -6,9 +6,11 @@ import { site } from "../data/site";
   <div class="wrap">
     <div class="section-head reveal">
       <span class="section-index">05</span>
-      <h2 class="section-title" id="contact-heading">Find Me Online</h2>
+      <h2 class="section-title" id="contact-heading">find me online.</h2>
       <div class="section-rule" aria-hidden="true"></div>
     </div>
+
+    <p class="section-intro reveal">usually somewhere on the internet.</p>
 
     <div class="contact-grid reveal">
       <a class="contact-row" href={site.links.x} target="_blank" rel="noopener noreferrer">
@@ -43,6 +45,10 @@ import { site } from "../data/site";
 </section>
 
 <style>
+  .contact .section-intro {
+    margin-bottom: var(--s6);
+  }
+
   .contact-grid {
     display: grid;
     gap: 0;
@@ -60,7 +66,7 @@ import { site } from "../data/site";
   }
 
   .contact-row:hover {
-    background: rgba(12, 19, 34, 0.72);
+    background: var(--sage-2);
   }
 
   .contact-icon {
@@ -70,7 +76,7 @@ import { site } from "../data/site";
     width: 48px;
     height: 48px;
     border: 1px solid var(--line-strong);
-    color: var(--rei-blue);
+    color: var(--ink);
   }
 
   .contact-text {
@@ -80,31 +86,33 @@ import { site } from "../data/site";
   }
 
   .contact-label {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.08em;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--porcelain-faint);
+    color: var(--ink-soft);
   }
 
   .contact-handle {
     font-family: var(--font-display);
     font-size: 24px;
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .contact-url {
     display: none;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    color: var(--porcelain-dim);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-soft);
   }
 
   .contact-arrow {
-    font-family: var(--font-mono);
+    font-family: var(--font-body);
     font-size: 14px;
-    color: var(--rei-blue);
+    font-weight: 700;
+    color: var(--ink);
     transition: transform 0.25s ease;
   }
 

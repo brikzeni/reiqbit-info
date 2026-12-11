@@ -2,39 +2,19 @@
 import { site } from "../data/site";
 
 interface Props {
-  heroBanner: string | null;
+  headerImage: string | null;
 }
 
-const { heroBanner } = Astro.props;
+const { headerImage } = Astro.props;
 ---
 
 <section class="hero" id="top" aria-labelledby="hero-heading">
-  <div class="wrap hero-copy-wrap">
-    <p class="meta hero-kicker">
-      <span class="accent">reiqbit.info</span>
-      <span aria-hidden="true"> / </span>
-      <span>Personal archive</span>
-      <span aria-hidden="true"> / </span>
-      <span class="crimson">UNIT-00</span>
-      <span aria-hidden="true"> / </span>
-      <span lang="ja" class="hero-jp-inline">零号機</span>
-    </p>
+  <div class="wrap">
+    <p class="meta hero-kicker">reiqbit.info / a personal corner</p>
 
-    <h1 id="hero-heading" class="hero-title">
-      Somewhere between<br />
-      <em>blocks</em> and <em>dreams.</em>
-    </h1>
+    <h1 id="hero-heading" class="hero-title">reiqbit</h1>
 
-    <p class="hero-sub">A little corner of the internet, belonging to Rei.</p>
-
-    <div class="hero-identity">
-      <p class="hero-name">Rei Ayanami</p>
-      <p class="meta">
-        <a href={site.links.x} target="_blank" rel="noopener noreferrer">@reiqbit</a>
-        <span aria-hidden="true"> · </span>
-        <span>Genesis</span>
-      </p>
-    </div>
+    <p class="hero-tagline">somewhere between blocks and dreams.</p>
 
     <div class="hero-actions">
       <a class="btn btn-solid" href={site.links.x} target="_blank" rel="noopener noreferrer">
@@ -44,32 +24,24 @@ const { heroBanner } = Astro.props;
         Telegram <span class="btn-arrow" aria-hidden="true">-&gt;</span>
       </a>
     </div>
-  </div>
 
-  {
-    heroBanner && (
-      <div class="wrap hero-banner-wrap reveal">
-        <figure class="hero-banner-figure">
+    {
+      headerImage && (
+        <figure class="hero-header-figure reveal">
           <img
-            src={heroBanner}
-            alt="reiqbit.info hero banner, original artwork by Rei: Rei Ayanami, UNIT-00, somewhere between blocks and dreams"
-            width="1376"
-            height="768"
+            src={headerImage}
+            alt="reiqbit header artwork: three chibi illustrations of the original reiqbit character with the reiqbit wordmark and the tagline somewhere between blocks and dreams"
+            width="2172"
+            height="724"
             loading="eager"
             fetchpriority="high"
           />
-          <figcaption class="hero-banner-caption">
-            <span class="meta">HERO BANNER / ORIGINAL ARTWORK</span>
-            <span class="meta">UNIT-00</span>
+          <figcaption class="hero-header-caption">
+            <span class="meta">Header / original artwork</span>
           </figcaption>
         </figure>
-      </div>
-    )
-  }
-
-  <div class="wrap hero-foot">
-    <p class="meta">Scroll <span aria-hidden="true">↓</span></p>
-    <p class="meta">EST. GENESIS <span aria-hidden="true">·</span> 00</p>
+      )
+    }
   </div>
 </section>
 
@@ -82,79 +54,29 @@ const { heroBanner } = Astro.props;
 
   @media (min-width: 900px) {
     .hero {
-      padding-top: var(--s12);
+      padding-top: var(--s10);
       padding-bottom: var(--s10);
     }
   }
 
-  .hero-copy-wrap {
-    max-width: 860px;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: left;
-  }
-
-  @media (min-width: 900px) {
-    .hero-copy-wrap {
-      max-width: var(--max);
-      margin-left: auto;
-      margin-right: auto;
-    }
-  }
-
   .hero-kicker {
-    margin-bottom: var(--s4);
-  }
-
-  .hero-jp-inline {
-    font-family: var(--font-jp);
-    letter-spacing: 0.25em;
-    color: var(--porcelain-faint);
-    text-transform: none;
+    margin-bottom: var(--s3);
   }
 
   .hero-title {
-    font-size: clamp(36px, 8.5vw, 96px);
-    line-height: 1.04;
-    font-weight: 500;
-    max-width: 12ch;
+    font-size: clamp(56px, 11vw, 120px);
+    line-height: 0.95;
+    font-weight: 700;
   }
 
-  .hero-title em {
-    font-style: italic;
-    font-weight: 400;
-    color: var(--rei-blue);
-  }
-
-  .hero-sub {
-    margin-top: var(--s4);
-    font-size: clamp(15px, 2vw, 17px);
-    line-height: 1.7;
-    color: var(--porcelain-dim);
-    max-width: 44ch;
-  }
-
-  .hero-identity {
-    margin-top: var(--s6);
-    padding-top: var(--s3);
-    border-top: 1px solid var(--line);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    max-width: 560px;
-  }
-
-  .hero-name {
+  .hero-tagline {
+    margin-top: var(--s3);
     font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 500;
-  }
-
-  .hero-identity a {
-    color: var(--rei-blue);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-decoration-thickness: 1px;
+    font-size: clamp(22px, 3.4vw, 32px);
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--ink-soft);
+    max-width: 34ch;
   }
 
   .hero-actions {
@@ -164,43 +86,24 @@ const { heroBanner } = Astro.props;
     gap: 12px;
   }
 
-  /* Hero banner: the original artwork, shown whole. No overlay text, no
-     cropping, no filter. Width 100 percent, height auto, aspect preserved. */
-  .hero-banner-wrap {
-    margin-top: var(--s8);
-  }
-
-  .hero-banner-figure {
-    margin: 0;
+  /* Header artwork: the original image, shown whole. No overlay text, no
+     cropping, no filter. Width 100 percent, height auto, 3:1 aspect
+     preserved. The wordmark and tagline already live inside the artwork,
+     so nothing is written over it. */
+  .hero-header-figure {
+    margin: var(--s8) 0 0;
     border: 1px solid var(--line-strong);
-    background: rgba(12, 19, 34, 0.72);
+    background: var(--sage-2);
   }
 
-  .hero-banner-figure img {
+  .hero-header-figure img {
     width: 100%;
     height: auto;
     display: block;
   }
 
-  .hero-banner-caption {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 4px 12px;
+  .hero-header-caption {
     padding: 12px 16px;
     border-top: 1px solid var(--line);
-  }
-
-  .hero-banner-caption span {
-    white-space: nowrap;
-  }
-
-  .hero-foot {
-    margin-top: var(--s8);
-    padding-top: var(--s3);
-    border-top: 1px solid var(--line);
-    display: flex;
-    justify-content: space-between;
-    gap: var(--s3);
   }
 </style>
